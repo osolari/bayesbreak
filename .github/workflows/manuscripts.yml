@@ -1,0 +1,25 @@
+name: Manuscripts
+
+on:
+  push:
+    paths: ["docs/manuscripts/**", "scripts/figures/**", "scripts/tables/**"]
+  pull_request:
+    paths: ["docs/manuscripts/**", "scripts/figures/**", "scripts/tables/**"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paper and book
+        run: make -C docs/manuscripts paper book
+      - name: Fail on undefined references
+        run: |
+          ! grep -E "Reference .* undefined|Citation .* undefined" docs/manuscripts/build/*.log
+      - name: Shared trees in sync
+        run: python3 scripts/check_manuscript_sync.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manuscripts
+          path: docs/manuscripts/build/*.pdf

@@ -28,3 +28,22 @@ jobs:
 
       - name: Run tests
         run: pytest -m "not slow and not network" --no-cov -q
+
+  test-extras:
+    # Comparator and property tests need the optional extras.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package with extras
+        run: |
+          pip install --upgrade pip
+          pip install -e ".[dev,baselines,datasets,plots]"
+      - name: Run tests (extras)
+        run: pytest -m "not slow and not network" --no-cov -q
+      - name: Provenance and registry gates
+        run: |
+          python scripts/figures/validate_inventory.py
+          python .claude/skills/bayesbreak-release-audit/scripts/validate_protocols.py

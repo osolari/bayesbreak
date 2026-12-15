@@ -1,0 +1,20 @@
+# Build context for docker/Dockerfile: the source, the stored outputs and the raw
+# data are needed; local environments, build products and review notes are not.
+.git
+.overleaf
+.venv
+venv
+**/__pycache__
+**/*.pyc
+*.egg-info
+build
+dist
+docs/manuscripts/build
+docs/manuscripts/dist
+docs/review
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+**/.DS_Store

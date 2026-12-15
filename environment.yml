@@ -1,0 +1,48 @@
+# Reproducible environment for BayesBreak: the library, its tests, the
+# experiment runners and the R comparators (CBS via Bioconductor DNAcopy,
+# SMUCE via stepR, both driven through rpy2).
+#
+#   micromamba create -f environment.yml        # or: conda env create -f environment.yml
+#   micromamba activate bayesbreak
+#   python -m pip install --no-deps --no-build-isolation -e .
+#   bash scripts/setup_r_packages.sh             # stepR (SMUCE) and lowpassFilter
+#
+# The LaTeX toolchain for the manuscripts is not included; see docker/Dockerfile
+# (target "manuscripts") or install TeX Live from your system packages.
+name: bayesbreak
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.13
+  - pip
+  - setuptools>=68
+  - wheel
+  # library
+  - numpy>=2.0
+  - scipy>=1.13
+  - scikit-learn>=1.4
+  # figures, data loaders, comparators
+  - matplotlib>=3.8
+  - seaborn>=0.13
+  - pandas>=2.2
+  - pooch>=1.8
+  - requests>=2.31
+  - rdata>=0.11
+  - ruptures>=1.1.9
+  # tests
+  - pytest>=8
+  - pytest-cov>=5
+  - hypothesis>=6.100
+  # R comparators: CBS (Bioconductor DNAcopy) here; SMUCE (stepR) is not on
+  # conda-forge and is built from its CRAN sources by scripts/setup_r_packages.sh,
+  # which needs the compilers and the R packages below.
+  - r-base=4.5
+  - rpy2>=3.6
+  - bioconductor-dnacopy
+  - r-rcpp
+  - r-digest
+  - r-r.cache
+  - c-compiler
+  - cxx-compiler
+  - make
