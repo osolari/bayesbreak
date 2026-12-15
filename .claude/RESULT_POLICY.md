@@ -1,27 +1,39 @@
-# Current paper results: permitted use and work needed
+# Reported results: provenance and permitted use
 
-These decisions concern the **existing paper-facing figures and tables**, not new E00-E10 experimental outcomes. Published numerical assets are retained under the stated observation model unless a clear defect precludes the claimed interpretation. Retaining an executed output does not mean it has been independently replicated. Never modify a reported number manually; rerun with corrected code and verified data, then regenerate the complete target figure/table.
+Every number, figure and table in the paper and the book is generated from a stored output under `results/` by `scripts/figures/extract.py`, `scripts/figures/render.py` and `scripts/tables/build_tables.py`. Numbers in the prose are LaTeX macros from `shared/generated/results_macros.tex`; each macro carries the output path and field it came from. Never type a reported number by hand; never edit a generated file. To change a number: fix the code, register the run, execute it, and regenerate.
 
-| Paper result | Current treatment | Required follow-up |
+## Rules
+
+1. `results/` holds only the outputs that the current manuscripts report (table below). A superseded output is deleted in the same change that replaces it, so that no reader or agent can cite it by mistake. The registry entry of the superseded run stays, with `reported_by` naming its replacement and `first_run_artifact_retained: false`.
+2. Outputs are immutable. A correction or extension is a registered run in `experiments.json` (`type`: `replay`, `corrective` or `new`) with a `reason` and an `acceptance` criterion, written to `results/supplemental/<ID>/<sha16>/` by `scripts/_supplemental.py`.
+3. A rerun must reproduce the values it shares with the run it replaces before any new column is used. Its runner skips that check when the replaced output is absent; regenerate the replaced output with its original runner to repeat the check.
+4. Experiment identifiers (E00-E10, E01-R, ..., EX-1, TOY-S3) and output hashes never appear in the manuscripts. Studies are named by what they test and referred to by section (`sec:e00` ... `sec:e10`). `scripts/check_manuscript_ids.py` enforces this.
+5. A result is cited under the observation model, prior and design that produced it. Evidence is compared only within one observation model and partition-prior family; across observation models, held-out log scores on identical splits are used.
+6. Fits whose posterior puts mass `P(k_max | y) >= 0.01` on the largest allowed count are reported as truncated; the count is then a lower bound.
+7. Agreement with another method's boundaries is agreement, not accuracy. The real datasets have no annotated boundaries.
+8. Figures, tables and macros not produced by the current generators are removed by `scripts/retire_assets.py`; `scripts/build_registry.py --check` fails if a manuscript asset has no source output. The generators fail, rather than skip, when an output is missing.
+
+## Outputs behind the manuscripts
+
+| Study | Output | Used for |
 |---|---|---|
-| Gaussian simulation and segment count | Retain for that particular unit-weight example; an extra short fitted segment remains visible | E00 exactness oracle COMPLETE (03a4d1c38bfe08c1). E01 calibration COMPLETE (1e84a2673bc5b214). |
-| Gaussian, Poisson, Binomial, Beta observation-family showcase | Retain as limited illustration; results across observation scales are not direct performance rankings | E02 COMPLETE (621e2f1812b22ffa). Rerun any weighted/exposure-dependent configuration if needed. |
-| Boundary probability calibration | Retain provisionally; independence is by **sequence**, not by boundary position | E01 calibration prevalence and sequence-level intervals COMPLETE. |
-| Two-group assignment illustration | Retain for the stated finite-template setting, not proof of universal identifiability | E05 COMPLETE (d33f1c5e067d38ff). |
-| Latent-template stress evaluation | Retain provisionally as completed exploratory computation | E05 COMPLETE with objective monotonicity and collapse checks. |
-| Logistic-normal approximation table | E06 COMPLETE (9739f69c790aae6f). Manuscript documents that pg_vb aliases jj (shared code path, not independently benchmarked). Four methods reported: quadrature (reference), Laplace (max err 0.038), JJ (max err 0.977, rigorous lower bound), EP (max err 30.001, not a lower bound). | None -- pg_vb aliasing correctly documented; no independent PG-VB implementation required for current reporting. |
-| Gaussian finite-range runtime chart | Retain as observed wall times for its stated workloads | E10 COMPLETE (bece422c9d90093f): memory O(n^2) slope 1.98; forward-backward O(k_max*n^1.14) in practice on Apple Silicon / numpy 2.4.6. Do not cite n^1.14 as an asymptotic improvement over O(n^2). |
-| Well-log subset | Retain as descriptive fitted segmentation, not externally scored stratigraphy | E09 COMPLETE for welllog (0f5281c46ee8976e): k_map=83 (83 segments, 82 internal changepoints) with geometric_decay_log4 prior. Do not report "percentage of structural information" language. |
-| Array-CGH shared-boundary figure and metrics | E09 COMPLETE (0f5281c46ee8976e). CGH single_subject0: k_map=71 (resolved) with correct per-probe sample_weight. CGH pooled (43 subjects): truncated at k_max=60, P(k=60|y)=1.0. Report pooled as truncated; true MAP k unknown, k>60 certain. | Do not claim arm-level CNV events without genomic annotation. Do not compare truncated pooled to resolved single-subject as equivalent fits. |
-| Array-CGH probe-aligned comparator agreement | Retain provisionally as agreement with the **model-derived** reference segmentation, not biological accuracy | Redo if corrected CGH reference changes; E09 independent-truth/predictive comparisons unavailable (R baselines not installed). |
-| S&P 500 regimes | Excluded from E09 (yfinance not installed). Do not label simulated fallback data as real SPX data. | SPX excluded; simulated fallback not a substitute for observational data. |
-| Methylation segmentation | Methylation persistently truncated at k_max=120, P(k=120|y)~1.0. True MAP k unknown. Report as truncated; do not extrapolate or claim "possibly 200+" segments. | E09 methylation: extend k_max well above 120 or report truncation explicitly. |
-| Methylation in-support held-out Beta scoring | Retain provisionally under the stated split and dependence limitations | E08 COMPLETE (a23d9fe92c02724c, supersedes cc26eda02dc82357 which was contaminated by likelihood_power_ defects). |
+| exactness (E00) | `confirmatory/E00_exact/03a4d1c38bfe08c1` | table of oracle errors |
+| calibration and recovery (E01-R) | `supplemental/E01-R/805b1ff102fbebd4` | equal-mass ECE (recomputed from the stored per-cut probabilities), logit-bin calibration, recovery table, count-prior ablation |
+| observation families (E02) | `confirmatory/E02_family_portability/621e2f1812b22ffa` | recovery table and figure |
+| irregular designs (E03-P) | `supplemental/E03-P/884d7574c3848540` | paired prior comparison including the Poisson gap hazard |
+| shared changepoints (E04-R) | `supplemental/E04-R/7c87628f8b1d0fc2` | common/own/union scoring and known-group pooling |
+| latent templates (E05) | `confirmatory/E05_latent_templates/d33f1c5e067d38ff` | table and figure |
+| nonconjugate blocks (E06-R) | `supplemental/E06-R/4819fbd96afe4fd7` | corrected EP normaliser, signed errors, certificate |
+| misspecification (E07) | `confirmatory/E07_misspecification/a038ac8e7e4a17b9` | table and figure |
+| prediction, simulated (E08) | `confirmatory/E08_posterior_prediction/a23d9fe92c02724c` | log-score gains; coverage split by window type |
+| real data (E09-R, E09-X) | `supplemental/E09-R/8415f21f2d8b6fd5`, `supplemental/E09-X/3c1e9a3a64c92053` | k_max ladders to resolution; declared model sets and figures |
+| prediction, real data (E08-M) | `supplemental/E08-M/c9740fa8537a0e21` | held-out comparison of declared models |
+| other methods (E09-C) | `supplemental/E09-C/7e7d11bb5b1a6c2a` | ruptures PELT/Dynp/BinSeg, CBS (DNAcopy), SMUCE (stepR) against the MAP boundaries |
+| time and memory (E10-V) | `supplemental/E10-V/329a7c723956c7e1` | timings of the loop and vectorised recursions, memory, n = 4096 |
+| worked example, decision toy | `supplemental/EX-1/7866f8a2d443b35f`, `supplemental/TOY-S3/4569062dfcbd9c53` | worked Gaussian example and the decision figure |
 
-Excluded analyses are not repository results: do not recreate a flattened-axis CGH comparison, Gaussian-fallback methylation predictive score, or simulated example labeled as independent real data. The source archive with historical records is outside this active distribution.
+Removed in release 2.2.0 (superseded; listed in `CHANGELOG.md`): the first runs of E01, E03, E04, E06, E09 and E10, the older E02 and E08 runs, the unregistered E09 supplements, E09-B (replaced by E09-C) and `docs/revision_artifacts/`.
 
-**Confirmatory experiments (E00-E10):** All executed. gate_pass=True for all. Scientific-completeness gaps documented in `CURRENT_WORK.md`. Results are immutable; do not rerun confirmatory experiments to change reported numbers.
+## Exclusions
 
-**Supplemental experiments:**
-- `results/supplemental/E09_ruptures_baselines/1aa2500bdfe56fb9/`: ruptures PELT/Dynp/BinSeg/BottomUp comparisons on welllog and CGH single_subject0.
-- `results/supplemental/E09_boundary_marginals/dc8432589c3fa528/`: exact boundary-event marginals for 6 resolved E09 configurations.
+The S&P 500 series is not analysed (no verifiable source in the execution environment); no simulated series is labelled as real data. CGH positions are probe indices, not genomic coordinates; no arm-level copy-number claims are made. Wild binary segmentation and a Fearnhead-type sampler were not run.

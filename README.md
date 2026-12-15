@@ -11,7 +11,7 @@
 
 ## Abstract
 
-Bayesian change-point and segmentation models provide uncertainty-aware piecewise-constant representations of ordered data, but exact inference is often limited to narrow likelihood classes, single sequences, or index-uniform designs. We present BayesBreak, a modular offline Bayesian segmentation framework that separates local block scoring from global inference: each candidate block supplies a marginal likelihood and any needed moment numerators, while a dynamic program combines these scores to compute posteriors over segment counts, boundaries, and latent signals. For weighted exponential-family likelihoods with conjugate priors, block evidences and posterior moments are available in closed form from cumulative sufficient statistics, enabling exact sum-product inference for p(y|k), p(k|y), boundary marginals, and Bayes regression curves. We distinguish these summaries from the joint MAP segmentation, recovered by a separate max-sum recursion. BayesBreak supports design-aware partition priors for irregular observations, exact pooling across replicates with shared boundaries, and latent-template mixtures with exact EM updates. For non-conjugate GLM blocks, the same DP layer can use deterministic local approximations such as Laplace, variational methods, EP, or quadrature. We prove a posterior-odds stability bound: uniform per-block log-evidence error ε perturbs k-odds and boundary-odds by at most (k+k')ε and 2kε. Validation includes synthetic recovery, calibration, and scaling experiments, plus four real-data illustrations: well-log geology, array-CGH copy number, equity-return volatility, and CpG-atlas methylation.
+BayesBreak is an exact Bayesian method for multiple-changepoint segmentation of ordered data on regular or irregular designs. For regular exponential-family observation models with proper conjugate segment priors, cumulative sufficient statistics give the marginal likelihood and posterior moments of every candidate segment, and this table of block scores is the only place where the observation model enters. Sum-product recursions over ordered partitions return the posterior of the number of segments, changepoint and boundary marginals, segment probabilities, exact probabilities of a boundary within any window, and the posterior mean and variance of the piecewise-constant signal; a separate max-sum recursion returns the joint maximum-a-posteriori partition. The recursions accommodate design-dependent partition priors (a Poisson change process on the observation gaps gives the boundary hazard e^Λ − 1), exact pooling of sequences that share changepoints, known groups, and a finite latent-template criterion with monotone minorize-maximize updates, which equals a mixture log likelihood plus a template-prior term counted once per sequence. When block scores are approximated, uniform, one-sided and block-specific error bounds give explicit bounds on posterior odds, the last as a certificate computed by one max-sum pass. Registered experiments (E00 to E10 and their supplements) check the recursions against enumeration, calibration, five observation families, design-aware priors, pooling, template recovery, nonconjugate approximations, misspecification, held-out prediction and computation time, and analyse well-log, array CGH and CpG methylation data.
 
 BayesBreak implements the method developed in the accompanying technical book and
 single-column research paper. Supported conjugate exponential-family models use analytic segment
@@ -45,8 +45,26 @@ pip install "bayesbreak[dev]"         # + test/lint/type toolchain
 Editable dev setup:
 
 ```bash
-bash setup_env.sh                     # conda env "bayesbreak" with Python 3.11
-bash setup_env.sh --venv              # or a plain python -m venv
+bash setup_env.sh --full              # conda env from environment.yml: Python 3.13, R 4.5,
+                                      # rpy2, DNAcopy, stepR (everything the experiments need)
+bash setup_env.sh                     # conda env "bayesbreak", Python only
+bash setup_env.sh --venv              # or a plain python -m venv, Python only
+```
+
+The complete environment by hand (`micromamba` or `conda`):
+
+```bash
+micromamba create -f environment.yml && micromamba activate bayesbreak
+python -m pip install --no-deps --no-build-isolation -e .
+bash scripts/setup_r_packages.sh      # stepR 2.1-11, lowpassFilter 1.0-2 (not on conda-forge for R 4.5)
+```
+
+Or as a container (examples in [`docker/README.md`](docker/README.md)):
+
+```bash
+docker build -f docker/Dockerfile -t bayesbreak:2.2.0 .
+docker run --rm bayesbreak:2.2.0 pytest -q -m "not slow and not network"
+docker build -f docker/Dockerfile --target manuscripts -t bayesbreak:2.2.0-tex .   # adds TeX Live
 ```
 
 ## Quickstart
@@ -119,13 +137,15 @@ regular grid pass `boundary_coordinates=np.arange(n + 1)` to fix `u_i = i`.
 
 ```python
 from bayesbreak import (
-    BayesBreakGaussian,        # Normal-Normal (weighted)
+    BayesBreakGaussian,        # Normal-Normal (weighted, known variance)
+    BayesBreakGaussianNIG,     # Normal-inverse-gamma (segment-specific variance; Student-t predictive)
     BayesBreakPoisson,         # Poisson-Gamma (exposure)
     BayesBreakBinomial,        # Beta-Binomial
     BayesBreakBernoulli,       # Beta-Bernoulli
     BayesBreakBeta,            # fractional Beta-Binomial for y in (0,1)
     BayesBreakBetaObs,         # Beta likelihood + Beta prior (per-obs φ_t, 1-D quadrature)
     BayesBreakNegBin,          # Beta-NegBin overdispersed counts (observation-mean target)
+    BayesBreakBetaBinomialMean,# overdispersed proportions, Beta-binomial with mean prior (phi by type-II ML)
     BayesBreakLogisticNormal,  # Bernoulli + Normal prior on log-odds
     make_bayesbreak,           # factory: make_bayesbreak("poisson", k_max=20)
 )
@@ -188,13 +208,14 @@ fixed-`k_map` boundary marginals.
 upstream packages — we do **not** re-implement these algorithms. PELT,
 optimal partitioning, BS, and WBS are driven through
 [`ruptures`](https://github.com/deepcharles/ruptures); CBS is driven
-through Bioconductor `DNAcopy` via `rpy2`. Coverage matches the §6
-external-comparator suite plus the `ruptures`/`changepoint`
-positioning paragraph.
+through Bioconductor `DNAcopy` and SMUCE through `stepR`, both via `rpy2`.
+The real-data comparison of the paper uses PELT, optimal partitioning,
+BS, CBS and SMUCE.
 
 ```bash
 pip install bayesbreak[baselines]      # ruptures (Python only)
-pip install bayesbreak[baselines-r]    # rpy2; you also need R + DNAcopy
+pip install bayesbreak[baselines-r]    # rpy2; you also need R with DNAcopy and stepR
+bash setup_env.sh --full               # or: one conda env with all of them (environment.yml)
 ```
 
 ```python
@@ -236,52 +257,37 @@ share the same admissibility convention. Each family also declares a
 | Non-conjugate block approximations (§`sec:nonconj`)         | `BayesBreakLogisticNormal(approx=...)`, `BayesBreakBetaObs(phi=φ_t)`             |
 | Stability bound (Prop. `stability`)                          | `run_non_conjugate_diagnostics` reports reachable-block error                     |
 | §6 sanity checks + §`prediction-diagnostics`               | `bayesbreak.run_dp_diagnostics`, `pit_residuals`, `held_out_log_likelihood_trace` |
+| Normal-inverse-gamma and beta-binomial blocks (Prop. `nig-family`) | `BayesBreakGaussianNIG`, `BayesBreakBetaBinomialMean` |
+| Poisson gap hazard (Prop. `poisson-gap-hazard`)              | `partition_prior` with `boundary_hazard="poisson"`                              |
+| Segment and window-event probabilities (Prop. `window-events`) | `segment_probabilities()`, `window_event_probabilities(tau)`                  |
+| Error certificate (Prop. `error-certificate`)                | `bayesbreak.dp.max_path_error`                                                    |
 
 ## Real-data loaders
 
-`bayesbreak.datasets` ships four loaders — `load_welllog()`, `load_cgh()`,
-`load_spx()`, `load_methylation()` — that return a uniform `DatasetBundle`
-(`X`, `y`, `sample_weight`, `true_boundaries`, `source`, `description`):
+`bayesbreak.datasets` loads the three real datasets of the paper from vendored
+raw files (`data/raw/`, with source URL, licence and SHA-256 in
+`data/raw/SOURCES.json`). A loader never substitutes simulated data: if the
+raw file is missing or does not match its checksum it raises
+`RealDataUnavailable`. `simulated=True` returns a clearly labelled synthetic
+analogue for tutorials.
 
-
-| Loader               | Real source                                                    | Falls back to                     |
-| ---------------------- | ---------------------------------------------------------------- | ----------------------------------- |
-| `load_welllog()`     | TCPD `well_log.txt` (n=4050)                                   | seed-pinned NMR analog            |
-| `load_cgh()`         | `cran/ecp` `ACGH.RData` (2215 × 43, multi-subject)            | seed-pinned single-subject analog |
-| `load_spx()`         | `yfinance` `^GSPC` log-squared returns                         | GARCH-like regime analog          |
-| `load_methylation()` | `methylKit` chr21 example (n=1904, per-CpG coverage as `φ_t`) | Beta-fraction analog              |
-
-All loaders accept `simulated=True` to force the analog and emit a banner
-recording provenance.
+| Loader               | Source                                                            | Shape check |
+| -------------------- | ----------------------------------------------------------------- | ----------- |
+| `load_welllog()`     | TCPD `well_log.txt` (NMR response)                                | n = 4050    |
+| `load_cgh()`         | R package `ecp`, `ACGH.RData` (log2 ratios, 43 subjects)          | 2215 × 43   |
+| `load_methylation()` | `methylKit` `test1.myCpG.txt` (chr21); `counts=True` returns methylated and total reads | n = 1904 |
+| `load_spx()`         | `yfinance` `^GSPC` (network; not used in the paper)               |             |
 
 ## Reproducing figures and tables
 
-Publication figures are generated by a two-stage pipeline:
+Every figure, table and number in the manuscripts is generated from a stored
+output under `results/` (see `results/README.md`):
 
 ```bash
-# Stage B (fast, ~10 s): regenerate all PDFs and PNGs from cached data
-python scripts/figures/render.py --all
-
-# Stage A (slow, runs inference): rebuild CSV caches from scratch
-python scripts/figures/prepare_data.py --all
-```
-
-Stage B reads only cached CSV/JSON files and writes to
-`docs/manuscripts/paper/figures/`. It performs no inference and
-never modifies `results/confirmatory/`. Stage A rebuilds the
-cached data inputs from experiment results.
-
-To regenerate a single figure:
-
-```bash
-python scripts/figures/render.py --only fig1
-python scripts/figures/render.py --only fig_E06_global_error
-```
-
-To validate the full figure and table inventory:
-
-```bash
+python scripts/generate_all_figures.py      # extract -> render -> tables and number macros
 python scripts/figures/validate_inventory.py
+make -C docs/manuscripts paper book
+python scripts/package_manuscripts.py       # Overleaf and arXiv zips, each compiled in isolation
 ```
 
 ## Citing
@@ -291,8 +297,8 @@ preprint: [arXiv:2603.14681](https://arxiv.org/abs/2603.14681).
 
 ```bibtex
 @article{solari2026bayesbreak,
-  title   = {Generalized Hierarchical Bayesian Segmentation with Irregular Designs,
-             Multi-Sequence Hierarchies, and Grouped/Latent-Group Designs},
+  title   = {Exact {B}ayesian segmentation with exponential-family segment models,
+             irregular designs and shared changepoints},
   author  = {Solari, Omid Shams},
   journal = {arXiv preprint arXiv:2603.14681},
   year    = {2026},
@@ -301,7 +307,7 @@ preprint: [arXiv:2603.14681](https://arxiv.org/abs/2603.14681).
 ```
 
 See also [`CITATION.cff`](CITATION.cff), the
-[single-column paper source](docs/manuscripts/bayesbreak-paper/paper/main.tex),
+[single-column paper source](docs/manuscripts/bayesbreak-paper/main.tex),
 the [companion book source](docs/manuscripts/bayesbreak-book/book/main.tex),
 and [manuscript source and status](docs/manuscript.md).
 
@@ -315,32 +321,27 @@ uniformity, and the diagnostics module.
 
 ## Experiment status and publication source
 
-The authoritative one-column LaTeX paper is `docs/manuscripts/paper/main.tex`. The companion book is at `docs/manuscripts/book/main.tex`. The current scientific result policy is `.claude/RESULT_POLICY.md`. Outstanding work is tracked in `.claude/CURRENT_WORK.md`.
+The single-column paper is `docs/manuscripts/bayesbreak-paper/main.tex` and the companion book is `docs/manuscripts/bayesbreak-book/book/main.tex`; both are built with `make -C docs/manuscripts paper book`. How reported results may be used is set out in `.claude/RESULT_POLICY.md`; outstanding work is tracked in `.claude/CURRENT_WORK.md`.
 
-All E00-E10 confirmatory experiments have been executed (gate_pass=True for all):
+`results/` holds only the outputs that the manuscripts report; first runs superseded by a registered rerun were removed in release 2.2.0 (`CHANGELOG.md`). Each output has a reason and an acceptance criterion in `experiments.json`; `results/README.md` lists every output with its runner and `results/registry.json` maps every manuscript asset to its outputs. The identifiers below are internal: the manuscripts name the studies and never print an identifier or a hash (`scripts/check_manuscript_ids.py`).
 
-
-| Experiment               | Artifact SHA       | Status                                                                                                                 |
-| -------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| E00 exact oracle         | `03a4d1c38bfe08c1` | COMPLETE -- 380/380 oracle checks                                                                                      |
-| E01 Gaussian calibration | `1e84a2673bc5b214` | COMPLETE                                                                                                               |
-| E02 family portability   | `621e2f1812b22ffa` | COMPLETE                                                                                                               |
-| E03 irregular design     | `e0d11782dcbd95ff` | COMPLETE                                                                                                               |
-| E04 shared boundary      | `0d135a601bdf32b1` | COMPLETE                                                                                                               |
-| E05 latent templates     | `d33f1c5e067d38ff` | COMPLETE                                                                                                               |
-| E06 nonconjugate         | `9739f69c790aae6f` | COMPLETE; `pg_vb` and `jj` invoke the same JJ routine (documented in §6)                                              |
-| E07 misspecification     | `a038ac8e7e4a17b9` | COMPLETE                                                                                                               |
-| E08 posterior prediction | `a23d9fe92c02724c` | COMPLETE                                                                                                               |
-| E09 real data            | `0f5281c46ee8976e` | Execution COMPLETE; scientific completeness INCOMPLETE (CGH pooled and methylation truncated; R baselines unavailable) |
-| E10 scaling              | `bece422c9d90093f` | COMPLETE -- memory O(n^2) slope 1.98; E2E 3.25s at n=2048, k_max=20                                                    |
+| Study | Output | Runner |
+| --- | --- | --- |
+| E00 exactness | `confirmatory/E00_exact/03a4d1c38bfe08c1` | `tests/test_confirmatory_E00_oracles.py` |
+| E01-R Gaussian calibration and recovery | `supplemental/E01-R/805b1ff102fbebd4` | `scripts/run_e01r_replay.py` |
+| E02 observation families | `confirmatory/E02_family_portability/621e2f1812b22ffa` | `scripts/run_e02_family_portability.py` |
+| E03-P irregular designs | `supplemental/E03-P/884d7574c3848540` | `scripts/run_e03p_paired.py` |
+| E04-R shared changepoints | `supplemental/E04-R/7c87628f8b1d0fc2` | `scripts/run_e04r_replay.py` |
+| E05 latent templates | `confirmatory/E05_latent_templates/d33f1c5e067d38ff` | `scripts/run_e05_latent_templates.py` |
+| E06-R nonconjugate blocks | `supplemental/E06-R/4819fbd96afe4fd7` | `scripts/run_e06_nonconjugate.py --supplemental E06-R` |
+| E07 misspecification | `confirmatory/E07_misspecification/a038ac8e7e4a17b9` | `scripts/run_e07_misspecification.py` |
+| E08 prediction (simulated) | `confirmatory/E08_posterior_prediction/a23d9fe92c02724c` | `scripts/run_e08_posterior_prediction.py` |
+| E09-R, E09-X real data | `supplemental/E09-R/8415f21f2d8b6fd5`, `supplemental/E09-X/3c1e9a3a64c92053` | `scripts/run_e09r_real_data.py`, `scripts/run_e09x_e08m.py` |
+| E08-M prediction (real data) | `supplemental/E08-M/c9740fa8537a0e21` | `scripts/run_e09x_e08m.py --supplemental E08-M` |
+| E09-C other methods (ruptures, CBS, SMUCE) | `supplemental/E09-C/7e7d11bb5b1a6c2a` | `scripts/run_e09c_comparators.py` |
+| E10-V time and memory | `supplemental/E10-V/329a7c723956c7e1` | `scripts/run_e10v_vectorized.py` |
+| EX-1, TOY-S3 worked example, decision toy | `supplemental/EX-1/7866f8a2d443b35f`, `supplemental/TOY-S3/4569062dfcbd9c53` | `scripts/run_worked_example.py`, `scripts/run_toy_s3_decision_rules.py` |
 
 ### Execution environment
 
-The recommended execution environment is the `bayesbreak` conda environment (Python 3.11.17, numpy 2.4.6, ruptures 1.1.10):
-
-```bash
-conda activate bayesbreak
-python scripts/run_e10_scaling.py
-```
-
-The `.venv` (Python 3.12) has bayesbreak installed but lacks ruptures and pip, and is not suitable for scripts requiring ruptures baselines.
+The outputs E00, E02, E05, E07 and E08 were produced with Python 3.12 and numpy 2.4 to 2.5 on macOS (arm64); the runs of release 2.2.0 used Python 3.13 and numpy 2.5 on Linux (x86-64), and E09-C used the conda environment of `environment.yml` (R 4.5, DNAcopy 1.86.0, stepR 2.1-11). Each output's manifest records its environment.

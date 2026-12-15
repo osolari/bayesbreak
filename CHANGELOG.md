@@ -1,5 +1,54 @@
 # Changelog
 
+## [2.2.0] — unreleased — Corrections, new families and registered supplements
+
+### Correctness fixes
+
+- **EP block evidence.** The parallel-EP site normaliser omitted the mean terms `0.5(m_cav^2/v_cav - m_tilt^2/v_tilt)`; EP block log evidences were off by up to about 30 nats at success probabilities near 0 or 1. Normalisers are now also recomputed from the final (damped) sites. EP now matches dense quadrature within 0.05 nats on a grid of block sizes and probabilities (`tests/test_families.py`). E06 is superseded by E06-R.
+- **Reference quadrature.** `approx="quadrature"` for the logistic-normal family now uses mode-centred (adaptive) Gauss--Hermite; the prior-centred rule was off by about 1 nat for a 30-observation block with an empirical-Bayes prior variance near 50. `approx="gh"` keeps the prior-centred rule.
+- **No silent simulation.** Real-data loaders raise `RealDataUnavailable` instead of returning simulated analogs; simulation needs `simulated=True` or `allow_simulated=True`. The three raw files are vendored in `data/raw/` with licences and SHA-256 and verified before parsing (`tests/test_dataset_guard.py`).
+- **Poisson boundary hazard.** `boundary_hazard="poisson"` integrates the intensity over the gap between neighbouring observations (it previously integrated over the boundary cell `(u_{b-1}, u_b]`, spreading a large gap over two cuts); the old behaviour is `"poisson-cell"`. Estimators pass their observation coordinates (`tests/test_poisson_gap_hazard.py`).
+- **Pooled replicates.** `SharedBoundaryReplicatesSegmenter` computes its block-mean diagnostic from the subject tables in one array operation (it called a Python function for every block and subject), accumulates the subject first-moment tables instead of storing them, and drops the subject evidence tables after pooling (43 subjects at n = 2215 previously needed more than 6 GB).
+
+### New features
+
+- `BayesBreakGaussianNIG` (segment-specific variance, Student-t evidence and predictive) and `BayesBreakBetaBinomialMean` (overdispersed counts, type-II ML concentration).
+- Posterior second moments for every conjugate family and the Beta-response family; `bayes_curve_sd_`.
+- `boundary_marginals_mixed_`, `segment_probabilities()` and exact `window_event_probabilities(tau)`.
+- `dp.max_path_error` (data-dependent error certificate for approximate block scores).
+- Vectorised forward, backward, max-sum and Bayes-curve recursions (`reference=True` keeps the element-wise loops); mixed-`k` segment probabilities in `O(k_max n^2)`.
+- Named count prior `"geometric_0.25"`; methylation loader option `counts=True`.
+- `BayesBreakTemplateClustering`, a descriptive alias of `BayesBreakMixtureClassifier`, whose docstring now states the finite-template score-clustering criterion and its relation to a mixture likelihood.
+
+### Experiments (registered supplements, `results/supplemental/`)
+
+- E10-V (E10 timing grid with the vectorised recursions and the loop implementation in one session, plus n = 4096), E01-R (replay with per-position outputs; the E01 arm labelled `uniform` used the library default `geometric_0.5` and is relabelled, a true uniform arm is added), E03-P (paired priors, Poisson gap prior), E04-R (pooled vs own truth, union and known-group oracle), E06-R (corrected EP, fidelity and certificate), E09-R (real-data guard, full outputs, extended `k_max` ladders), E09-X (extended model sets), E09-C (ruptures PELT/Dynp/BinSeg, CBS via DNAcopy and SMUCE via stepR against the E09-R MAP; replaces E09-B), E08-M (held-out prediction on the real data), TOY-S3 and EX-1.
+- **Superseded outputs removed.** `results/` keeps only what the manuscripts report. Removed: the first runs of E01 (`1e84a2673bc5b214`), E03 (`e0d11782dcbd95ff`), E04 (`0d135a601bdf32b1`), E06 (`9739f69c790aae6f`, `bbf831c362c40b6e`), E09 (`0f5281c46ee8976e`, `bae816ac60300df3`) and E10 (`bece422c9d90093f`); the older E02 (`a64d0fde6f74fd39`) and E08 (`cc26eda02dc82357`) runs; the unregistered E09 supplements (`E09_ruptures_baselines`, `E09_boundary_marginals`) and E09-B; `docs/revision_artifacts/`; `results/figures/`; the 2.1.0 PDF under `bayesbreak-paper/outputs/`. Each was superseded by a rerun that reproduced the values it shares (E01-R, E03-P, E04-R, E06-R, E09-R, E10-V) or by E09-C; the rerun runners skip their reproduction check when the first run is absent. The equal-mass calibration error is now recomputed from the E01-R per-cut probabilities (identical values).
+
+### Repository
+
+- Single path module `scripts/_paths.py`; tests and validators point to `docs/manuscripts/bayesbreak-paper` and `bayesbreak-book`.
+- New figure pipeline: `scripts/figures/extract.py` (artifacts to data) and `render.py` (data to PDF, house style in `_style.py`), with provenance sidecars; generated trees are mirrored into the book.
+- Book typography: Latin Modern Sans (T1, Type 1) in place of CMSS in T1, which needs cm-super.
+- Tables and every number of the results text are generated (`scripts/tables/build_tables.py`, `shared/generated/results_macros.tex`); `scripts/tables/check_manuscript_numbers.py` lists literals that bypass the macros.
+- Schematics redrawn and added (block scores and the two recursions, the partition lattice, cohesion versus gap hazard, the hierarchy ladder, the template MM cycle, error propagation, the prediction protocol, the provenance pipeline); the claim-to-evidence map is generated from the experiment registry (`scripts/figures/schematic_claim_map.py`).
+- Results text, figure and table definitions are shared between paper and book (`shared/results/`, `shared/figures/defs/`, `shared/tables/defs/`); `scripts/check_manuscript_sync.py` checks the mirror.
+- **Environment with R.** `environment.yml` (Python 3.13, R 4.5, rpy2, DNAcopy, compilers) and `scripts/setup_r_packages.sh` (pinned stepR 2.1-11 and lowpassFilter 1.0-2, from CRAN or its GitHub mirror); `bash setup_env.sh --full`; `docker/Dockerfile` (targets `base` and `manuscripts`, examples in `docker/README.md`). The rpy2 wrappers of CBS, SMUCE and RJMCMC use explicit R vectors under the default converter (rpy2 3.6 removed `numpy2ri.activate`).
+- `scripts/check_manuscript_ids.py`: fails if an experiment identifier or output hash reaches either manuscript; `validate_protocols.py` now requires a section label per study instead of the identifier in the text.
+- `scripts/package_manuscripts.py` (Overleaf and arXiv zips compiled in isolation), `scripts/build_registry.py` (`results/registry.json`, every float traced to its artifact), `scripts/retire_assets.py`.
+- CI: an extras job (ruptures, datasets, plots) with the provenance and registry gates, and a LaTeX job building both manuscripts.
+- Tests for the new statements: the template criterion as a reweighted mixture likelihood, the expected score gap as a Kullback--Leibler divergence, one-sided block errors (`tests/test_manuscript_statements.py`).
+
+### Manuscripts
+
+- Paper title (D12): "Exact Bayesian segmentation with exponential-family segment models, irregular designs and shared changepoints"; the book title is unchanged.
+- One arXiv replacement carrying the integrity corrections and the strengthening (D0 option b); a revision-history appendix lists the changes that affect reported results.
+- Real-data section rebuilt from E09-R, E09-X, E09-C and E08-M, including CBS and SMUCE in the comparison table; the S&P 500 analysis and the unarchived stress study and methylation held-out numbers are removed.
+- Experiment identifiers, output hashes and the artifact-registry table are removed from both manuscripts; studies are named by what they test and referred to by section. The experimental-protocols section is rewritten in the past tense and describes what was run. The timing figure and table report the vectorised and loop recursions measured in one session.
+- New statements with proofs: template criterion as a reweighted mixture likelihood, Kullback--Leibler form of the consistency gap, one-sided block errors, the error certificate, the Poisson gap hazard, Bayes factors between normalised partition priors, exact window events; normal-inverse-gamma and beta-binomial segment models; the empirical-Bayes defaults of each family.
+- Figure style D4 (option B) for every data figure; nine new schematics.
+- British spelling in both manuscripts (D14, `scripts/british_spelling.py`); short captions for the lists of figures and tables.
+
 ## [2.1.0] — 2026-10-26 — First public release
 
 Initial public release. All E00–E10 confirmatory experiments executed and

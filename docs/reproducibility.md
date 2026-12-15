@@ -1,17 +1,22 @@
 # Reproducibility and experiments
 
-The single-column paper source is `docs/manuscripts/bayesbreak-paper/paper/main.tex` and the companion technical book is `docs/manuscripts/bayesbreak-book/book/main.tex`. Build commands:
+The single-column paper source is `docs/manuscripts/bayesbreak-paper/main.tex` and the companion technical book is `docs/manuscripts/bayesbreak-book/book/main.tex`. Build commands:
 
 ```bash
 make -C docs/manuscripts paper
 make -C docs/manuscripts book
+python scripts/package_manuscripts.py   # Overleaf and arXiv zips, each compiled in isolation
 ```
 
-## Experiment execution status
+## Experiments
 
-All E00-E10 experiments have been executed and passed their execution gate (gate_pass=True). E00-E08 and E10 are scientifically complete. E09 passed its execution gate but has incomplete scientific evaluation: CGH pooled and methylation posteriors are truncated at the tested k_max, R baselines are unavailable, and SPX was excluded from the authentic real-data experiment. Artifact hashes and scientific-completeness notes are in `.claude/CURRENT_WORK.md`; acceptance decisions per result are in `.claude/RESULT_POLICY.md`.
+The protocols of the studies were written before execution in `.claude/skills/bayesbreak-release-audit/protocols/experiments.json` and `references/experiment_protocols.md`. `results/` holds only the outputs that the manuscripts report: first runs that a registered rerun superseded were removed in release 2.2.0. Reruns and additions (replay, corrective or new) carry a reason and an acceptance criterion, are registered before they run and are written to `results/supplemental/<ID>/<config_sha16>/` by `scripts/_supplemental.py`. `results/README.md` lists every output with its runner, and `results/registry.json` (from `scripts/build_registry.py`) maps every manuscript asset to its output.
 
-The experiment protocols were written prospectively in `.claude/skills/bayesbreak-release-audit/protocols/experiments.json` and `references/experiment_protocols.md`. Those files define exact design and integrity requirements; they must not be changed after a run begins. Run the validators before any new execution:
+## Environment
+
+`environment.yml` (Python 3.13, R 4.5, rpy2, DNAcopy) with `scripts/setup_r_packages.sh` (stepR, lowpassFilter) is the environment of the release runs; `bash setup_env.sh --full` creates it, and `docker/Dockerfile` builds it as a container (examples in `docker/README.md`). Each output's `manifest.json` records the environment it ran in.
+
+Run the validators before and after any change:
 
 ```bash
 python .claude/skills/bayesbreak-release-audit/scripts/check_active_repository.py
@@ -19,20 +24,10 @@ python .claude/skills/bayesbreak-release-audit/scripts/validate_protocols.py
 pytest -q
 ```
 
-## Adding new results
+## Real data
 
-New outputs belong under `results/confirmatory/<experiment_id>/<config_sha256>/` with `manifest.json`, per-replicate metrics, failure logs, figure data, and LaTeX fragments. Every manifest must record model family, descriptor semantics, dataset and split hashes, coordinate axis, priors, tuning policy, software version, seeds, numerical method, convergence states, and output hashes.
+The well-log, array CGH and methylation files are vendored in `data/raw/` with their sources, licences and SHA-256 checksums; the loaders verify the checksum and return simulated data only when called with `allow_simulated=True`. The S&P 500 loader needs network access and is not used by the manuscripts.
 
-For real-data evaluation, disable simulated fallbacks and confirm source provenance. Missing validation remains explicitly outstanding and must not be labeled complete.
+## Figures, tables and numbers
 
-## Figure and table pipeline
-
-Publication figures reside in `docs/manuscripts/paper/figures/`. Regenerate them from cached CSV data with:
-
-```bash
-python scripts/figures/render.py --all
-```
-
-This runs in approximately 10 seconds and performs no scientific computation. See `docs/manuscripts/shared/FIGURES.md` for the full figure-cache architecture.
-
-Accepted results and regeneration rules are in `.claude/RESULT_POLICY.md`. Do not modify a reported number manually; rerun with corrected code and verified data.
+`python scripts/generate_all_figures.py` regenerates every figure, table and number macro from the artifacts in a few seconds; it fits no model. See `docs/manuscripts/bayesbreak-paper/shared/FIGURES.md` for the pipeline and the plot style, and `.claude/RESULT_POLICY.md` for the rules on reported numbers. Never edit a reported number by hand.

@@ -5,7 +5,7 @@ called through a uniform Python API. **We do not re-implement any of these
 algorithms** — each wrapper drives the canonical upstream package and
 normalises its output into a `BaselineResult`.
 
-This is the §6 planned-external-comparator suite of the manuscript.
+The comparison with other methods on the real data (run E09-C, `scripts/run_e09c_comparators.py`) uses `pelt`, `optimal_partitioning`, `binary_segmentation`, `cbs` and `smuce` and is reported in the real-data section of the paper.
 
 ## Available algorithms
 
@@ -52,7 +52,8 @@ class BaselineResult:
 | Extra | What you get |
 |---|---|
 | `pip install bayesbreak[baselines]` | `ruptures` (covers PELT, optimal partitioning, BS, WBS). |
-| `pip install bayesbreak[baselines-r]` | `rpy2`. You also need an R install with `DNAcopy`, `stepR`, `mcp`, `rjags` — and the JAGS binary for `mcp`. |
+| `pip install bayesbreak[baselines-r]` | `rpy2`. You also need an R install with `DNAcopy` and `stepR` (and `mcp`, `rjags` and the JAGS binary for `rjmcmc`). |
+| `environment.yml` + `scripts/setup_r_packages.sh` (or `bash setup_env.sh --full`, or `docker/Dockerfile`) | Python 3.13, R 4.5, `rpy2`, `DNAcopy` 1.86, `stepR` 2.1-11: everything except `rjmcmc`. See `installation.md`. |
 
 Missing upstream deps raise a single readable `ImportError` pointing to
 the right install command:

@@ -1,55 +1,35 @@
-# BayesBreak: authoritative outstanding work
+# BayesBreak: outstanding work
 
-**Working state (2026-10-25):** All E00-E10 confirmatory experiments have been executed and verified. Implementation corrections are complete. Outstanding work is limited to E06 methodological audit, E09 scientific-completeness gaps, and manuscript integration of confirmed results.
+**State (2026-12-15).** Release 2.2.0 is being prepared as one arXiv replacement of the paper (decision D0, option b) together with the companion book. Code corrections, new families, registered runs, the figure pipeline, schematics and both manuscripts are updated, and the work is committed on the branch `release-2.2.0` (not pushed). Superseded outputs have been deleted (see `RESULT_POLICY.md`); experiment IDs no longer appear in either manuscript. The review process (`docs/review/bayesbreak/step01/`) has not started.
 
-## Experiment execution status
+## Reported runs
 
-| Experiment | Artifact SHA (first 16) | gate_pass | Scientific status |
+`RESULT_POLICY.md` lists every output behind the manuscripts. Runs added for this release:
+
+| ID | Type | Output | Status |
 |---|---|---|---|
-| E00 exact oracle | `03a4d1c38bfe08c1` | True | COMPLETE -- 380/380 oracle checks, max error 1.07e-14 |
-| E01 Gaussian calibration | `1e84a2673bc5b214` | True | COMPLETE |
-| E02 family portability | `621e2f1812b22ffa` | True | COMPLETE |
-| E03 irregular design | `e0d11782dcbd95ff` | True | COMPLETE |
-| E04 shared boundary | `0d135a601bdf32b1` | True | COMPLETE |
-| E05 latent templates | `d33f1c5e067d38ff` | True | COMPLETE |
-| E06 nonconjugate | `9739f69c790aae6f` | True | COMPLETE -- pg_vb/jj aliasing documented in manuscript; no independent PG-VB benchmarked |
-| E07 misspecification | `a038ac8e7e4a17b9` | True | COMPLETE |
-| E08 posterior prediction | `a23d9fe92c02724c` | True | COMPLETE (supersedes `cc26eda02dc82357`) |
-| E09 real data | `0f5281c46ee8976e` | True | INCOMPLETE -- see below |
-| E10 scaling | `bece422c9d90093f` | True | COMPLETE |
+| E01-R | replay | `805b1ff102fbebd4` | done; 856 first-run values reproduced before the first run was removed |
+| E03-P | corrective | `884d7574c3848540` | done; 100 datasets per gap width and template, each analysed under all five priors |
+| E04-R | replay | `7c87628f8b1d0fc2` | done; 516 first-run values reproduced |
+| E06-R | corrective | `4819fbd96afe4fd7` | done; reference, Laplace and JJ columns of the first run reproduced |
+| E08-M | new | `c9740fa8537a0e21` | done; 10 interior blocks per dataset, every declared model |
+| E09-R | corrective | `8415f21f2d8b6fd5` | done; 31 of 31 first-run fits reproduced; every ladder resolved except the Beta-response methylation fit with a uniform count prior (truncated at n/4) |
+| E09-X | new | `3c1e9a3a64c92053` | done |
+| E09-C | new | `7e7d11bb5b1a6c2a` | done; ruptures, CBS (DNAcopy 1.86.0) and SMUCE (stepR 2.1-11) in the conda environment of `environment.yml` |
+| E10-V | replay | `329a7c723956c7e1` | done; loop and vectorised recursions agree in all 15 cells; n = 4096 added |
+| TOY-S3, EX-1 | new | `4569062dfcbd9c53`, `7866f8a2d443b35f` | done |
 
-Supplemental results:
-- `results/supplemental/E09_ruptures_baselines/1aa2500bdfe56fb9/` -- ruptures v1.1.10 PELT/Dynp/BinSeg/BottomUp on welllog and CGH single_subject0.
-- `results/supplemental/E09_boundary_marginals/dc8432589c3fa528/` -- exact boundary-event marginals for 6 resolved E09 configurations; DP invariant verified (sum = k_map - 1 for all).
+## Outstanding
 
-## Outstanding implementation tasks
+- [ ] **Review process.** Start step 01 of the review workflow on the updated manuscripts (report session reviews, dev session executes the resulting plans).
+- [ ] **Docker image.** `docker/Dockerfile` has not been built in a Docker daemon yet; build it once on a machine with Docker and run the examples of `docker/README.md`.
+- [ ] **CGH coordinates.** CGH analyses use probe indices; no probe-to-chromosome map is applied, so no arm-level statements are made.
+- [ ] **Release.** Set the version and date in both `shared/metadata.tex`, `CITATION.cff` and `.zenodo.json` (still 2.1.0); build both packages from a clean checkout and read every page; `scripts/overleaf_sync.sh compare all` before any push; `python scripts/package_manuscripts.py` for the Overleaf and arXiv zips; arXiv comments field from the revision-history appendix; tag the software release that produced the outputs.
 
-None currently blocking manuscript.
+## Gates before release
 
-## Outstanding scientific tasks
-
-### E09 scientific-completeness gaps
-
-- [ ] **Methylation posterior mode**: Persistently truncated at k_max=120, P(k=120|y)~1.0. True MAP k unknown, likely well above 120. Must report as truncated; do not extrapolate.
-- [ ] **CGH pooled posterior mode**: Truncated at k_max=60. True MAP k unknown, k>60 certain. Cannot report MAP segments for pooled CGH.
-- [ ] **R baselines (CBS, SMUCE, Fearnhead)**: No R runtime available. These comparisons remain UNAVAILABLE. Do not substitute BayesBreak boundaries as ground truth for any baseline comparison.
-- [ ] **CGH genomic annotation**: No probe-coordinate-to-chromosome-arm mapping has been performed. Do not report arm-level CNV inferences without this annotation.
-- [ ] **Partition prior normalization under min-seg constraints**: The log C_k normalization constant must be verified to be comparable across different min_seg values before interpreting log-evidence differences as Bayes factors.
-
-### Manuscript integration
-
-- [x] **Paper result slots**: E06, E07, E08, E09, E10 all integrated with canonical artifact numbers. Duplicate labels resolved. Stale pre-E09 real-data section replaced. Appendix agreement tables (pre-E09, superseded) replaced with provenance note.
-- [x] **E09 manuscript text**: k_map=83 welllog reported correctly. Truncated fits marked with criterion and unknown-MAP note. CGH arm-level annotation explicitly not performed. SPX excluded per protocol.
-- [ ] **Book synchronization**: Audit book chapters against finalized model and paper proofs. No duplicate scientific run for the book.
-
-## Completed implementation work (for reference)
-
-- `src/bayesbreak/families/beta_obs.py`: Removed `likelihood_power_` that was scaling marginal log-likelihoods; BetaObs now computes ordinary marginal likelihoods.
-- `src/bayesbreak/families/binomial.py`: Same `likelihood_power_` correction.
-- `src/bayesbreak/base.py` (`_min_len_prior`): Fixed to return 1.0 for valid segments (log(1.0)=0.0) and 0.0 for invalid (fails `value > 0` check, assigned -inf). Previously returned 0.0 for valid segments causing all cells to fail.
-- Observation masks: explicit support for all-missing blocks with well-defined likelihoods.
-- CGH weighted segmentation: `sample_weight` correctly passed per-probe per-subject.
+`pytest -q` (fast and slow), `python .claude/skills/bayesbreak-release-audit/scripts/validate_protocols.py`, `python .claude/skills/bayesbreak-release-audit/scripts/check_active_repository.py`, `python scripts/build_registry.py --check`, `python scripts/figures/validate_inventory.py`, `python scripts/tables/check_manuscript_numbers.py`, `python scripts/check_manuscript_sync.py`, `python scripts/check_manuscript_ids.py`, and `make -C docs/manuscripts paper book` with no undefined references and no overfull boxes.
 
 ## Release acceptance
 
-Paper and book must compile from `docs/manuscripts/`; the paper must remain single-column with proofs immediately below all theorem-like statements and no em dashes in prose. Present statistical statements in the language of the published Bayesian changepoint, product-partition, conjugate-exponential-family and numerical-integration literature. No stale plan/history directory, duplicate source, speculative figure value or unsupported guarantee may be introduced.
+Both manuscripts compile from `docs/manuscripts/`; the paper is single column with proofs immediately below every theorem-like statement and no em dashes; British spelling (`scripts/british_spelling.py` reports no replacements); no experiment identifier or output hash in either manuscript. No stale plan or history directory, duplicate source, superseded output, unregistered result or unsupported claim.

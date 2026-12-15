@@ -35,8 +35,8 @@ preferred-citation:
       given-names: Omid
       affiliation: "sAIm Labs"
   title: >-
-    Generalized Hierarchical Bayesian Segmentation with Irregular Designs,
-    Multi-Sequence Hierarchies, and Grouped/Latent-Group Designs
+    Exact Bayesian segmentation with exponential-family segment models,
+    irregular designs and shared changepoints
   journal: "arXiv preprint"
   year: 2026
   url: "https://arxiv.org/abs/2603.14681"
