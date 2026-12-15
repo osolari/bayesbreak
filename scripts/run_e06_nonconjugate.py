@@ -318,6 +318,7 @@ def run_segmentation_propagation(
     X_design = np.arange(n, dtype=float).reshape(-1, 1)
 
     seg_results: list[SegResult] = []
+    fidelity_rows: list[dict[str, Any]] = []
 
     for rep in range(n_reps):
         ss = np.random.SeedSequence(cfg["seed_base"] + [cfg["seg_seed_offset"] + rep])
@@ -355,6 +356,37 @@ def run_segmentation_propagation(
             if method == "quadrature":
                 ref_bm = bm
                 ref_pk = pk
+                ref_lA0 = np.asarray(est.log_block_evidence_, dtype=float)
+                ref_map = sorted(map_b)
+            if cfg.get("fidelity") and ref_pk is not None:
+                from bayesbreak import dp as _dp
+
+                lA0 = np.asarray(est.log_block_evidence_, dtype=float)
+                tri = np.triu(np.ones_like(lA0, dtype=bool), k=1)
+                eps = np.zeros_like(lA0)
+                eps[tri] = np.abs(lA0[tri] - ref_lA0[tri])
+                E = _dp.max_path_error(eps, k_max)
+                lp, lr = np.log(np.maximum(pk, 1e-300)), np.log(np.maximum(ref_pk, 1e-300))
+                worst = 0.0
+                holds = True
+                for a in range(k_max):
+                    for b in range(k_max):
+                        if pk[a] > 0 and pk[b] > 0 and ref_pk[a] > 0 and ref_pk[b] > 0:
+                            d = abs((lp[a] - lp[b]) - (lr[a] - lr[b]))
+                            worst = max(worst, d)
+                            holds &= d <= E[a + 1] + E[b + 1] + 1e-9
+                k_ref = int(np.argmax(ref_pk)) + 1
+                fidelity_rows.append({
+                    "replicate": rep,
+                    "method": method,
+                    "tv_pk": 0.5 * float(np.abs(pk - ref_pk).sum()),
+                    "sup_marginal_diff": float(np.max(np.abs(bm - ref_bm))) if bm.size == ref_bm.size else float("nan"),
+                    "map_equal": bool(sorted(map_b) == ref_map),
+                    "max_block_abs_err": float(eps[tri].max()),
+                    "certificate_E_kref": float(E[k_ref]),
+                    "max_count_logodds_err": worst,
+                    "certificate_holds": bool(holds),
+                })
 
             # Boundary marginals at true boundary positions
             bm_at_true = []
@@ -377,6 +409,11 @@ def run_segmentation_propagation(
         if rep % 20 == 0:
             logger.info("Segmentation rep %d/%d done", rep + 1, n_reps)
 
+    if fidelity_rows:
+        with open(output_dir / "fidelity.csv", "w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(fidelity_rows[0].keys()))
+            writer.writeheader()
+            writer.writerows(fidelity_rows)
     return seg_results
 
 
@@ -754,9 +791,24 @@ def _write_figures(
 # ---------------------------------------------------------------------------
 
 def main() -> None:
+    import argparse
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import _supplemental
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    _supplemental.add_cli(parser)
+    args = parser.parse_args()
     cfg = E06_CONFIG
-    cfg_sha = _config_sha256()
-    output_dir = Path("results/confirmatory/E06_nonconjugate") / cfg_sha[:16]
+    if args.supplemental:
+        cfg = dict(E06_CONFIG)
+        cfg.update({"fidelity": True, "seg_reference": "adaptive_gauss_hermite_80"})
+        if args.quick:
+            cfg.update({"n_replicates_block": 3, "seg_n_replicates": 2})
+        output_dir, cfg_sha, cfg = _supplemental.prepare(args.supplemental, cfg, Path(__file__))
+    else:
+        cfg_sha = _config_sha256()
+        output_dir = Path("results/confirmatory/E06_nonconjugate") / cfg_sha[:16]
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "figures").mkdir(exist_ok=True)
     (output_dir / "tables").mkdir(exist_ok=True)
@@ -775,7 +827,8 @@ def main() -> None:
     logger.info("Output directory: %s", output_dir)
     logger.info("=" * 70)
 
-    _write_manifest(output_dir, cfg, cfg_sha)
+    if not args.supplemental:
+        _write_manifest(output_dir, cfg, cfg_sha)
 
     # ---------- Block oracle experiment ----------
     B_values = cfg["block_sizes"]

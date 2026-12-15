@@ -1,0 +1,29 @@
+{
+  "well_log.txt": {
+    "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/master/datasets/well_log/well_log.txt",
+    "dataset": "welllog",
+    "origin": "Ó Ruanaidh and Fitzgerald (1996) well-log NMR series as distributed by the Turing Change Point Dataset (TCPD)",
+    "licence": "MIT (TCPD repository; see LICENSE.TCPD.txt)",
+    "sha256": "cd2a1be7dd895e92e28f00cc522d8c2721b67208ecb6ef942547b797d6dccb7a",
+    "bytes": 56700,
+    "retrieved_utc": "2026-12-15"
+  },
+  "ACGH.RData": {
+    "url": "https://raw.githubusercontent.com/cran/ecp/master/data/ACGH.RData",
+    "dataset": "cgh",
+    "origin": "Array-CGH data of Bleakley and Vert (2011) as distributed in the R package ecp (CRAN)",
+    "licence": "GPL (>= 2), the licence of the ecp package; redistributed unmodified as a separate data file",
+    "sha256": "b82da97ffe6b5c431a60c3f811ee5c339708562126ed4a3d0b0344f2f2e09a63",
+    "bytes": 731060,
+    "retrieved_utc": "2026-12-15"
+  },
+  "test1.myCpG.txt": {
+    "url": "https://raw.githubusercontent.com/al2na/methylKit/master/inst/extdata/test1.myCpG.txt",
+    "dataset": "methylation",
+    "origin": "methylKit example bisulfite-sequencing CpG table (Akalin et al. 2012)",
+    "licence": "Artistic-2.0, the licence of the methylKit package; redistributed unmodified",
+    "sha256": "f823f0eebd6ec44994c28882c1b7d16ea21eaf32ee49c93a1a149c5096b5b54e",
+    "bytes": 89437,
+    "retrieved_utc": "2026-12-15"
+  }
+}

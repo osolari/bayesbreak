@@ -1,6 +1,6 @@
 # BayesBreak prospective experiment protocols E00-E10
 
-**Protocol definition status:** The specifications below are the *frozen prospective designs* written before any confirmatory results were examined. They must not be changed after a run begins. Execution results live in `results/confirmatory/<id>/` and are governed by `.claude/RESULT_POLICY.md`.
+**Protocol definition status:** The specifications below are the *frozen prospective designs* written before any confirmatory results were examined. They must not be changed after a run begins. The outputs that the manuscripts report are listed in `.claude/RESULT_POLICY.md` (first runs superseded by a supplement of section 12 were removed in release 2.2.0). Experiment identifiers are internal and never appear in the manuscripts.
 
 **Execution status (as of 2026-10-26):** All E00-E10 have been executed with gate_pass=True. Artifact hashes and scientific-completeness notes are in `.claude/CURRENT_WORK.md`. Outstanding gaps (E09 posterior truncation, R baselines unavailable) are documented there. These protocol definitions remain the authority for any re-run or extension.
 
@@ -140,11 +140,92 @@
 
 **Output**: Figure P5 and full supplement timing/memory matrix. Include failure reasons and timeout thresholds when any cell cannot complete.
 
-## 11. Promotion of planned figures and tables
+## 11. Generating figures and tables
 
-1. Read `references/figure_table_register.md`, identify the matching figure label and TeX fragment.
+1. Figures: `scripts/figures/extract.py` (artifact to figure data with source hashes) then `render.py`; tables and number macros: `scripts/tables/build_tables.py`. The manuscript element registry is `results/registry.json` (`scripts/build_registry.py --check`).
 2. Complete all design cells or state a clearly predefined subset/withdrawn cells under a protocol amendment before seeing outcome values.
 3. Generate figures from `metrics.csv`/parquet with observed counts, confidence bands and reference semantics. No mock curves in final results.
 4. Generate TeX table numbers from machine-readable metrics; verify captions, number of replicates, significance of uncertainty intervals, unit of analyses, family/parameter naming, and correct metric denominator.
 5. Archive SVG/PDF/PNG and source Python, hash them and the exact TeX fragment. Update the manuscript to remove `Planned` only for completed tables/figures; leave other slots as placeholders.
 6. Recompile paper single-column and book separately, verify plots and tables visually, then update the release ledgers.
+
+## 12. Registered supplements
+
+Each supplement below was entered in `protocols/experiments.json` before it ran, with its parent artifact, reason and acceptance test; outputs go to `results/supplemental/<ID>/<sha16>/` through `scripts/_supplemental.py`. Replays had to reproduce every reported parent value to 1e-12 relative error before their additional outputs were used, and did. In release 2.2.0 every parent listed below was removed from `results/` because the supplement supersedes it (`results/` keeps only reported outputs); the runners skip the reproduction check unless the parent is regenerated with its first-run runner. The section numbers 1-11 above describe the first-run designs; the reported designs are those of the supplements where one exists.
+
+### E01-R (replay)
+
+- Parent: `results/confirmatory/E01_gaussian_calibration/1e84a2673bc5b214` (removed in 2.2.0)
+- Reason: Replay of E01 with unchanged configuration and seeds to store per-position boundary probabilities (conditional on k_map and mixed over k) and exact window-event probabilities for tau in {2,5}, which the confirmatory artifact summarised away.
+- Acceptance: every metrics.csv column of the parent reproduces to 1e-12 relative
+- Outputs: `metrics.csv`, `per_replicate.npz`, `calibration_bins.csv`
+
+### E03-P (corrective)
+
+- Parent: `results/confirmatory/E03_irregular_design/e0d11782dcbd95ff` (removed in 2.2.0)
+- Reason: E03 analysed different simulated datasets under each prior, so prior comparisons were unpaired. E03-P analyses one dataset per replicate under every prior (common random numbers) and adds prior E, the gap-based Poisson hazard with intensity fixed so that the prior expected number of changes over the design equals k*-1.
+- Acceptance: paired per-replicate metrics for every prior; protocol text matches execution
+- Outputs: `metrics.csv`, `paired_differences.csv`
+
+### E04-R (replay)
+
+- Parent: `results/confirmatory/E04_shared_boundary/0d135a601bdf32b1` (removed in 2.2.0)
+- Reason: Replay of E04 with unchanged configuration and seeds adding the metrics promised in the protocol: pooled MAP against each sequence's own truth and against the union of truths, independent fits, and a known-group oracle (partial-sharing baseline).
+- Acceptance: existing metric columns reproduce the parent to 1e-12 relative
+- Outputs: `metrics.csv`
+
+### E06-R (corrective)
+
+- Parent: `results/confirmatory/E06_nonconjugate/9739f69c790aae6f` (removed in 2.2.0)
+- Reason: The parallel-EP site normaliser omitted the mean terms 0.5(m_cav^2/v_cav - m_tilt^2/v_tilt), biasing EP block evidence by up to about 30 nats at p in {0.05, 0.95}; the reference quadrature in the estimator was prior-centred and is now mode-centred. E06-R reruns the E06 design with the corrected EP and adaptive quadrature and adds count-posterior fidelity metrics and the error certificate E_k.
+- Acceptance: Laplace and JJ block columns reproduce the parent to 1e-12 relative; EP columns are superseded
+- Outputs: `metrics.csv`, `seg_results.csv`, `fidelity.csv`
+
+### E08-M (new)
+
+- Parent: `none`
+- Reason: Held-out prediction for the three real datasets, used as the cross-model comparison rule for E09-X: ten interior blocks per dataset, endpoints retained, training-only conditioning, every E09-X model scored on identical splits; randomised PIT for count models.
+- Acceptance: all real-data prediction numbers in the manuscript come from this artifact
+- Outputs: `splits.json`, `scores.csv`, `paired_differences.csv`
+
+### E09-R (corrective)
+
+- Parent: `results/confirmatory/E09_real_data/0f5281c46ee8976e` (removed in 2.2.0)
+- Reason: E09 configurations rerun with the real-data guard (verified vendored raw files; the arrays match the parent's recorded data hashes) and full outputs (MAP boundaries, p(k|y), conditional and mixed marginals, Bayes mean and sd), plus k_max ladders extended for cells truncated at the parent's ceiling until P(k_max|y) < 0.01 or k_max = n/4.
+- Acceptance: the parent's per-cell log evidence and k_map reproduce to 1e-12 relative on the shared ladder
+- Outputs: `metrics.json`, `cells/*.npz`
+
+### E09-X (new)
+
+- Parent: `none`
+- Reason: Predeclared model sets per dataset. Well-log: Gaussian known variance vs Normal-Inverse-Gamma. CGH subject 0: known precision, sigma^2 inflation {1,2,4}, NIG. Pooled CGH: pooled MAP vs union of per-subject MAPs. Methylation: Binomial counts on genomic coordinates with index-uniform and design-aware priors, Beta-Binomial with type-II ML phi, Beta response. Evidence is compared only within one observation model and prior family; across observation models by E08-M held-out log score. Every declared model is reported.
+- Acceptance: model set and comparison rule fixed before the run
+- Outputs: `metrics.json`, `cells/*.npz`
+
+### E09-C (new)
+
+- Parent: `none` (replaces E09-B, whose ruptures-only artifact was removed in 2.2.0)
+- Reason: Compares other segmentation methods with the BayesBreak MAP boundaries of the final E09-R fit (p(k) proportional to 4^-(k-1)): circular binary segmentation (Bioconductor `DNAcopy::segment`, alpha 0.01, 10000 permutations, undo.splits none, seed 0), SMUCE (`stepR::stepFit`, family gauss, alpha 0.05) and the ruptures comparators (l2 cost, jump 1, min_size 2; PELT with BIC 2 sigma^2 log n and MBIC 3 sigma^2 log n; Dynp for n <= 1200 and BinSeg with the count matched to the BayesBreak MAP). Datasets: well-log (full and every 8th observation) and CGH subject 1, unweighted for every comparator. Agreement is F1 at tau in {0,3,10} and the Hausdorff distance; it is not accuracy. Runs in the environment of `environment.yml` after `scripts/setup_r_packages.sh`.
+- Acceptance: every comparator returns a boundary set on every dataset, or the artifact records why not; no agreement value against an empty reference
+- Outputs: `metrics.json`
+
+### TOY-S3 (new)
+
+- Parent: `none`
+- Reason: Exact-enumeration toy for the decision-rule schematic: Gaussian, n = 24, first seed (from 0) for which coordinatewise boundary modes, the joint MAP and the posterior-mean step locations differ.
+- Acceptance: DP equals enumeration
+- Outputs: `toy.json`
+
+### EX-1 (new)
+
+- Parent: `none`
+- Reason: Archive the Gaussian worked example of the results section (previously regenerated by a figure script without an artifact): three segments, empirical-Bayes hyperparameters, k_max = 10, mixed-k Bayes curve with standard deviation, boundary marginals and p(k|y).
+- Acceptance: the artifact stores every exported quantity used in the worked-example figure and table
+- Outputs: `example.json`
+
+### E10-V (replay)
+
+- Parent: `results/confirmatory/E10_scaling/bece422c9d90093f` (removed in 2.2.0)
+- Reason: Release 2.2.0 replaces the per-(k, j) interpreter loops of the forward and backward recursions with one array reduction per k. E10-V reruns the E10 grid (same data, warm-up, repeats and one BLAS thread) with the vectorized recursions and times the retained loop reference in the same session, so that both are measured on one machine. It also times the vectorized recursions at n = 4096 (k_max = 20, one warm-up, three repeats), beyond the confirmatory grid.
+- Acceptance: k_map equals the parent in every parent cell; vectorized and loop recursions agree to 1e-10 in every parent cell
+- Outputs: `metrics.json`

@@ -12,13 +12,13 @@ ROOT = Path(__file__).resolve().parents[4]
 EXCLUDED_PATHS = [
     'docs/revision', 'docs/manuscripts/executive',
     'docs/manuscripts/presentation_handoffs',
-    'docs/manuscripts/shared/handoffs',
+    'docs/manuscripts/bayesbreak-paper/shared/handoffs',
     'results/phase6', 'results/phase7',
     'provenance',
     'scripts/tables/baselines_on_cached.py',
-    'docs/manuscripts/shared/figures/results/baselines_metrics.json',
-    'docs/manuscripts/shared/figures/results/baselines_metrics.txt',
-    'docs/manuscripts/shared/metadata/experiment_protocols.json',
+    'docs/manuscripts/bayesbreak-paper/shared/figures/results/baselines_metrics.json',
+    'docs/manuscripts/bayesbreak-paper/shared/figures/results/baselines_metrics.txt',
+    'docs/manuscripts/bayesbreak-paper/shared/metadata/experiment_protocols.json',
     'docs/manuscripts/book/SYNC_STATUS.md',
 ]
 ACTIVE_FILES = [
@@ -26,7 +26,7 @@ ACTIVE_FILES = [
     '.claude/RESULT_POLICY.md',
     '.claude/skills/bayesbreak-release-audit/SKILL.md',
     '.claude/skills/bayesbreak-release-audit/protocols/experiments.json',
-    'docs/manuscripts/paper/main.tex', 'docs/manuscripts/book/main.tex',
+    'docs/manuscripts/bayesbreak-paper/main.tex', 'docs/manuscripts/bayesbreak-book/book/main.tex',
 ]
 BANNED_REFERENCES = re.compile(
     r'docs/revision/|results/phase[0-9]+/|EPR-BB-[0-9]+|REV-BB-[0-9]+'
@@ -39,11 +39,11 @@ def run():
         assert not (ROOT/name).exists(), f'obsolete path: {name}'
     for name in ACTIVE_FILES:
         assert (ROOT/name).is_file(), f'missing canonical file: {name}'
-    assert (ROOT/'docs/manuscripts/paper/main.tex').read_text().find('11pt,onecolumn') >= 0
+    assert (ROOT/'docs/manuscripts/bayesbreak-paper/main.tex').read_text().find('11pt,onecolumn') >= 0
     assert list((ROOT/'.claude/skills').glob('*/SKILL.md')) and len(list((ROOT/'.claude/skills').glob('*/SKILL.md'))) == 1
     scan = [ROOT/'CLAUDE.md'] + sorted((ROOT/'.claude').rglob('*.md'))
     scan += sorted((ROOT/'docs/manuscripts/book').rglob('*.tex'))
-    scan += sorted((ROOT/'docs/manuscripts/paper').rglob('*.tex'))
+    scan += sorted((ROOT/'docs/manuscripts/bayesbreak-paper').rglob('*.tex'))
     scan += [ROOT/'README.md', ROOT/'docs/manuscripts/README.md']
     bad = []
     for path in scan:

@@ -135,7 +135,7 @@ nb03 = [
     ),
     md("## 3. S&P 500 volatility regimes (Gaussian on log squared returns)"),
     code(
-        "spx = load_spx()\n"
+        "spx = load_spx(allow_simulated=True)  # simulated analog unless yfinance is installed\n"
         "print('source:', spx.source, ' n:', spx.y.size)\n"
         "\n"
         "y_spx = spx.y[::4]              # stride-4 subsample for speed\n"

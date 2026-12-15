@@ -14,14 +14,19 @@ import sys
 def main() -> int:
     skill = Path(__file__).resolve().parents[1]
     root = skill.parents[2]
-    paper = root / "docs/manuscripts/paper"
+    paper = root / "docs/manuscripts/bayesbreak-paper"
     payload = json.loads((skill / "protocols/experiments.json").read_text())
     exp = payload["experiments"]
-    assert payload["status"] == "planned_not_executed"
+    assert payload["status"] in {"planned_not_executed", "executed_with_registered_supplements"}
     ids = [item["id"] for item in exp]
-    assert ids == [f"E{i:02d}" for i in range(11)], ids
+    assert ids[:11] == [f"E{i:02d}" for i in range(11)], ids
+    # Corrective, replay and new experiments are registered after E10 and name
+    # their parent confirmatory experiment (or "none" for new designs).
+    for item in exp[11:]:
+        assert item.get("parent") is not None, item["id"]
+        assert item.get("reason"), item["id"]
     abstract = (paper / "sections/00-abstract.tex").read_text()
-    shared = root / "docs/manuscripts/shared"
+    shared = root / "docs/manuscripts/bayesbreak-paper/shared"
     section_files = list((paper / "sections").glob("*.tex"))
     fig_defs = list((shared / "figures/defs").glob("*.tex"))
     tab_defs = list((shared / "tables/defs").glob("*.tex"))
@@ -32,7 +37,6 @@ def main() -> int:
     assert "\\documentclass[11pt,onecolumn]" in (paper / "main.tex").read_text()
     assert "\\section{Problem formulation and notation}" in tex
     assert "\\section{Experimental protocols}" in tex
-    assert "TBD" in tex and "Planned Figure" in tex
     assert "\\EstablishedTag" not in tex and "\\ConditionalTag" not in tex
     # Em-dash and triple-dash checks apply only to prose section files, not table bodies.
     sections_tex = "\n".join(p.read_text() for p in section_files)
@@ -44,7 +48,10 @@ def main() -> int:
             label = item.get(key)
             if label is not None:
                 assert f"\\label{{{label}}}" in tex, (item["id"], label)
-        assert item["id"] in tex, item["id"]
+        if item["id"] in ids[:11]:
+            # Studies are referred to by section, never by identifier
+            # (scripts/check_manuscript_ids.py enforces the latter).
+            assert f"\\label{{sec:{item['id'].lower()}}}" in tex, item["id"]
     for p in (paper / "sections").glob("*.tex"):
         data = p.read_text()
         for env in ("theorem", "proposition", "lemma", "corollary"):

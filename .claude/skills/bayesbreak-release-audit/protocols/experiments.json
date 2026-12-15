@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "status": "planned_not_executed",
-  "revision": "2026-10-21-2",
+  "status": "executed_with_registered_supplements",
+  "revision": "2026-12-15-4",
   "seed_scheme": "np.random.SeedSequence([20261021, experiment_numeric_id, cell_index, replicate])",
   "default_numeric_precision": "float64",
   "default_prior": {
@@ -75,7 +75,7 @@
         "oracle_checks.json"
       ],
       "paper_figure_label": null,
-      "paper_table_label": "tab:planned-oracles-paper"
+      "paper_table_label": "tab:E00-oracles"
     },
     {
       "id": "E01",
@@ -103,8 +103,10 @@
       },
       "k_max": 12,
       "replicates": 100,
-      "paper_figure_label": "fig:planned-calibration-paper",
-      "paper_table_label": "tab:planned-recovery-paper"
+      "paper_figure_label": "fig:E01-calibration-paper",
+      "paper_table_label": "tab:E01-recovery-paper",
+      "reported_by": "E01-R",
+      "first_run_artifact_retained": false
     },
     {
       "id": "E02",
@@ -124,8 +126,8 @@
       "replicates_conjugate": 100,
       "replicates_beta": 50,
       "k_max": 10,
-      "paper_figure_label": null,
-      "paper_table_label": "tab:planned-recovery-paper"
+      "paper_figure_label": "fig:E02-recovery-paper",
+      "paper_table_label": "tab:E02-recovery-paper"
     },
     {
       "id": "E03",
@@ -155,8 +157,10 @@
       ],
       "replicates": 100,
       "k_max": 8,
-      "paper_figure_label": "fig:planned-irregular-paper",
-      "paper_table_label": null
+      "paper_figure_label": "fig:E03-irregular-paper",
+      "paper_table_label": "tab:E03-paired",
+      "reported_by": "E03-P",
+      "first_run_artifact_retained": false
     },
     {
       "id": "E04",
@@ -180,8 +184,10 @@
       ],
       "replicates": 100,
       "k_max": 8,
-      "paper_figure_label": "fig:planned-hierarchical-paper",
-      "paper_table_label": null
+      "paper_figure_label": "fig:E04-pooled",
+      "paper_table_label": "tab:E04-replay",
+      "reported_by": "E04-R",
+      "first_run_artifact_retained": false
     },
     {
       "id": "E05",
@@ -220,8 +226,8 @@
       "restarts": 5,
       "max_iterations": 100,
       "k_max": 8,
-      "paper_figure_label": "fig:planned-hierarchical-paper",
-      "paper_table_label": null
+      "paper_figure_label": "fig:E05-templates",
+      "paper_table_label": "tab:E05-latent"
     },
     {
       "id": "E06",
@@ -253,8 +259,10 @@
         "jj",
         "ep_if_validated"
       ],
-      "paper_figure_label": "fig:planned-nonconjugate-paper",
-      "paper_table_label": "tab:planned-nonconjugate-paper"
+      "paper_figure_label": "fig:E06-nonconjugate",
+      "paper_table_label": "tab:E06-corrected",
+      "reported_by": "E06-R",
+      "first_run_artifact_retained": false
     },
     {
       "id": "E07",
@@ -279,8 +287,8 @@
       ],
       "replicates": 100,
       "k_max": 10,
-      "paper_figure_label": null,
-      "paper_table_label": "tab:planned-robustness-paper"
+      "paper_figure_label": "fig:E07-robustness-paper",
+      "paper_table_label": "tab:E07-robustness"
     },
     {
       "id": "E08",
@@ -314,8 +322,8 @@
         ]
       ],
       "real_holdout_intervals": 5,
-      "paper_figure_label": null,
-      "paper_table_label": "tab:planned-robustness-paper"
+      "paper_figure_label": "fig:E08-prediction-paper",
+      "paper_table_label": null
     },
     {
       "id": "E09",
@@ -347,8 +355,11 @@
       ],
       "strict_data_source": true,
       "no_simulated_fallback": true,
-      "paper_figure_label": "fig:planned-external-paper",
-      "paper_table_label": "tab:planned-external-paper"
+      "paper_figure_label": "fig:welllog-paper",
+      "paper_table_label": "tab:real-summary-paper",
+      "reported_by": "E09-R",
+      "first_run_artifact_retained": false,
+      "comparators_note": "Comparators were run in E09-C: ruptures PELT (BIC, MBIC), Dynp and BinSeg (count matched), CBS (DNAcopy) and SMUCE (stepR). Wild binary segmentation and a Fearnhead sampler were not run."
     },
     {
       "id": "E10",
@@ -370,7 +381,252 @@
       "repeats": 7,
       "blas_threads": 1,
       "paper_figure_label": "fig:E10-scaling-paper",
-      "paper_table_label": null
+      "paper_table_label": "tab:E10-scaling-paper",
+      "reported_by": "E10-V",
+      "first_run_artifact_retained": false
+    },
+    {
+      "id": "E01-R",
+      "name": "gaussian_calibration_replay",
+      "type": "replay",
+      "parent": "results/confirmatory/E01_gaussian_calibration/1e84a2673bc5b214",
+      "reason": "Replay of E01 with unchanged configuration and seeds to store per-position boundary probabilities (conditional on k_map and mixed over k) and exact window-event probabilities for tau in {2,5}, which the confirmatory artifact summarised away.",
+      "acceptance": "every metrics.csv column of the parent reproduces to 1e-12 relative",
+      "outputs": [
+        "metrics.csv",
+        "reproduction.json",
+        "cells/*.npz"
+      ],
+      "summary": "Replay of E01 storing per-cut boundary and window probabilities; adds a uniform count prior on the same datasets.",
+      "parent_retained": false,
+      "parent_note": "The parent artifact was removed from the repository in release 2.2.0 because this run supersedes it; the runner skips the reproduction check unless the parent is regenerated with the first-run runner."
+    },
+    {
+      "id": "E03-P",
+      "name": "irregular_design_paired",
+      "type": "corrective",
+      "parent": "results/confirmatory/E03_irregular_design/e0d11782dcbd95ff",
+      "reason": "E03 analysed different simulated datasets under each prior, so prior comparisons were unpaired. E03-P analyses one dataset per replicate under every prior (common random numbers) and adds prior E, the gap-based Poisson hazard with intensity fixed so that the prior expected number of changes over the design equals k*-1.",
+      "acceptance": "paired per-replicate metrics for every prior; protocol text matches execution",
+      "outputs": [
+        "metrics.csv",
+        "paired_differences.csv"
+      ],
+      "summary": "E03 priors compared on common simulated datasets; adds the Poisson gap hazard.",
+      "parent_retained": false,
+      "parent_note": "The parent artifact was removed from the repository in release 2.2.0 because this run supersedes it; the runner skips the reproduction check unless the parent is regenerated with the first-run runner."
+    },
+    {
+      "id": "E04-R",
+      "name": "shared_boundary_replay",
+      "type": "replay",
+      "parent": "results/confirmatory/E04_shared_boundary/0d135a601bdf32b1",
+      "reason": "Replay of E04 with unchanged configuration and seeds adding the metrics promised in the protocol: pooled MAP against each sequence's own truth and against the union of truths, independent fits, and a known-group oracle (partial-sharing baseline).",
+      "acceptance": "existing metric columns reproduce the parent to 1e-12 relative",
+      "outputs": [
+        "metrics.csv"
+      ],
+      "summary": "Replay of E04 storing MAP boundaries; scores against each sequence's own and the union of generating boundaries; known-group pooling.",
+      "parent_retained": false,
+      "parent_note": "The parent artifact was removed from the repository in release 2.2.0 because this run supersedes it; the runner skips the reproduction check unless the parent is regenerated with the first-run runner."
+    },
+    {
+      "id": "E06-R",
+      "name": "nonconjugate_oracles_corrected_ep",
+      "type": "corrective",
+      "parent": "results/confirmatory/E06_nonconjugate/9739f69c790aae6f",
+      "reason": "The parallel-EP site normaliser omitted the mean terms 0.5(m_cav^2/v_cav - m_tilt^2/v_tilt), biasing EP block evidence by up to about 30 nats at p in {0.05, 0.95}; the reference quadrature in the estimator was prior-centred and is now mode-centred. E06-R reruns the E06 design with the corrected EP and adaptive quadrature and adds count-posterior fidelity metrics and the error certificate E_k.",
+      "acceptance": "Laplace and JJ block columns reproduce the parent to 1e-12 relative; EP columns are superseded",
+      "outputs": [
+        "metrics.csv",
+        "seg_results.csv",
+        "fidelity.csv"
+      ],
+      "summary": "E06 with the corrected expectation-propagation site normalizer; count-posterior fidelity and the error certificate.",
+      "parent_retained": false,
+      "parent_note": "The parent artifact was removed from the repository in release 2.2.0 because this run supersedes it; the runner skips the reproduction check unless the parent is regenerated with the first-run runner."
+    },
+    {
+      "id": "E08-M",
+      "name": "real_data_heldout_prediction",
+      "type": "new",
+      "parent": "none",
+      "reason": "Held-out prediction for the three real datasets, used as the cross-model comparison rule for E09-X: ten interior blocks per dataset, endpoints retained, training-only conditioning, every E09-X model scored on identical splits; randomised PIT for count models.",
+      "acceptance": "all real-data prediction numbers in the manuscript come from this artifact",
+      "outputs": [
+        "splits.json",
+        "scores.json",
+        "paired_differences.json"
+      ],
+      "design": {
+        "splits": "10 non-overlapping interior blocks per dataset, block length 40 (well-log), 20 (CGH subject 0), 20 (methylation); first and last 5% of positions never held out; block starts drawn with np.random.default_rng([20261021, 8, dataset_index]) and fixed in splits.json before any fit",
+        "fit": "each model is refitted on the training points only (held-out points removed), with k_max equal to that model's final E09-X k_max",
+        "score": "posterior predictive log density of each held-out point under the training-data MAP partition (Case A pointwise predictive), extrapolation='error'",
+        "count_models": "randomised PIT of held-out counts under the same predictive",
+        "comparison": "per-split paired differences of summed held-out log scores"
+      },
+      "models": "all E09-X models except CGH-POOL and CGH-UNION",
+      "summary": "Held-out prediction on the three real datasets for every declared model, on identical interior blocks."
+    },
+    {
+      "id": "E09-R",
+      "name": "real_data_corrective",
+      "type": "corrective",
+      "parent": "results/confirmatory/E09_real_data/0f5281c46ee8976e",
+      "reason": "E09 configurations rerun with the real-data guard (verified vendored raw files; the arrays match the parent's recorded data hashes) and full outputs (MAP boundaries, p(k|y), conditional and mixed marginals, Bayes mean and sd), plus k_max ladders extended for cells truncated at the parent's ceiling until P(k_max|y) < 0.01 or k_max = n/4.",
+      "acceptance": "the parent's per-cell log evidence and k_map reproduce to 1e-12 relative on the shared ladder",
+      "outputs": [
+        "metrics.json",
+        "cells/*.npz"
+      ],
+      "summary": "E09 refitted from verified raw files with full posterior outputs and extended k_max ladders.",
+      "parent_retained": false,
+      "parent_note": "The parent artifact was removed from the repository in release 2.2.0 because this run supersedes it; the runner skips the reproduction check unless the parent is regenerated with the first-run runner."
+    },
+    {
+      "id": "E09-X",
+      "name": "real_data_extended_models",
+      "type": "new",
+      "parent": "none",
+      "reason": "Predeclared model sets per dataset. Well-log: Gaussian known variance vs Normal-Inverse-Gamma. CGH subject 0: known precision, sigma^2 inflation {1,2,4}, NIG. Pooled CGH: pooled MAP vs union of per-subject MAPs. Methylation: Binomial counts on genomic coordinates with index-uniform and design-aware priors, Beta-Binomial with type-II ML phi, Beta response. Evidence is compared only within one observation model and prior family; across observation models by E08-M held-out log score. Every declared model is reported.",
+      "acceptance": "model set and comparison rule fixed before the run",
+      "outputs": [
+        "metrics.json",
+        "cells/*.npz"
+      ],
+      "models": {
+        "welllog": [
+          {
+            "id": "WL-G",
+            "family": "BayesBreakGaussian",
+            "settings": "sigma2 = robust MAD-of-differences estimate, nu and rho2 by empirical Bayes (as E09)",
+            "partition_prior": "index-uniform"
+          },
+          {
+            "id": "WL-NIG",
+            "family": "BayesBreakGaussianNIG",
+            "settings": "empirical-Bayes defaults (a0 = 2, b0 = sigma2_hat, kappa0 = sigma2_hat / rho2_hat)",
+            "partition_prior": "index-uniform"
+          }
+        ],
+        "cgh_subject0": [
+          {
+            "id": "CGH-G1",
+            "family": "BayesBreakGaussian",
+            "settings": "known precision w_r (rolling MAD), sigma2 = median robust estimate over subjects, N(0, 4) mean prior (as E09)"
+          },
+          {
+            "id": "CGH-G2",
+            "family": "BayesBreakGaussian",
+            "settings": "as CGH-G1 with sigma2 inflated by 2"
+          },
+          {
+            "id": "CGH-G4",
+            "family": "BayesBreakGaussian",
+            "settings": "as CGH-G1 with sigma2 inflated by 4"
+          },
+          {
+            "id": "CGH-NIG",
+            "family": "BayesBreakGaussianNIG",
+            "settings": "precision multipliers w_r, empirical-Bayes defaults"
+          }
+        ],
+        "cgh_pooled": [
+          {
+            "id": "CGH-POOL",
+            "family": "SharedBoundaryReplicatesSegmenter(BayesBreakGaussian)",
+            "settings": "as E09-R pooled"
+          },
+          {
+            "id": "CGH-UNION",
+            "family": "BayesBreakGaussian per subject",
+            "settings": "CGH-G1 settings for each of the 43 subjects; union of MAP boundaries and per-subject agreement with the pooled MAP at tau in {0, 3, 10}"
+          }
+        ],
+        "methylation": [
+          {
+            "id": "METH-BIN",
+            "family": "BayesBreakBinomial",
+            "settings": "y = numCs, trials = coverage, Beta(1, 1) segment prior",
+            "partition_prior": "index-uniform"
+          },
+          {
+            "id": "METH-BIN-GAP",
+            "family": "BayesBreakBinomial",
+            "settings": "as METH-BIN",
+            "partition_prior": "gap-based Poisson hazard on genomic coordinates, lambda = 1 / (x_n - x_1) (one expected change over the sequenced span; boundary odds then grow in proportion to the gap length for all but the largest gaps)"
+          },
+          {
+            "id": "METH-BB",
+            "family": "BayesBreakBetaBinomialMean",
+            "settings": "y = numCs, trials = coverage, Beta(1, 1), phi by type-II ML over {2, 5, 10, 20, 50, 100, 1000} at k_max = 120",
+            "partition_prior": "index-uniform"
+          },
+          {
+            "id": "METH-BETA",
+            "family": "BayesBreakBetaObs",
+            "settings": "fractions clipped to [0.001, 0.999], phi_r = coverage (as E09)",
+            "partition_prior": "index-uniform"
+          }
+        ]
+      },
+      "rules": {
+        "count_prior": "geometric_0.25",
+        "k_max_ladder": "start at 60; multiply by 1.5 (ceil) while k_map = k_max or P(k_max|y) >= 0.01, up to floor(n/4); report truncation at the ceiling",
+        "comparison": "log evidence compared only between models with the same observation model and data (METH-BIN vs METH-BIN-GAP; CGH-G1/G2/G4 are different likelihoods and are compared by held-out score); across observation models by the E08-M held-out log score",
+        "reporting": "every declared model is reported"
+      },
+      "summary": "Declared model sets for the real data: unknown variance, inflated noise, count models, pooled versus separate CGH fits."
+    },
+    {
+      "id": "E09-C",
+      "name": "real_data_comparators_python_and_r",
+      "type": "new",
+      "parent": "none",
+      "reason": "Compares other segmentation methods with the BayesBreak MAP boundaries: circular binary segmentation (Bioconductor DNAcopy::segment, alpha 0.01, 10000 permutations, undo.splits none, seed 0) and SMUCE (stepR::stepFit, family gauss, alpha 0.05, noise level estimated by stepR), and the ruptures comparators (l2 cost, jump 1, min_size 2; PELT with BIC 2 sigma^2 log n and MBIC 3 sigma^2 log n; Dynp for n <= 1200 and BinSeg with the change-point count matched to the BayesBreak MAP), all in one artifact. Datasets: well-log (full and every 8th observation) and CGH subject 1, unweighted for every comparator. Reference: BayesBreak MAP boundaries of the final E09-R fit with p(k) proportional to 4^-(k-1). Agreement is F1 at tau in {0,3,10} and the Hausdorff distance; it is not accuracy. Runs in the environment of environment.yml (R 4.5, rpy2) after scripts/setup_r_packages.sh.",
+      "acceptance": "every comparator returns a boundary set on every dataset, or the artifact records why not; no agreement value against an empty reference",
+      "outputs": [
+        "metrics.json"
+      ],
+      "summary": "Comparators on the real data (ruptures PELT, Dynp, BinSeg; CBS; SMUCE) scored against the BayesBreak MAP boundaries."
+    },
+    {
+      "id": "TOY-S3",
+      "name": "decision_rule_toy",
+      "type": "new",
+      "parent": "none",
+      "reason": "Exact-enumeration toy for the decision-rule schematic: Gaussian, n = 24, first seed (from 0) for which coordinatewise boundary modes, the joint MAP and the posterior-mean step locations differ.",
+      "acceptance": "DP equals enumeration",
+      "outputs": [
+        "toy.json"
+      ],
+      "summary": "Enumerated example in which boundary modes, joint MAP and posterior mean disagree."
+    },
+    {
+      "id": "EX-1",
+      "name": "gaussian_worked_example",
+      "type": "new",
+      "parent": "none",
+      "reason": "Archive the Gaussian worked example of the results section (previously regenerated by a figure script without an artifact): three segments, empirical-Bayes hyperparameters, k_max = 10, mixed-k Bayes curve with standard deviation, boundary marginals and p(k|y).",
+      "acceptance": "the artifact stores every exported quantity used in the worked-example figure and table",
+      "outputs": [
+        "example.json"
+      ],
+      "summary": "Archived Gaussian worked example."
+    },
+    {
+      "id": "E10-V",
+      "name": "scaling_vectorized_recursions",
+      "type": "replay",
+      "parent": "results/confirmatory/E10_scaling/bece422c9d90093f",
+      "reason": "Release 2.2.0 replaces the per-(k, j) interpreter loops of the forward and backward recursions with one array reduction per k. E10-V reruns the E10 grid (same data, warm-up, repeats and one BLAS thread) with the vectorized recursions and times the retained loop reference in the same session, so that both are measured on one machine. It also times the vectorized recursions at n = 4096 (k_max = 20, one warm-up, three repeats), beyond the confirmatory grid.",
+      "acceptance": "k_map equals the parent in every parent cell; vectorized and loop recursions agree to 1e-10 in every parent cell",
+      "outputs": [
+        "metrics.json"
+      ],
+      "summary": "E10 timing grid with the vectorized recursions and the loop implementation in one session; n = 4096.",
+      "parent_retained": false,
+      "parent_note": "The parent artifact was removed from the repository in release 2.2.0 because this run supersedes it; the runner skips the reproduction check unless the parent is regenerated with the first-run runner."
     }
   ]
 }
