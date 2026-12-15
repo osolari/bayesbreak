@@ -1,6 +1,6 @@
 \subsection{Decision-theoretic segmentation summaries}
 \label{sec:decision-rules}
-Posterior summaries answer different decision questions. The distinction is not a formatting convention: the marginal posterior of $k$ sums over segmentations, while joint MAP scoring maximises over them.
+Posterior summaries answer different decision questions. The distinction is substantive: the marginal posterior of $k$ sums over segmentations, while joint-MAP scoring maximises over them.
 
 \begin{proposition}[Three non-equivalent posterior modes]
 \label{prop:three-modes}
@@ -23,7 +23,7 @@ Here $\ell_{ij}=\log\widetilde A^{(0)}_{ij}$. The first is a marginal-MAP segmen
 
 \begin{proposition}[Bayes actions for full-partition and coordinate losses]
 \label{prop:loss-bayes-action}
-For fixed $k$, 0--1 loss on the entire ordered vector $t=(t_1,\ldots,t_{k-1})$ is minimised by a joint MAP partition. For coordinatewise Hamming loss $\mathcal L(a,t)=\sum_{q=1}^{k-1}\mathbf1\{a_q\ne t_q\}$, constrained to admissible ordered actions $a_1<\cdots<a_{k-1}$, the Bayes action instead solves
+For fixed $k$, 0--1 loss on the entire ordered vector $t=(t_1,\ldots,t_{k-1})$ is minimised by a joint-MAP partition. For coordinatewise Hamming loss $\mathcal L(a,t)=\sum_{q=1}^{k-1}\mathbf1\{a_q\ne t_q\}$, constrained to admissible ordered actions $a_1<\cdots<a_{k-1}$, the Bayes action instead solves
 \begin{equation}
 \max_{1\le a_1<\cdots<a_{k-1}\le n-1}
 \sum_{q=1}^{k-1}p(t_q=a_q\mid y,k).
@@ -46,4 +46,4 @@ Figure~\ref{fig:decision-toy} computes the three summaries exactly for one short
 
 \input{shared/figures/defs/fig_decision_toy.tex}
 
-The output interface reports each object by its complete name. Posterior-mean segment levels \emph{conditional on} an exported MAP partition are likewise distinct from posterior-mean Bayes curves averaged over the segmentation distribution.
+The software reports each of these objects under its own name. Posterior-mean segment levels \emph{conditional on} an exported MAP partition are likewise distinct from posterior-mean Bayes curves averaged over the segmentation distribution.

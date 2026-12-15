@@ -356,7 +356,7 @@ def e09c() -> None:
             r"Data & Method & boundaries & F1, $\tau=0$ & F1, $\tau=3$ & F1, $\tau=10$ & Hausdorff\\\midrule"]
     lab = {"welllog_full": "Well-log", "welllog_stride8": "Well-log, every 8th", "cgh_subject0": "CGH subject 1"}
     for ds, r in m.items():
-        body.append(f"{lab[ds]} & BayesBreak MAP & {len(r['bayesbreak_map'])} & --- & --- & --- & ---\\\\")
+        body.append(f"{lab[ds]} & \\BayesBreak{{}} MAP & {len(r['bayesbreak_map'])} & --- & --- & --- & ---\\\\")
         for meth, v in r["methods"].items():
             if v.get("boundaries") is None:
                 continue

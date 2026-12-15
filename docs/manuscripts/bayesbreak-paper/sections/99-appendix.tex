@@ -9,7 +9,7 @@ C_q(j)=\sum_{i=q-1}^{j-1}C_{q-1}(i)\gamma_u(i,j),
 \qquad C_k(u)=C_k(n).
 \label{eq:prior-normalizer-recurrence}
 \end{equation}
-Under $\gamma_u\equiv1$ with all ordered paths allowed, $C_k(u)=\binom{n-1}{k-1}$. That normaliser is never one merely because the local factors equal one, except in the degenerate endpoint counts. Excluded paths receive $\gamma_u(i,j)=0$; likelihood-zero paths are not removed from the \emph{prior} sum.
+Under $\gamma_u\equiv1$ with all ordered paths allowed, $C_k(u)=\binom{n-1}{k-1}$. This normaliser is not one merely because the local factors equal one; it equals one only for $k=1$ and $k=n$. Excluded paths receive $\gamma_u(i,j)=0$; likelihood-zero paths are not removed from the \emph{prior} sum.
 
 \begin{algorithm}[H]
 \caption{Log-space normalisation of a factorised partition prior}
@@ -51,7 +51,7 @@ For coordinate $s$ the first and second moments are $\sum_{i<s\le j}\omega_{ij}(
 \end{algorithm}
 
 \paragraph{Masking rule.}
-An unobserved outcome is absent from every likelihood and sufficient statistic. In a shared-boundary analysis, a subject with no observed outcomes in one block contributes log segment evidence zero when it has a proper segment prior. It must not contribute $-\infty$ merely because that subject supplies no information. Minimum-observation requirements are structural admissibility constraints and are represented in the prior support instead.
+An unobserved outcome is absent from every likelihood and sufficient statistic. In a shared-boundary analysis, a sequence with no observed outcomes in one block contributes log segment evidence zero when it has a proper segment prior. It does not contribute $-\infty$ merely because that sequence supplies no information. Minimum-observation requirements are structural admissibility constraints and are represented in the prior support instead.
 
 \section{Log-space dynamic programs}
 \label{app:algorithms}
@@ -88,31 +88,18 @@ Set $\widehat t_k=n$ and recursively $\widehat t_{q-1}=h^\star(q,\widehat t_q)$\
 \KwOut{$\widehat t$ and terminal score $M_{k,n}$.}
 \end{algorithm}
 
-The recommended numerical checks are
+The implementation checks
 \begin{align*}
 \sum_{k=1}^{k_{\max}}p(k\mid y)&=1,\\
 |\Lambda_{k,n}-\mathcal R_{k,0}|&\le\delta,\\
 \sum_{h=1}^{n-1}p(b_h=1\mid y,k)&=k-1,\\
 \left|M_{k,n}-\sum_{q=1}^{k}
-\widetilde\ell_{\widehat t_{q-1},\widehat t_q}\right|&\le\delta.
+\widetilde\ell_{\widehat t_{q-1},\widehat t_q}\right|&\le\delta,
 \end{align*}
 with a documented floating-point tolerance $\delta$.
 
 \section{Reproducibility}
 \label{app:reproducibility}
-Every reported number is traceable to a stored output: a directory named by the hash of the run configuration that holds the manifest (configuration, seeds, source-file hashes and software versions), the metrics and the per-dataset arrays. The three real datasets are distributed with the code together with their source addresses and SHA-256 checksums, and the loaders refuse simulated substitutes. Figures, tables and the numbers in the results text are generated from the artifacts (Figure~\ref{fig:provenance-pipeline}); the generators record the hash of every file they read, and a provenance check fails when a figure does not name its source or when a real-data figure was not drawn from the verified raw files.
+Every reported number is traceable to a stored output: a directory named by the hash of the run configuration that holds the manifest (configuration, seeds, source-file hashes and software versions), the metrics and the per-dataset arrays. The three real datasets are distributed with the code together with their source addresses and SHA-256 checksums, and the loaders refuse simulated substitutes. Figures, tables and the numbers in the results text are generated from the stored outputs (Figure~\ref{fig:provenance-pipeline}); the generators record the hash of every file they read, and a provenance check fails when a figure does not name its source or when a real-data figure was not drawn from the verified raw files.
 
 \input{shared/figures/defs/fig_provenance_pipeline.tex}
-
-\section{Revision history}
-\label{app:revisions}
-This version replaces the version of 26 October 2026 (software release 2.1.0). The changes that affect reported results are listed first.
-\begin{enumerate}
-\item The well-log, array CGH and methylation figures of the earlier version were drawn from simulated sequences that the data loaders returned when a raw file could not be obtained, although the captions and the text described the real datasets. The raw files are now distributed with the code and verified by SHA-256, the loaders no longer return simulated data, and Section~\ref{sec:e09} reports analyses of the stated datasets with every fit extended until the segment count is resolved or marked as truncated.
-\item The site normaliser of expectation propagation for logistic-normal blocks omitted the terms in the cavity and tilted means. With the complete normaliser, the nonconjugate study was rerun on the same blocks (Section~\ref{sec:e06}); the statements of the earlier version on the accuracy of expectation propagation are withdrawn.
-\item The earlier statement that PELT and \BayesBreak boundaries agreed with F1 $0$ came from a comparison run without the \BayesBreak boundaries; it is replaced by the comparison of Table~\ref{tab:comparators}.
-\item A stress study of latent templates and held-out scores for the methylation data that had no stored run are removed; held-out prediction on the real data is now reported for all three datasets (Table~\ref{tab:heldout-pairs}).
-\item The Poisson boundary hazard integrates the intensity over the gap between consecutive observations (Proposition~\ref{prop:poisson-gap-hazard}); the earlier version integrated it over the cell of one observation.
-\item The irregular-design study compared partition priors on different simulated datasets; it now compares them on the same datasets (Section~\ref{sec:e03}). The calibration, shared-boundary and real-data studies were rerun to store the quantities needed for the new diagnostics, and every rerun reproduces the values of the earlier version that it shares. Timings are now those of the vectorised recursions of the current release (Section~\ref{sec:e10}), and the comparison with other methods includes circular binary segmentation and SMUCE (Table~\ref{tab:comparators}).
-\item New material: normal-inverse-gamma and beta-binomial segment models; the posterior variance of the signal; the mixture-likelihood form of the template criterion (Proposition~\ref{prop:score-mixture}); the Kullback--Leibler form of the consistency condition; one-sided error bounds and a computable error certificate for approximate block scores; Bayes factors between normalised partition priors; and schematics of the computation.
-\end{enumerate}

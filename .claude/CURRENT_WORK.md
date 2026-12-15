@@ -24,7 +24,7 @@
 - [ ] **Review process.** Start step 01 of the review workflow on the updated manuscripts (report session reviews, dev session executes the resulting plans).
 - [ ] **Docker image.** `docker/Dockerfile` has not been built in a Docker daemon yet; build it once on a machine with Docker and run the examples of `docker/README.md`.
 - [ ] **CGH coordinates.** CGH analyses use probe indices; no probe-to-chromosome map is applied, so no arm-level statements are made.
-- [ ] **Release.** Set the version and date in both `shared/metadata.tex`, `CITATION.cff` and `.zenodo.json` (still 2.1.0); build both packages from a clean checkout and read every page; `scripts/overleaf_sync.sh compare all` before any push; `python scripts/package_manuscripts.py` for the Overleaf and arXiv zips; arXiv comments field from the revision-history appendix; tag the software release that produced the outputs.
+- [ ] **Release.** Set the version and date in both `shared/metadata.tex`, `CITATION.cff` and `.zenodo.json` (still 2.1.0); build both packages from a clean checkout and read every page; `scripts/overleaf_sync.sh compare all` before any push; `python scripts/package_manuscripts.py` for the Overleaf and arXiv zips; arXiv comments field from the 2.2.0 manuscript entry of `CHANGELOG.md`; tag the software release that produced the outputs.
 
 ## Gates before release
 

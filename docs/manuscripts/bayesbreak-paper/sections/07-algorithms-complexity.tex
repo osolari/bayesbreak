@@ -1,13 +1,13 @@
 \section{Algorithms, computational complexity, and numerical implementation}
 \label{sec:algorithms}
 
-The implementation separates calculations specific to an observation model from calculations over ordered partitions. Observation-model routines compute sufficient statistics, segment marginal likelihoods, posterior moments, numerical error information, and posterior-predictive quantities. The partition routines combine prior-adjusted segment scores, evaluate sum-product recursions, recover joint MAP partitions by max-sum recursion and backtracking, pool aligned sequences, and extract posterior summaries.
+The implementation separates calculations specific to an observation model from calculations over ordered partitions. Observation-model routines compute sufficient statistics, segment marginal likelihoods, posterior moments, numerical error information, and posterior-predictive quantities. The partition routines combine prior-adjusted segment scores, evaluate sum-product recursions, recover joint-MAP partitions by max-sum recursion and backtracking, pool aligned sequences, and extract posterior summaries.
 
 \begin{algorithm}[!htbp]
 \caption{\BayesBreak offline fit}
 \label{alg:bayesbreak-fit-paper}
 \KwIn{Ordered observations $\{(u_r,y_r,d_r,a_r)\}_{r=1}^{n}$; observation family and hyperparameters; $k_{\max}$; segment-count prior $p(k)$; segment-cohesion and boundary-hazard factors $c_u,h_u$; numerical tolerances.}
-\KwOut{Posterior distribution over $k$; boundary-event and ordered-boundary marginals; joint MAP partitions; segment posterior states; Bayes curves; numerical diagnostics and result metadata.}
+\KwOut{Posterior distribution over $k$; boundary-event and ordered-boundary marginals; joint-MAP partitions; segment posterior states; Bayes curves; numerical diagnostics and result metadata.}
 Validate order, observation-family support, descriptors, power weights, and candidate-segment restrictions\;
 Construct cumulative sufficient statistics when available\;
 \For{each admissible segment $(i,j]$}{
@@ -23,11 +23,10 @@ Check forward--backward equality, posterior normalisation, boundary-event mass, 
 Export the observation-family identifier, fitted coordinate range, result metadata, and numerical diagnostics\;
 \end{algorithm}
 
-
 \begin{algorithm}[!htbp]
 \caption{Finite latent-group score-clustering with exact template updates}
 \label{alg:mm-template-paper}
-\KwIn{Per-subject log segment likelihoods $\ell^{(s)}_{ij}$; local partition factors $\gamma_u(i,j)$; count prior $p(k)$ and normalisers $C_k$; group count $G$; restarts and stopping tolerance.}
+\KwIn{Per-sequence log segment likelihoods $\ell^{(s)}_{ij}$; local partition factors $\gamma_u(i,j)$; count prior $p(k)$ and normalisers $C_k$; group count $G$; restarts and stopping tolerance.}
 Initialise $G$ valid template partitions and mixture weights for each restart\;
 \Repeat{the fitted templates are stable and the \emph{recomputed final} objective change is below tolerance}{
   Compute each template score $\log S_s(\tau_g)=\log p(k_g)-\log C_{k_g}+\sum_{(i,j]\in\tau_g}(\ell^{(s)}_{ij}+\log\gamma_u(i,j))$\;
@@ -38,7 +37,7 @@ Initialise $G$ valid template partitions and mixture weights for each restart\;
   Backtrack to obtain the updated template $\tau_g$\;
   Recompute and record $\mathcal F(\pi,\tau)$ \emph{after} all template and weight updates; check nondecrease\;
 }
-Rank restarts by the actually recomputed final $\mathcal F$, not by a pre-update trace value\;
+Rank restarts by the recomputed final $\mathcal F$, not by a pre-update trace value\;
 \KwOut{Fitted templates, group weights, row-stochastic auxiliary weights, and full objective traces.}
 \end{algorithm}
 
@@ -58,7 +57,7 @@ $\log A^{(0)}_{ij}$ & observation-model segment calculation & log integrated lik
 $p(k\mid y)$ & terminal sum-product quantities & posterior uncertainty in segment count & normalisation, prior normaliser \\
 $p(t_p=h\mid y,k)$ & forward--backward factorisation & marginal distribution of ordered boundary $p$ & normalisation over $h$ \\
 $p(b_h=1\mid y,k)$ & sum over ordered boundaries & probability of any changepoint at $h$ & total mass $k-1$ \\
-$\widehat t^{\rm MAP}_k$ & max-sum recursion and backtracking & joint MAP partition for fixed $k$ & terminal-score equality \\
+$\widehat t^{\rm MAP}_k$ & max-sum recursion and backtracking & joint-MAP partition for fixed $k$ & terminal-score equality \\
 $\mathbb E[m_\star(\theta_s)^r\mid y]$ & sum over segments covering $s$ & model-averaged segment functional & common marginal-likelihood denominator \\
 Predictive score & observation-family posterior predictive & out-of-sample log score under the stated support rule & holdout, family dispatch, coordinates \\
 \bottomrule
@@ -68,7 +67,7 @@ Predictive score & observation-family posterior predictive & out-of-sample log s
 In the software, \texttt{boundary\_marginals\_} holds $p(b_h=1\mid y,\widehat k)$ at the modal count $\widehat k$, the target of the calibration analyses, and \texttt{boundary\_marginals\_mixed\_} holds the same probabilities averaged over $p(k\mid y)$. The default count prior is $p(k)\propto2^{-(k-1)}$ on $\{1,\ldots,k_{\max}\}$; the experiments state the prior they use. \texttt{predict} and \texttt{transform} reject coordinates outside the fitted range unless an extrapolation rule is given, whereas \texttt{score} assigns them to the nearest end of the fitted range so that generic cross-validation routines run. Inside the range, a coordinate that is not a training position is assigned to the segment of the preceding training position. Every held-out window in this paper lies inside the fitted range.
 
 \subsection{Log-space evaluation and failure handling}
-All segment and partition scores are stored in log space. Sums in Equations~\eqref{eq:forward}--\eqref{eq:backward} are evaluated by a stable \texttt{logsumexp}. Cumulative sufficient statistics should be centred or scaled when appropriate, and conjugate hyperparameters must lie in their proper domains. When a numerical segment calculation fails to converge, violates support, or lacks the stated error control, it returns a structured failure state. The analysis then follows a declared rule: exclude the segment by assigning $-\infty$, terminate the fit, or continue while labelling the posterior as based on an unverified approximation. It must not silently substitute a different observation model.
+All segment and partition scores are stored in log space. Sums in Equations~\eqref{eq:forward}--\eqref{eq:backward} are evaluated by a stable \texttt{logsumexp}. Cumulative sufficient statistics are centred or scaled where appropriate, and conjugate hyperparameters are checked to lie in their proper domains. When a numerical segment calculation fails to converge, violates support, or lacks the stated error control, it returns a structured failure state. The analysis then follows a declared rule: exclude the segment by assigning $-\infty$, terminate the fit, or continue while labelling the posterior as based on an unverified approximation. A different observation model is never substituted silently.
 
 Tie rules are deterministic and recorded. In max-sum recursion, the predecessor rule identifies which member of a set of equally scoring partitions is returned. In one-to-one boundary matching, the minimum-distance refinement and a fixed tie order identify the matching. These conventions make repeated calculations reproducible; they do not alter the statistical estimand.
 
@@ -85,7 +84,7 @@ Table~\ref{tab:complexity-paper} separates asymptotic operation counts from fini
 Component & Time & Working memory & Numerical consideration \\
 \midrule
 Conjugate segment precomputation & $\Theta(n^2)$ & $\Theta(n^2)$ & cumulative sufficient statistics; invalid segments receive $-\infty$ \\
-Nonconjugate segment precomputation & $\Theta(n^2T_{\rm seg})$ & $\Theta(n^2)$ plus method state & convergence and error diagnostics \\
+Nonconjugate segment precomputation & $\Theta(n^2T_{\rm block})$ & $\Theta(n^2)$ plus method state & convergence and error diagnostics \\
 Sum-product recursion & $\Theta(k_{\max}n^2)$ & $\Theta(k_{\max}n)$ for all message layers & log-sum-exp evaluation \\
 Boundary and moment extraction & $\Theta(k_{\max}n^2)$ for streamed fixed-$k$ summaries & output dependent; $\Theta(k_{\max}^2n)$ for every ordered-boundary table & common marginal-likelihood normaliser \\
 Max-sum recursion and backtracking & $\Theta(k_{\max}n^2)$ & $\Theta(k_{\max}n)$ including backpointers & deterministic predecessor rule \\

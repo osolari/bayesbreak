@@ -56,7 +56,7 @@ Using this array in Section~\ref{sec:exact-inference} gives the exact posterior 
 \textbf{Step 1 (integrate independently within a segment).}
 For sequence $s$, write $\theta_{B,s}$ for its parameter on a candidate shared segment $B=(i,j]$. By the independent segment priors, integrating its observations over $\theta_{B,s}$ yields $A^{(0,s)}_{ij}$.
 \textbf{Step 2 (factor across sequences).}
-The model assumes conditional independence across sequences given the shared partition, and the subject-specific segment parameters are independent a priori. Tonelli's theorem for nonnegative integrands permits exchanging product and integration, so
+The model assumes conditional independence across sequences given the shared partition, and the sequence-specific segment parameters are independent a priori. Tonelli's theorem for nonnegative integrands permits exchanging product and integration, so
 \[
 \int\prod_{s=1}^{S}p(y_B^{(s)}\mid\theta_{B,s})p_s(\theta_{B,s})\,\dd\theta_{B,1:S}
 =\prod_{s=1}^{S}A^{(0,s)}_{ij}.
@@ -76,7 +76,7 @@ Let $\mathcal T$ be finite and contain a data-generating candidate $t^\star$. Fo
 \item the differences $D_s(t)=\log M_s(t^\star)-\log M_s(t)$ are independent across $s$ with $\sum_s\operatorname{Var}D_s(t)/s^2<\infty$, which holds when $\sup_s\operatorname{Var}D_s(t)<\infty$; and
 \item $\liminf_{S\to\infty}S^{-1}\sum_{s=1}^{S}\mathbb E[\log M_s(t^\star)-\log M_s(t)]=\delta_t>0$.
 \end{enumerate}
-Then $p(t^\star\mid y^{(1:S)})\to1$ almost surely, and every joint MAP segmentation is eventually $t^\star$ almost surely.
+Then $p(t^\star\mid y^{(1:S)})\to1$ almost surely, and every joint-MAP segmentation is eventually $t^\star$ almost surely.
 \end{theorem}
 \begin{proof}
 \textbf{Step 1 (posterior ratio for an incorrect candidate).}
@@ -91,10 +91,10 @@ Kolmogorov's strong law for independent variables with $\sum_s\operatorname{Var}
 \textbf{Step 3 (vanishing posterior odds).}
 The exponential factor in Step~1 tends to zero at an exponential rate in $S$, and the fixed prior odds cannot prevent this. Hence every incorrect candidate has posterior mass asymptotically negligible relative to $t^\star$.
 \textbf{Step 4 (finite candidate set).}
-There are only finitely many $t\in\mathcal T$, so the sum of incorrect posterior ratios tends to zero. Normalisation yields $p(t^\star\mid y^{(1:S)})\to1$, and eventually its posterior mass exceeds that of every incorrect $t$, proving the joint MAP conclusion. The theorem requires an informative average across growing numbers of sequences; adding one informative sequence and arbitrarily many uninformative ones does not satisfy the positive-gap condition.
+There are only finitely many $t\in\mathcal T$, so the sum of incorrect posterior ratios tends to zero. Normalisation yields $p(t^\star\mid y^{(1:S)})\to1$, and eventually its posterior mass exceeds that of every incorrect $t$, proving the joint-MAP conclusion. The theorem requires an informative average across growing numbers of sequences; adding one informative sequence and arbitrarily many uninformative ones does not satisfy the positive-gap condition.
 \end{proof}
 
-One fixed informative sequence is insufficient for this theorem because its contribution vanishes in the average as $S$ increases. The assumption requires an accumulating average expected log-score gap. When sequence $s$ is generated from the integrated law $P^{(s)}_{t^\star}$ of the common-partition model, $\mathbb E\,D_s(t)=\mathrm{KL}(P^{(s)}_{t^\star}\,\|\,P^{(s)}_t)$, so $\delta_t$ is a limiting average Kullback--Leibler divergence between integrated laws, and condition~3 holds when these laws stay separated on average; for Gaussian blocks with bounded precisions the variance condition~2 also holds.
+When sequence $s$ is generated from the integrated law $P^{(s)}_{t^\star}$ of the common-partition model, $\mathbb E\,D_s(t)=\mathrm{KL}(P^{(s)}_{t^\star}\,\|\,P^{(s)}_t)$, so $\delta_t$ is a limiting average Kullback--Leibler divergence between integrated laws, and condition~3 holds when these laws stay separated on average; for Gaussian blocks with bounded precisions the variance condition~2 also holds.
 
 \subsection{Finite latent-group template model}
 \label{sec:latent-templates}
@@ -104,7 +104,7 @@ For sequence $s$ and deterministic segmentation template $\tau=(k,t)$, consider 
  A^{(0,s)}_{t_{q-1},t_q}\gamma_u(t_{q-1},t_q).
 \label{eq:sequence-template-score-paper}
 \end{equation}
-These subject-template scores are not required to integrate to one over the data space. We therefore define the finite criterion
+These sequence-template scores are not required to integrate to one over the data space. We therefore define the finite criterion
 \begin{align}
 \mathcal F(\pi,\tau)
 &=\sum_{s=1}^{S}\log\!\left\{\sum_{g=1}^{G}\pi_gS_s(\tau_g)\right\},\nonumber\\
@@ -112,8 +112,6 @@ These subject-template scores are not required to integrate to one over the data
 \label{eq:latent-group-objective}
 \end{align}
 This is a latent-group clustering criterion. It is not interpreted as a finite-mixture likelihood unless each $S_s(\tau_g)$ is a normalised sampling density.
-
-
 
 For row-stochastic auxiliary weights $r_{sg}$, Jensen's inequality gives
 \begin{align}
@@ -159,21 +157,20 @@ Let $(\pi^{\rm new},\tau^{\rm new})$ denote the updated parameters. Then
 The argument establishes monotonicity of the stated finite \emph{score-clustering} criterion, not maximisation of a normalised generative mixture likelihood or global convergence across restarts.
 \end{proof}
 
-
 \begin{proposition}[Permutation symmetry of the finite template criterion]
 \label{prop:label-symmetry-paper}
 For every permutation $\sigma$ of the $G$ group indices, simultaneously replacing $(\pi_g,\tau_g)$ by $(\pi_{\sigma(g)},\tau_{\sigma(g)})$ leaves $\mathcal F$ unchanged. Consequently, the numerical labels of fitted templates are not identified by this criterion; distinct groups with identical templates can also produce non-uniqueness beyond label permutations.
 \end{proposition}
 \begin{proof}
 \textbf{Step 1 (permute inside each sequence score).}
-For subject $s$, relabeling the terms of the finite sum gives $\sum_g\pi_{\sigma(g)}S_s(\tau_{\sigma(g)})=\sum_g\pi_gS_s(\tau_g)$, because $\sigma$ is a bijection.
+For sequence $s$, relabelling the terms of the finite sum gives $\sum_g\pi_{\sigma(g)}S_s(\tau_{\sigma(g)})=\sum_g\pi_gS_s(\tau_g)$, because $\sigma$ is a bijection.
 \textbf{Step 2 (preserve the objective).}
-Taking the logarithm and summing the unchanged subject terms leaves Equation~\eqref{eq:latent-group-objective} invariant.
+Taking the logarithm and summing the unchanged sequence terms leaves Equation~\eqref{eq:latent-group-objective} invariant.
 \textbf{Step 3 (non-uniqueness).}
-If a maximising set of templates is relabeled, it remains maximising. If two templates coincide, their contributions can also be aggregated with changed mixture weights without changing their combined term, giving an additional source of non-identifiability. A plotting convention may canonically order labels, but it does not establish parameter identifiability or optimality across restarts.
+If a maximising set of templates is relabelled, it remains maximising. If two templates coincide, their contributions can also be aggregated with changed mixture weights without changing their combined term, giving an additional source of non-identifiability. A plotting convention may canonically order labels, but it does not establish parameter identifiability or optimality across restarts.
 \end{proof}
 
-Template-label permutations, coincident templates, and an oversized $G$ can make the optimum non-unique. No finite-mixture identifiability or generative-model consistency claim is made; Proposition~\ref{prop:score-mixture} below makes the relation to a mixture likelihood exact. Multiple initialisations must be compared using the criterion evaluated at their \emph{final} iterates, rather than a value recorded before the last update.
+Template-label permutations, coincident templates, and an oversized $G$ can make the optimum non-unique. No finite-mixture identifiability or generative-model consistency claim is made; Proposition~\ref{prop:score-mixture} below makes the relation to a mixture likelihood exact. Restarts are compared by the criterion evaluated at their \emph{final} iterates, not by a value recorded before the last update.
 
 \input{shared/theory/score_clustering_mixture.tex}
 

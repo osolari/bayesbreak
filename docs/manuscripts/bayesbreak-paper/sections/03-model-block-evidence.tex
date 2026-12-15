@@ -1,15 +1,13 @@
 \section{Generalised segment models and integrated likelihoods}
 \label{sec:model}
 
-
-
 \subsection{Segment likelihood and support}
 The observations, candidate boundary edges, admissible partitions, and primary
 inferential targets are defined in Section~\ref{sec:setup}. For an admissible
 candidate block $(i,j]$, the segment integral is evaluated under its stated
 sampling model and proper prior. A structurally disallowed block has zero
 prior weight; a permitted block with missing observations is integrated over
-its observed outcomes only. These cases must not be conflated.
+its observed outcomes only. The two cases are distinct.
 
 \begin{assumption}[Offline structural support and block independence]
 \label{ass:offline}
@@ -36,7 +34,7 @@ H_{ij}&=\sum_{r=i+1}^{j}a_r\log h(y_r,d_r).
 \end{align}
 This notation prevents three distinct quantities from being collapsed into a single scalar ``weight'': design spacing affects the partition prior, $d_r$ changes the observation law, and $a_r$ raises the entire observation contribution to a power.
 
-For conjugate hyperparameters $(\alpha,\beta)$, use the Diaconis--Ylvisaker normaliser convention
+For conjugate hyperparameters $(\alpha,\beta)$, we use the Diaconis--Ylvisaker normaliser convention
 \begin{align}
 p(\theta\mid\alpha,\beta)
 &=\exp\{\eta(\theta)^\top\alpha-\beta A(\theta)-\log Z(\alpha,\beta)\},\nonumber\\
@@ -44,14 +42,14 @@ Z(\alpha,\beta)
 &=\int e^{\eta(\theta)^\top\alpha-\beta A(\theta)}\dd\theta.
 \label{eq:conjugate-prior}
 \end{align}
-Fix a scientifically declared reference descriptor $d_\star$ when the conditional observation mean depends on exposure or trial structure, and write $m_\star(\theta)=m(\theta;d_\star)$ for the segment functional reported by the analysis (for example, a Poisson rate at unit exposure rather than an exposure-specific count mean). Define
+When the conditional observation mean depends on exposure or trial structure, we fix a declared reference descriptor $d_\star$ and write $m_\star(\theta)=m(\theta;d_\star)$ for the segment functional reported by the analysis (for example, a Poisson rate at unit exposure rather than an exposure-specific count mean). Define
 \begin{align*}
 A^{(0)}_{ij}&=\int p(\theta\mid\alpha_0,\beta_0)
 \prod_{r=i+1}^{j}p(y_r\mid\theta,d_r)^{a_r}\dd\theta,\\
-A^{(q)}_{ij}&=A^{(0)}_{ij}\,\mathbb E[m_\star(\theta)^q\mid y_{i+1:j},d,a],\qquad q=1,2.
+A^{(r)}_{ij}&=A^{(0)}_{ij}\,\mathbb E[m_\star(\theta)^r\mid y_{i+1:j},d,a],\qquad r=1,2.
 \end{align*}
 
-For unit powers $a_r=1$, $A^{(0)}_{ij}$ is the ordinary block marginal likelihood. For non-unit powers it is a powered/generalised-Bayes integral rather than, in general, a probability-normalised likelihood of the observations. Posterior moments in the second display are taken with respect to the corresponding normalised posterior kernel, which may be a generalised posterior.
+For unit powers $a_r=1$, $A^{(0)}_{ij}$ is the ordinary block marginal likelihood. For non-unit powers it is a powered (generalised-Bayes) integral and in general not a normalised likelihood of the observations. Posterior moments in the second display are taken with respect to the corresponding normalised posterior kernel, which may be a generalised posterior.
 
 \begin{theorem}[Exposure-aware conjugate block integration]
 \label{thm:block-integration}
@@ -114,7 +112,7 @@ The normaliser $C_k(u)$ is itself a partition sum and can be computed by the sam
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Supported local block constructions. Closed-form rows instantiate Theorem~\ref{thm:block-integration} or, for the segment variance, its normal-inverse-gamma extension; the beta-binomial and Beta-valued responses use deterministic one-dimensional quadrature and are therefore exact only up to its numerical tolerance.}
+\caption{Supported local block constructions. Closed-form rows instantiate Theorem~\ref{thm:block-integration} or, for the segment variance, its normal-inverse-gamma extension; the beta-binomial and Beta-valued responses use deterministic one-dimensional quadrature and are therefore exact only up to the quadrature tolerance.}
 \label{tab:block-families}
 \begin{tabularx}{0.97\textwidth}{@{}L{0.15\textwidth}L{0.19\textwidth}L{0.17\textwidth}Y L{0.16\textwidth}@{}}
 \toprule
@@ -133,12 +131,4 @@ Nonconjugate GLM & link-specific inputs & regression parameter & Laplace, variat
 \end{table}
 
 \subsection{Segment marginal-likelihood interface}
-The partition recursions require only a triangular array of segment log marginal likelihoods and, when posterior signal moments are requested, corresponding segment moment summaries. A family-specific implementation returns the segment log marginal likelihood, posterior hyperparameters or moments, a validity flag, and any numerical diagnostic needed to interpret an approximate value. Prefix summaries make the Gaussian, normal-inverse-gamma, Poisson, and Binomial segment calculations constant time after $\mathcal O(n)$ preprocessing. The recursion over partitions is therefore unchanged when the observation family changes.
-
-\paragraph{Implementation interface.}
-For each admissible block, the local calculation supplies
-$\log A^{(0)}_{ij}$, the conditional posterior moments required for the
-scientific target, and convergence information if the integral is evaluated
-numerically. A structurally excluded block has prior-adjusted log score
-$-\infty$. The partition dynamic program uses the resulting score table
-without reference to the observation family's internal parameterisation.
+The partition recursions require only a triangular array of segment log marginal likelihoods and, when posterior signal moments are requested, corresponding segment moment summaries. A family-specific implementation returns the segment log marginal likelihood, posterior hyperparameters or moments, a validity flag, and any numerical diagnostic needed to interpret an approximate value. Prefix summaries make the Gaussian, normal-inverse-gamma, Poisson, and Binomial segment calculations constant time after $\mathcal O(n)$ preprocessing. A structurally excluded block has prior-adjusted log score $-\infty$. The partition dynamic program uses the resulting score table without reference to the observation family's internal parameterisation, so the recursion over partitions is unchanged when the observation family changes.

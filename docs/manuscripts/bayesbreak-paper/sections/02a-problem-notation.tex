@@ -17,8 +17,8 @@ Candidate partition edges are $u_0<u_1<\cdots<u_n$, with interior edge $u_i$
 separating observations $i$ and $i+1$. For irregular observations, an admissible
 choice is $u_i=(x_i+x_{i+1})/2$ for $1\leq i<n$, together with prespecified
 endpoints $u_0<x_1$ and $u_n>x_n$. Where the observation domain has known
-physical limits, use those limits instead. Choosing these edges is part of the
-model specification. On an index grid, use $u_i=i$. These physical edges are
+physical limits, these limits are used instead. Choosing these edges is part of the
+model specification. On an index grid, $u_i=i$. These physical edges are
 distinct from the observed positions $x_i$ and from the family descriptor $d_i$.
 
 A partition into $k$ nonempty contiguous segments has ordered boundary vector
@@ -30,8 +30,8 @@ A partition into $k$ nonempty contiguous segments has ordered boundary vector
 The candidate block $(i,j]$ denotes observations $i+1,\ldots,j$ and has
 physical length $u_j-u_i$. Let $\mathcal T_k$ be the set of partitions satisfying
 the declared candidate-boundary and minimum-length restrictions. These
-restrictions are set independently of the responses. Write $1\leq k\leq
-k_{\max}$ for the admissible segment counts.
+restrictions are set independently of the responses. The admissible segment
+counts are $1\leq k\leq k_{\max}$.
 
 \subsection{Hierarchical sampling model and prior}
 Within segment $q$, observations are conditionally independent given the
@@ -67,7 +67,7 @@ Define the integrated likelihood of a candidate block by
  \prod_{r=i+1}^j p(y_r\mid\theta,d_r)^{o_r}\,\mathrm d\theta.
  \label{eq:setup-block}
 \end{equation}
-Here a missing response contributes the multiplicative identity one; in
+Here a missing response contributes a factor of one; in
 particular, a block containing no observed responses has $A^{(0)}_{ij}=1$ under
 a proper prior. The count-conditional marginal likelihood and posterior are
 \begin{equation}
@@ -82,8 +82,8 @@ The inferential targets are the full count posterior, ordered-boundary
 marginals $p(t_q=h\mid y,k)$, boundary-event probabilities
 $p(b_h=1\mid y,k)$, posterior moments of a declared segment signal
 $m_\star(\theta)$, and the posterior predictive distribution. The
-\emph{marginal-MAP count} maximises $p(k\mid y)$; a \emph{conditional joint MAP
-partition} maximises $p(t\mid y,\widehat k)$; the \emph{global joint MAP pair}
+\emph{marginal-MAP count} maximises $p(k\mid y)$; a \emph{conditional joint-MAP
+partition} maximises $p(t\mid y,\widehat k)$; the \emph{global joint-MAP pair}
 maximises $p(k,t\mid y)$. These are different posterior summaries and can
 select different partitions. Exact formulas and algorithms are given in
 Section~\ref{sec:exact-inference}.
@@ -94,13 +94,13 @@ subject response and its segment parameter. In the shared-boundary model,
 $t$ is common to all $S$ sequences while the $\theta^{(s)}_q$ are independent
 given $t$. Known groups have distinct group-specific partitions. For unknown
 group labels, Section~\ref{sec:extensions} defines a separate finite-template
-score criterion and its minorisation--maximisation procedure. The latter is
+score criterion and its minorisation--maximisation procedure. This criterion is
 not a posterior distribution over a normalised finite mixture unless an
 additional probabilistic model is supplied.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Notation used throughout the manuscript.}
+\caption{Notation used throughout the paper.}
 \label{tab:notation-paper}
 \begin{tabularx}{0.96\textwidth}{@{}L{0.22\textwidth}Y L{0.19\textwidth}Y@{}}
 \toprule

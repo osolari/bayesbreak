@@ -17,9 +17,9 @@ then sums these products without enumerating every partition
 \citep{barry1992ppm,fearnhead2006exact,hutter2006bpcr}. This formulation is
 well established. Its practical use across heterogeneous outcomes depends on
 calculating segment marginal likelihoods with the correct sampling-model
-normalisation and integrating the partition prior with the same care.
+normalisation and normalising the partition prior with the same care.
 
-\BayesBreak develops a generalised hierarchical formulation of this model.
+This paper develops \BayesBreak, a generalised hierarchical formulation of this model.
 For regular exponential-family observations with proper conjugate priors,
 segment marginal likelihoods and posterior moments follow from cumulative
 sufficient statistics. The resulting partition recursions do not depend on
@@ -43,8 +43,8 @@ The contributions of this paper are as follows.
   Proposition~\ref{prop:nig-family}; Sections~\ref{sec:e00} and~\ref{sec:e02}).
 \item We derive normalised sum-product recursions for the segment-count
   posterior, ordered and unordered changepoint marginals, and posterior signal
-  moments. We also derive a separate max-sum recursion for joint MAP
-  segmentation, with immediate proofs of the identities and decision rules.
+  moments. We also derive a separate max-sum recursion for joint-MAP
+  segmentation, with short proofs of the identities and of the decision rules.
   Every functional that is additive over segments, including exact
   probabilities of a boundary within a window, follows from one table of
   segment probabilities computed in the same $O(k_{\max}n^2)$ time
@@ -73,7 +73,7 @@ The contributions of this paper are as follows.
   Corollary~\ref{cor:one-sided-errors}, Proposition~\ref{prop:error-certificate}; Section~\ref{sec:e06}).
 \end{enumerate}
 
-The experiments examine exactness against enumeration, simulation recovery and calibration, five observation families, design-aware priors, shared and latent-group segmentation, nonconjugate approximations, misspecification, prediction and computation time, and three real datasets (well-log measurements, array CGH and CpG methylation) with model sets and held-out comparisons declared before fitting. Every design was fixed before its data were generated or fitted (Section~\ref{sec:experimental-design}).
+The experiments examine exactness against enumeration, recovery and calibration in simulation, five observation families, design-aware priors, shared and latent-group segmentation, nonconjugate approximations, misspecification, prediction and computation time, and three real datasets (well-log measurements, array CGH and CpG methylation) with model sets and held-out comparisons declared before fitting. Every design was fixed before its data were generated or fitted (Section~\ref{sec:experimental-design}).
 
 Section~\ref{sec:related} reviews the relevant statistical literature.
 Section~\ref{sec:setup} defines the sampling model, partition, and inferential
@@ -82,4 +82,5 @@ integration and exact partition inference. Section~\ref{sec:extensions}
 covers hierarchical extensions. Sections~\ref{sec:approx-predict} and
 \ref{sec:algorithms} address numerical approximation, prediction, and
 implementation. The experimental protocols and results follow in
-Sections~\ref{sec:experimental-design} and~\ref{sec:results}.
+Sections~\ref{sec:experimental-design} and~\ref{sec:results}, and
+Sections~\ref{sec:limitations} and~\ref{sec:conclusion} discuss limitations and conclude.
