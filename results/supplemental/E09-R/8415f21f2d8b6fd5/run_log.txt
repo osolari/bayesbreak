@@ -1,0 +1,44 @@
+09:51:00 data verified against parent hashes: {'welllog': True, 'welllog_stride8': True, 'cgh': True, 'methylation_y': True, 'methylation_phi': True}
+09:51:13 welllog-full-geometric_decay_log4-m1 k_max=15 k_map=15 P(kmax)=1 logE=-40029.5680 12.2s repro=True rel=1.82e-16
+09:51:36 welllog-full-geometric_decay_log4-m1 k_max=30 k_map=30 P(kmax)=1 logE=-38386.5806 23.2s repro=True rel=1.90e-16
+09:52:24 welllog-full-geometric_decay_log4-m1 k_max=60 k_map=60 P(kmax)=0.998 logE=-37958.5125 47.9s repro=True rel=1.92e-16
+09:53:44 welllog-full-geometric_decay_log4-m1 k_max=100 k_map=83 P(kmax)=3.23e-06 logE=-37906.0863 80.5s repro=True rel=1.92e-16
+09:54:50 welllog-full-uniform-m1 k_max=15 k_map=15 P(kmax)=1 logE=-40012.5803 10.9s repro=True rel=1.82e-16
+09:55:12 welllog-full-uniform-m1 k_max=30 k_map=30 P(kmax)=1 logE=-38349.4915 21.6s repro=True rel=1.90e-16
+09:55:58 welllog-full-uniform-m1 k_max=60 k_map=60 P(kmax)=1 logE=-37880.5289 45.8s repro=True rel=1.92e-16
+09:57:19 welllog-full-uniform-m1 k_max=100 k_map=100 P(kmax)=0.344 logE=-37784.7369 81.1s repro=True rel=1.93e-16
+09:59:23 welllog-full-uniform-m1 k_max=150 k_map=111 P(kmax)=3.14e-08 logE=-37781.7903 123.9s extension
+10:03:08 welllog-full-geometric_decay_log4-m5 k_max=100 k_map=61 P(kmax)=3.9e-23 logE=-38163.7555 132.9s repro=True rel=0.00e+00
+10:06:35 welllog-full-geometric_decay_log4-m10 k_max=100 k_map=56 P(kmax)=2.81e-34 logE=-38854.6881 149.5s repro=True rel=0.00e+00
+10:07:28 welllog-stride8-geometric_decay_log4-m1 k_max=15 k_map=15 P(kmax)=1 logE=-5007.2155 0.3s repro=True rel=0.00e+00
+10:07:29 welllog-stride8-geometric_decay_log4-m1 k_max=30 k_map=25 P(kmax)=0.0212 logE=-4901.8177 0.8s repro=True rel=0.00e+00
+10:07:31 welllog-stride8-geometric_decay_log4-m1 k_max=60 k_map=25 P(kmax)=1.78e-23 logE=-4901.8030 2.3s repro=True rel=1.86e-16
+10:07:34 welllog-stride8-uniform-m1 k_max=15 k_map=15 P(kmax)=1 logE=-4990.2278 0.4s repro=True rel=0.00e+00
+10:07:35 welllog-stride8-uniform-m1 k_max=30 k_map=30 P(kmax)=0.531 logE=-4867.9484 1.0s repro=True rel=0.00e+00
+10:07:37 welllog-stride8-uniform-m1 k_max=60 k_map=37 P(kmax)=1.27e-05 logE=-4864.9274 1.9s repro=True rel=1.87e-16
+10:08:12 cgh-pooled-geometric_decay_log4-m1 k_max=15 k_map=15 P(kmax)=1 logE=-36583.9930 32.5s repro=True rel=0.00e+00
+10:08:47 cgh-pooled-geometric_decay_log4-m1 k_max=30 k_map=30 P(kmax)=1 logE=9067.2206 35.0s repro=True rel=2.01e-16
+10:09:25 cgh-pooled-geometric_decay_log4-m1 k_max=60 k_map=60 P(kmax)=1 logE=41222.4857 38.1s repro=True rel=1.77e-16
+10:10:06 cgh-pooled-geometric_decay_log4-m1 k_max=90 k_map=90 P(kmax)=1 logE=48325.9229 41.2s extension
+10:10:58 cgh-pooled-geometric_decay_log4-m1 k_max=135 k_map=135 P(kmax)=1 logE=52589.9295 51.1s extension
+10:11:50 cgh-pooled-geometric_decay_log4-m1 k_max=203 k_map=175 P(kmax)=3.77e-130 logE=53594.6257 52.1s extension
+10:12:39 cgh-single_subject0-geometric_decay_log4-m1 k_max=15 k_map=15 P(kmax)=1 logE=880.3872 3.6s repro=True rel=2.07e-15
+10:12:46 cgh-single_subject0-geometric_decay_log4-m1 k_max=30 k_map=30 P(kmax)=1 logE=1488.1076 7.2s repro=True rel=1.22e-15
+10:13:00 cgh-single_subject0-geometric_decay_log4-m1 k_max=60 k_map=60 P(kmax)=0.657 logE=1693.4628 13.9s repro=True rel=1.07e-15
+10:13:26 cgh-single_subject0-geometric_decay_log4-m1 k_max=100 k_map=71 P(kmax)=3.8e-16 logE=1700.4295 25.5s repro=True rel=1.20e-15
+10:14:02 methylation-full-geometric_decay_log4-m1 k_max=15 k_map=15 P(kmax)=1 logE=-9495.7484 13.0s repro=True rel=1.92e-16
+10:14:15 methylation-full-geometric_decay_log4-m1 k_max=30 k_map=30 P(kmax)=1 logE=-4549.7906 13.7s repro=True rel=8.00e-16
+10:14:34 methylation-full-geometric_decay_log4-m1 k_max=60 k_map=60 P(kmax)=1 logE=-1047.2333 18.4s repro=True rel=6.51e-16
+10:14:57 methylation-full-geometric_decay_log4-m1 k_max=120 k_map=120 P(kmax)=1 logE=1453.7768 23.2s repro=True rel=6.26e-16
+10:15:30 methylation-full-geometric_decay_log4-m1 k_max=180 k_map=180 P(kmax)=1 logE=2399.9313 33.0s extension
+10:16:24 methylation-full-geometric_decay_log4-m1 k_max=270 k_map=270 P(kmax)=0.88 logE=2877.9555 54.0s extension
+10:17:43 methylation-full-geometric_decay_log4-m1 k_max=405 k_map=344 P(kmax)=1.67e-13 logE=2945.0466 79.2s extension
+10:19:09 methylation-full-uniform-m1 k_max=15 k_map=15 P(kmax)=1 logE=-9478.7606 11.8s repro=True rel=1.92e-16
+10:19:21 methylation-full-uniform-m1 k_max=30 k_map=30 P(kmax)=1 logE=-4512.7016 12.1s repro=True rel=8.06e-16
+10:19:37 methylation-full-uniform-m1 k_max=60 k_map=60 P(kmax)=1 logE=-969.2486 16.1s repro=True rel=7.04e-16
+10:20:01 methylation-full-uniform-m1 k_max=120 k_map=120 P(kmax)=1 logE=1614.2460 23.5s repro=True rel=5.63e-16
+10:20:32 methylation-full-uniform-m1 k_max=180 k_map=180 P(kmax)=1 logE=2643.1727 30.9s extension
+10:21:18 methylation-full-uniform-m1 k_max=270 k_map=270 P(kmax)=0.97 logE=3245.4609 46.0s extension
+10:22:40 methylation-full-uniform-m1 k_max=405 k_map=405 P(kmax)=0.45 logE=3470.7701 81.7s extension
+10:24:12 methylation-full-uniform-m1 k_max=476 k_map=476 P(kmax)=0.0683 logE=3491.8244 92.6s extension
+10:25:38 done: /home/claude/bb/results/supplemental/E09-R/8415f21f2d8b6fd5

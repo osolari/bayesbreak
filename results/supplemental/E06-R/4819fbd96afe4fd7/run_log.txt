@@ -1,0 +1,74 @@
+2026-12-15 09:03:38,074 INFO run_e06: ======================================================================
+2026-12-15 09:03:38,074 INFO run_e06: E06: nonconjugate block-evidence approximations
+2026-12-15 09:03:38,074 INFO run_e06: Config SHA256: 4819fbd96afe4fd76d2517d7a689bd6ba5670c05a966fe32128d749a3b2c1e08
+2026-12-15 09:03:38,074 INFO run_e06: Output directory: /home/claude/bb/results/supplemental/E06-R/4819fbd96afe4fd7
+2026-12-15 09:03:38,074 INFO run_e06: ======================================================================
+2026-12-15 09:03:38,074 INFO run_e06: Block oracle: B=4, p=0.05 (100 replicates)
+2026-12-15 09:03:39,222 INFO run_e06:   Done in 1.1s | la_med=0.0219 jj_med=0.2071 ep_med=0.0115 jj_lb_viol=0/100
+2026-12-15 09:03:39,223 INFO run_e06: Block oracle: B=4, p=0.50 (100 replicates)
+2026-12-15 09:03:39,613 INFO run_e06:   Done in 0.4s | la_med=0.0373 jj_med=0.0679 ep_med=0.0042 jj_lb_viol=0/100
+2026-12-15 09:03:39,614 INFO run_e06: Block oracle: B=4, p=0.95 (100 replicates)
+2026-12-15 09:03:40,008 INFO run_e06:   Done in 0.4s | la_med=0.0219 jj_med=0.2071 ep_med=0.0115 jj_lb_viol=0/100
+2026-12-15 09:03:40,008 INFO run_e06: Block oracle: B=8, p=0.05 (100 replicates)
+2026-12-15 09:03:40,585 INFO run_e06:   Done in 0.6s | la_med=0.0208 jj_med=0.3464 ep_med=0.0202 jj_lb_viol=0/100
+2026-12-15 09:03:40,585 INFO run_e06: Block oracle: B=8, p=0.50 (100 replicates)
+2026-12-15 09:03:41,129 INFO run_e06:   Done in 0.5s | la_med=0.0250 jj_med=0.0315 ep_med=0.0016 jj_lb_viol=0/100
+2026-12-15 09:03:41,129 INFO run_e06: Block oracle: B=8, p=0.95 (100 replicates)
+2026-12-15 09:03:41,768 INFO run_e06:   Done in 0.6s | la_med=0.0208 jj_med=0.3464 ep_med=0.0202 jj_lb_viol=0/100
+2026-12-15 09:03:41,768 INFO run_e06: Block oracle: B=16, p=0.05 (100 replicates)
+2026-12-15 09:03:42,356 INFO run_e06:   Done in 0.6s | la_med=0.0212 jj_med=0.5179 ep_med=0.0271 jj_lb_viol=0/100
+2026-12-15 09:03:42,356 INFO run_e06: Block oracle: B=16, p=0.50 (100 replicates)
+2026-12-15 09:03:42,776 INFO run_e06:   Done in 0.4s | la_med=0.0140 jj_med=0.0137 ep_med=0.0004 jj_lb_viol=0/100
+2026-12-15 09:03:42,776 INFO run_e06: Block oracle: B=16, p=0.95 (100 replicates)
+2026-12-15 09:03:43,283 INFO run_e06:   Done in 0.5s | la_med=0.0212 jj_med=0.5179 ep_med=0.0271 jj_lb_viol=0/100
+2026-12-15 09:03:43,283 INFO run_e06: Block oracle: B=32, p=0.05 (100 replicates)
+2026-12-15 09:03:43,861 INFO run_e06:   Done in 0.6s | la_med=0.0215 jj_med=0.4694 ep_med=0.0195 jj_lb_viol=0/100
+2026-12-15 09:03:43,861 INFO run_e06: Block oracle: B=32, p=0.50 (100 replicates)
+2026-12-15 09:03:44,213 INFO run_e06:   Done in 0.4s | la_med=0.0075 jj_med=0.0098 ep_med=0.0002 jj_lb_viol=0/100
+2026-12-15 09:03:44,213 INFO run_e06: Block oracle: B=32, p=0.95 (100 replicates)
+2026-12-15 09:03:44,824 INFO run_e06:   Done in 0.6s | la_med=0.0208 jj_med=0.4073 ep_med=0.0162 jj_lb_viol=0/100
+2026-12-15 09:03:44,824 INFO run_e06: Block oracle: B=64, p=0.05 (100 replicates)
+2026-12-15 09:03:45,701 INFO run_e06:   Done in 0.9s | la_med=0.0166 jj_med=0.5254 ep_med=0.0143 jj_lb_viol=0/100
+2026-12-15 09:03:45,702 INFO run_e06: Block oracle: B=64, p=0.50 (100 replicates)
+2026-12-15 09:03:46,310 INFO run_e06:   Done in 0.6s | la_med=0.0038 jj_med=0.0046 ep_med=0.0000 jj_lb_viol=0/100
+2026-12-15 09:03:46,310 INFO run_e06: Block oracle: B=64, p=0.95 (100 replicates)
+2026-12-15 09:03:47,016 INFO run_e06:   Done in 0.7s | la_med=0.0166 jj_med=0.5254 ep_med=0.0143 jj_lb_viol=0/100
+2026-12-15 09:03:47,016 INFO run_e06: Block oracle: B=128, p=0.05 (100 replicates)
+2026-12-15 09:03:47,859 INFO run_e06:   Done in 0.8s | la_med=0.0105 jj_med=0.5631 ep_med=0.0091 jj_lb_viol=0/100
+2026-12-15 09:03:47,859 INFO run_e06: Block oracle: B=128, p=0.50 (100 replicates)
+2026-12-15 09:03:48,622 INFO run_e06:   Done in 0.8s | la_med=0.0019 jj_med=0.0026 ep_med=0.0000 jj_lb_viol=0/100
+2026-12-15 09:03:48,622 INFO run_e06: Block oracle: B=128, p=0.95 (100 replicates)
+2026-12-15 09:03:49,712 INFO run_e06:   Done in 1.1s | la_med=0.0100 jj_med=0.5404 ep_med=0.0085 jj_lb_viol=0/100
+2026-12-15 09:03:49,745 INFO run_e06: Block metrics written (1800 rows)
+2026-12-15 09:03:49,748 INFO run_e06: Oracle all-failure B=4: mc_ref=-1.4865 la=-1.5084 jj=-1.6936 ep=-1.4979 | JJ<=-0.20713 EP_ok=True
+2026-12-15 09:03:49,752 INFO run_e06: Oracle all-success B=4: mc_ref=-1.4865 la=-1.5084 jj=-1.6936 ep=-1.4979 | JJ<=-0.20713 EP_ok=True
+2026-12-15 09:03:49,757 INFO run_e06: Oracle all-failure B=8: mc_ref=-1.9862 la=-2.0070 jj=-2.3326 ep=-2.0065 | JJ<=-0.34640 EP_ok=True
+2026-12-15 09:03:49,761 INFO run_e06: Oracle all-success B=8: mc_ref=-1.9862 la=-2.0070 jj=-2.3326 ep=-2.0065 | JJ<=-0.34640 EP_ok=True
+2026-12-15 09:03:49,766 INFO run_e06: Oracle all-failure B=16: mc_ref=-2.5574 la=-2.5787 jj=-3.0753 ep=-2.5846 | JJ<=-0.51787 EP_ok=True
+2026-12-15 09:03:49,772 INFO run_e06: Oracle all-success B=16: mc_ref=-2.5574 la=-2.5787 jj=-3.0753 ep=-2.5846 | JJ<=-0.51787 EP_ok=True
+2026-12-15 09:03:49,778 INFO run_e06: Oracle all-failure B=32: mc_ref=-3.2065 la=-3.2287 jj=-3.9200 ep=-3.2378 | JJ<=-0.71349 EP_ok=True
+2026-12-15 09:03:49,785 INFO run_e06: Oracle all-success B=32: mc_ref=-3.2065 la=-3.2287 jj=-3.9200 ep=-3.2378 | JJ<=-0.71349 EP_ok=True
+2026-12-15 09:03:49,799 INFO run_e06: Oracle all-failure B=64: mc_ref=-3.9396 la=-3.9626 jj=-4.8669 ep=-3.9727 | JJ<=-0.92731 EP_ok=True
+2026-12-15 09:03:49,809 INFO run_e06: Oracle all-success B=64: mc_ref=-3.9396 la=-3.9626 jj=-4.8669 ep=-3.9727 | JJ<=-0.92731 EP_ok=True
+2026-12-15 09:03:49,809 INFO run_e06: Oracle checks written
+2026-12-15 09:03:49,809 INFO run_e06: No failed runs (reference NaN/inf)
+2026-12-15 09:03:49,809 INFO run_e06: Running segmentation propagation experiment (100 sequences)...
+2026-12-15 09:04:12,882 INFO run_e06: Segmentation rep 1/100 done
+2026-12-15 09:12:23,244 INFO run_e06: Segmentation rep 21/100 done
+2026-12-15 09:22:02,382 INFO run_e06: Segmentation rep 41/100 done
+2026-12-15 09:29:25,062 INFO run_e06: Segmentation rep 61/100 done
+2026-12-15 09:36:50,886 INFO run_e06: Segmentation rep 81/100 done
+2026-12-15 09:43:31,825 INFO run_e06: Summary metrics written
+2026-12-15 09:43:31,827 INFO run_e06: Table written
+2026-12-15 09:43:32,117 WARNING run_e06: matplotlib not available; figures skipped
+2026-12-15 09:43:32,117 INFO run_e06: 
+2026-12-15 09:43:32,117 INFO run_e06: ======================================================================
+2026-12-15 09:43:32,117 INFO run_e06: E06 GATE EVALUATION
+2026-12-15 09:43:32,117 INFO run_e06: ======================================================================
+2026-12-15 09:43:32,117 INFO run_e06: Gate 1: All cells complete (1800/1800): PASS
+2026-12-15 09:43:32,117 INFO run_e06: Gate 2: JJ lower-bound >=95% blocks (100.0%): PASS
+2026-12-15 09:43:32,117 INFO run_e06: Gate 3: No NaN in Laplace/JJ: PASS
+2026-12-15 09:43:32,117 INFO run_e06: Gate 4: Degenerate block checks exist: PASS
+2026-12-15 09:43:32,117 INFO run_e06: 
+2026-12-15 09:43:32,117 INFO run_e06: E06 PASS
+2026-12-15 09:43:32,118 INFO run_e06: Output directory: /home/claude/bb/results/supplemental/E06-R/4819fbd96afe4fd7

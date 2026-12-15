@@ -1,0 +1,81 @@
+{
+  "experiment_id": "E06-R",
+  "parent_artifact": "results/confirmatory/E06_nonconjugate/9739f69c790aae6f",
+  "reason": "The parallel-EP site normaliser omitted the mean terms 0.5(m_cav^2/v_cav - m_tilt^2/v_tilt), biasing EP block evidence by up to about 30 nats at p in {0.05, 0.95}; the reference quadrature in the estimator was prior-centred and is now mode-centred. E06-R reruns the E06 design with the corrected EP and adaptive quadrature and adds count-posterior fidelity metrics and the error certificate E_k.",
+  "config_sha256": "4819fbd96afe4fd76d2517d7a689bd6ba5670c05a966fe32128d749a3b2c1e08",
+  "config": {
+    "experiment_id": "E06-R",
+    "block_sizes": [
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "true_success_probs": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "n_replicates_block": 100,
+    "prior_nu": 0.0,
+    "prior_rho2": 4.0,
+    "methods": [
+      "quadrature",
+      "laplace",
+      "jj",
+      "ep"
+    ],
+    "reference_method": "mode_centered_quad",
+    "reference_epsabs": 1e-12,
+    "reference_epsrel": 1e-11,
+    "seg_gh_points": 80,
+    "ep_tol_kl": 1e-07,
+    "ep_damping": 0.7,
+    "ep_max_iter": 300,
+    "ep_n_gh": 80,
+    "laplace_max_iter": 50,
+    "jj_max_iter": 500,
+    "jj_tol": 1e-12,
+    "seed_base": [
+      20261021,
+      6
+    ],
+    "gate_jj_lb_rate": 0.95,
+    "gate_jj_lb_tol": 1e-08,
+    "seg_n": 96,
+    "seg_k_true": 3,
+    "seg_boundaries": [
+      32,
+      64
+    ],
+    "seg_p_levels": [
+      0.2,
+      0.8,
+      0.2
+    ],
+    "seg_n_replicates": 100,
+    "seg_k_max": 8,
+    "seg_seed_offset": 1000,
+    "protocol_version": "1.0.1",
+    "note_pg_vb": "pg_vb is an alias of jj in the estimator code; not benchmarked independently",
+    "fidelity": true,
+    "seg_reference": "adaptive_gauss_hermite_80"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "git": "8aafa323a3ced5cb2e381f753e19f2eb495da32b+dirty",
+  "source_sha256": {
+    "src/bayesbreak (all .py)": "feec2db89549440eb254795a2857bef7a7b4699b8c159df040b331e0ab019c21",
+    "scripts/run_e06_nonconjugate.py": "0c274db5fba08db1686a450f21a4808cba73ee88d92abea2bc56d23cd1341b0c"
+  },
+  "utc_start": "2026-12-15T17:03:38.073603+00:00",
+  "utc_complete": "2026-12-15T17:43:32.117844+00:00",
+  "gate_pass": true
+}

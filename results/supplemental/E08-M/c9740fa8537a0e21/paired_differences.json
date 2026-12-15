@@ -1,0 +1,119 @@
+[
+  {
+    "dataset": "welllog",
+    "model_a": "WL-G",
+    "model_b": "WL-NIG",
+    "n_splits": 10,
+    "mean_difference": -108.05225368391423,
+    "se": 105.25115203340425,
+    "n_splits_a_better": 5
+  },
+  {
+    "dataset": "cgh",
+    "model_a": "CGH-G1",
+    "model_b": "CGH-G2",
+    "n_splits": 10,
+    "mean_difference": -4.943102380559585,
+    "se": 11.042642347810894,
+    "n_splits_a_better": 5
+  },
+  {
+    "dataset": "cgh",
+    "model_a": "CGH-G1",
+    "model_b": "CGH-G4",
+    "n_splits": 10,
+    "mean_difference": 0.545199407397844,
+    "se": 21.754503254736427,
+    "n_splits_a_better": 5
+  },
+  {
+    "dataset": "cgh",
+    "model_a": "CGH-G1",
+    "model_b": "CGH-NIG",
+    "n_splits": 10,
+    "mean_difference": -16.551452494439484,
+    "se": 9.018701974532119,
+    "n_splits_a_better": 2
+  },
+  {
+    "dataset": "cgh",
+    "model_a": "CGH-G2",
+    "model_b": "CGH-G4",
+    "n_splits": 10,
+    "mean_difference": 5.488301787957431,
+    "se": 10.91482151633012,
+    "n_splits_a_better": 7
+  },
+  {
+    "dataset": "cgh",
+    "model_a": "CGH-G2",
+    "model_b": "CGH-NIG",
+    "n_splits": 10,
+    "mean_difference": -11.608350113879899,
+    "se": 8.852845929893938,
+    "n_splits_a_better": 3
+  },
+  {
+    "dataset": "cgh",
+    "model_a": "CGH-G4",
+    "model_b": "CGH-NIG",
+    "n_splits": 10,
+    "mean_difference": -17.096651901837326,
+    "se": 18.659420407239626,
+    "n_splits_a_better": 3
+  },
+  {
+    "dataset": "methylation",
+    "model_a": "METH-BIN",
+    "model_b": "METH-BIN-GAP",
+    "n_splits": 10,
+    "mean_difference": -9.54124924919936,
+    "se": 13.74283437189872,
+    "n_splits_a_better": 2
+  },
+  {
+    "dataset": "methylation",
+    "model_a": "METH-BB",
+    "model_b": "METH-BIN",
+    "n_splits": 10,
+    "mean_difference": 250.45961750256237,
+    "se": 113.58153069273929,
+    "n_splits_a_better": 7
+  },
+  {
+    "dataset": "methylation",
+    "model_a": "METH-BB",
+    "model_b": "METH-BIN-GAP",
+    "n_splits": 10,
+    "mean_difference": 240.91836825336298,
+    "se": 112.6887145794603,
+    "n_splits_a_better": 7
+  },
+  {
+    "dataset": "methylation",
+    "model_a": "METH-BB",
+    "model_b": "METH-BETA",
+    "n_splits": 10,
+    "mean_difference": -54.820878256746155,
+    "se": 7.122906542705886,
+    "n_splits_a_better": 0
+  },
+  {
+    "dataset": "methylation",
+    "model_a": "METH-BETA",
+    "model_b": "METH-BIN",
+    "n_splits": 10,
+    "mean_difference": 305.28049575930856,
+    "se": 118.98895350295251,
+    "n_splits_a_better": 10
+  },
+  {
+    "dataset": "methylation",
+    "model_a": "METH-BETA",
+    "model_b": "METH-BIN-GAP",
+    "n_splits": 10,
+    "mean_difference": 295.7392465101092,
+    "se": 117.71609086147151,
+    "n_splits_a_better": 10
+  }
+]

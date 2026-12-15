@@ -1,0 +1,33 @@
+10:26:51 WL-G k_max=60 k_map=60 P(kmax)=0.998 logE=-37958.512 47.6s
+10:28:09 WL-G k_max=90 k_map=83 P(kmax)=0.0128 logE=-37906.100 77.9s
+10:29:45 WL-G k_max=135 k_map=83 P(kmax)=2.85e-29 logE=-37906.086 95.4s
+10:31:04 WL-NIG k_max=60 k_map=60 P(kmax)=0.289 logE=-37846.399 49.6s
+10:32:17 WL-NIG k_max=90 k_map=61 P(kmax)=1.42e-12 logE=-37845.467 73.1s
+10:32:52 CGH-G1 k_max=60 k_map=60 P(kmax)=0.657 logE=1693.463 14.6s
+10:33:13 CGH-G1 k_max=90 k_map=71 P(kmax)=3e-08 logE=1700.430 20.6s
+10:33:33 CGH-G2 k_max=60 k_map=40 P(kmax)=6.3e-15 logE=1768.352 15.1s
+10:33:52 CGH-G4 k_max=60 k_map=26 P(kmax)=1.15e-40 logE=1501.877 15.2s
+10:34:11 CGH-NIG k_max=60 k_map=54 P(kmax)=0.0411 logE=1801.960 14.9s
+10:34:34 CGH-NIG k_max=90 k_map=54 P(kmax)=5.95e-11 logE=1802.045 23.0s
+10:34:45 METH-BIN k_max=60 k_map=60 P(kmax)=1 logE=-7399.790 6.6s
+10:34:56 METH-BIN k_max=90 k_map=90 P(kmax)=1 logE=-6384.113 10.9s
+10:35:12 METH-BIN k_max=135 k_map=135 P(kmax)=1 logE=-5573.154 15.9s
+10:35:41 METH-BIN k_max=203 k_map=203 P(kmax)=0.971 logE=-5095.334 28.7s
+10:36:30 METH-BIN k_max=305 k_map=305 P(kmax)=0.184 logE=-4933.155 48.9s
+10:37:52 METH-BIN k_max=458 k_map=311 P(kmax)=5.09e-58 logE=-4931.548 82.4s
+10:38:40 METH-BIN-GAP k_max=60 k_map=60 P(kmax)=1 logE=-7546.610 25.4s
+10:39:25 METH-BIN-GAP k_max=90 k_map=90 P(kmax)=1 logE=-6636.613 44.8s
+10:40:28 METH-BIN-GAP k_max=135 k_map=135 P(kmax)=1 logE=-5929.430 63.0s
+10:41:35 METH-BIN-GAP k_max=203 k_map=203 P(kmax)=0.994 logE=-5459.198 67.4s
+10:43:10 METH-BIN-GAP k_max=305 k_map=305 P(kmax)=0.888 logE=-5095.411 94.9s
+10:45:35 METH-BIN-GAP k_max=458 k_map=409 P(kmax)=2.23e-09 logE=-4991.776 144.3s
+10:53:24 METH-BB phi profile [(2.0, -4164.654972682905), (5.0, -4153.629703823384), (10.0, -4254.504453070755), (20.0, -4391.287854061336), (50.0, -4688.182335088749), (100.0, -4956.206669395723), (1000.0, -5582.837749491908)] -> phi=5.0 (448.5s)
+10:54:12 METH-BB k_max=60 k_map=46 P(kmax)=0.000859 logE=-4153.631 47.8s
+10:54:31 METH-BETA k_max=60 k_map=60 P(kmax)=1 logE=-1047.233 16.1s
+10:54:50 METH-BETA k_max=90 k_map=90 P(kmax)=1 logE=538.523 19.7s
+10:55:16 METH-BETA k_max=135 k_map=135 P(kmax)=1 logE=1767.739 25.5s
+10:55:51 METH-BETA k_max=203 k_map=203 P(kmax)=0.999 logE=2599.696 35.3s
+10:56:45 METH-BETA k_max=305 k_map=305 P(kmax)=0.576 logE=2927.550 54.2s
+10:58:10 METH-BETA k_max=458 k_map=344 P(kmax)=1.49e-37 logE=2945.047 84.9s
+11:15:03 per-subject CGH fits done (S=43, k_max=90)
+11:15:03 done /home/claude/bb/results/supplemental/E09-X/3c1e9a3a64c92053

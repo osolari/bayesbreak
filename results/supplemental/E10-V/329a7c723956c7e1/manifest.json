@@ -1,0 +1,55 @@
+{
+  "experiment_id": "E10-V",
+  "parent_artifact": "results/confirmatory/E10_scaling/bece422c9d90093f",
+  "reason": "Release 2.2.0 replaces the per-(k, j) interpreter loops of the forward and backward recursions with one array reduction per k. E10-V reruns the E10 grid (same data, warm-up, repeats and one BLAS thread) with the vectorized recursions and times the retained loop reference in the same session, so that both are measured on one machine. It also times the vectorized recursions at n = 4096 (k_max = 20, one warm-up, three repeats), beyond the confirmatory grid.",
+  "config_sha256": "329a7c723956c7e12dde979545177ac742abe9b4b0a2c7c4a09466db6e5e4ec6",
+  "config": {
+    "parent_config": {
+      "id": "E10",
+      "name": "scaling",
+      "type": "benchmark",
+      "n_values": [
+        128,
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "k_max_values": [
+        5,
+        10,
+        20
+      ],
+      "warmup": 3,
+      "repeats": 7,
+      "blas_threads": 1,
+      "paper_figure_label": "fig:planned-scaling-paper",
+      "paper_table_label": null
+    },
+    "added": "loop reference timing in the same session",
+    "extended_n": [
+      4096
+    ],
+    "extended_k_max": [
+      20
+    ],
+    "extended_warmup": 1,
+    "extended_repeats": 3,
+    "experiment_id": "E10-V"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "git": "8aafa323a3ced5cb2e381f753e19f2eb495da32b+dirty",
+  "source_sha256": {
+    "src/bayesbreak (all .py)": "88d4cba815d1126ece1deaedf391222f6b5b7ac0a644dac749a74ade37b06a83",
+    "scripts/run_e10v_vectorized.py": "777b77dab361744deb632f13dae70b4370fef5ce01028c256b3b5eaa7d05ab18"
+  },
+  "utc_start": "2026-12-15T21:08:36.740237+00:00",
+  "acceptance_passed": true,
+  "utc_complete": "2026-12-15T21:16:06.449268+00:00"
+}

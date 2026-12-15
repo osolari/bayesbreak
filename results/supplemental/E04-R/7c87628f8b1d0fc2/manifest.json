@@ -1,0 +1,88 @@
+{
+  "experiment_id": "E04-R",
+  "parent_artifact": "results/confirmatory/E04_shared_boundary/0d135a601bdf32b1",
+  "reason": "Replay of E04 with unchanged configuration and seeds adding the metrics promised in the protocol: pooled MAP against each sequence's own truth and against the union of truths, independent fits, and a known-group oracle (partial-sharing baseline).",
+  "config_sha256": "7c87628f8b1d0fc20ee8bb0420a387598895b7dbafb4f8d9d6f9be08a33f1f97",
+  "config": {
+    "parent_config": {
+      "id": "E04",
+      "name": "pooled_shared_boundaries",
+      "protocol_revision": "2026-10-21-2",
+      "type": "simulation",
+      "n": 240,
+      "S_values": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "nonshared_fractions": [
+        0,
+        0.25,
+        0.5
+      ],
+      "true_boundaries": [
+        80,
+        160
+      ],
+      "k_true": 3,
+      "gaussian_sigma2": 1.0,
+      "gaussian_prior": {
+        "nu": 0.0,
+        "rho2": 4.0
+      },
+      "block_means": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "k_max": 8,
+      "replicates": 100,
+      "seed_base": [
+        20261021,
+        4
+      ],
+      "prior": "geometric_decay_log4",
+      "bootstrap_resamples": 2000,
+      "boundary_tolerances": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "boundary_tolerance_primary": 3,
+      "nonshared_boundary_shift": 20,
+      "methods": [
+        "pooled",
+        "independent"
+      ]
+    },
+    "added_metrics": [
+      "pooled_own_f1",
+      "pooled_union_f1",
+      "oracle_f1",
+      "pooled_k_posterior"
+    ],
+    "experiment_id": "E04-R"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "git": "8aafa323a3ced5cb2e381f753e19f2eb495da32b+dirty",
+  "source_sha256": {
+    "src/bayesbreak (all .py)": "d3ba9dee4aa4c311e6974c07d5bdeb53a88a254a3ea916844167d710a0943a36",
+    "scripts/run_e04r_replay.py": "08342825afcf7d1e01887a3ea7c19fec495af07b573752184febc3ce8095e0df"
+  },
+  "utc_start": "2026-12-15T18:21:39.368738+00:00",
+  "reproduction": {
+    "compared_values": 516,
+    "max_relative_difference": 1.16911262892614e-15,
+    "n_mismatches_over_1e-12": 0,
+    "mismatches": []
+  },
+  "utc_complete": "2026-12-15T20:20:49.643430+00:00"
+}

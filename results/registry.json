@@ -1,0 +1,425 @@
+{
+  "entries": [
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_E01_calibration.tex",
+      "label": "fig:E01-calibration-paper",
+      "kind": "figure",
+      "file": "fig_E01_calibration",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_00_geometric_decay_log4.npz",
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_01_geometric_decay_log4.npz",
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_02_geometric_decay_log4.npz",
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_03_geometric_decay_log4.npz",
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_04_geometric_decay_log4.npz",
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_05_geometric_decay_log4.npz",
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_06_geometric_decay_log4.npz",
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_11_geometric_decay_log4.npz",
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_12_geometric_decay_log4.npz",
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_13_geometric_decay_log4.npz",
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_14_geometric_decay_log4.npz",
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_15_geometric_decay_log4.npz",
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_16_geometric_decay_log4.npz",
+        "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_17_geometric_decay_log4.npz"
+      ],
+      "data_sha256": "4d65ad0745923c2e525b82d482a4d30d2f767cc956b0f1bc9ec89afbeed92bab"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_E01_recovery.tex",
+      "label": "fig:E01-recovery-paper",
+      "kind": "figure",
+      "file": "fig_E01_recovery",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "results/supplemental/E01-R/805b1ff102fbebd4/metrics.csv"
+      ],
+      "data_sha256": "9e60bc45868a5323dccc8b9df73ad3ab9117953bb87abef2676b09ca17f946ba"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_E02_recovery.tex",
+      "label": "fig:E02-recovery-paper",
+      "kind": "figure",
+      "file": "fig_E02_recovery",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "results/confirmatory/E02_family_portability/621e2f1812b22ffa/metrics.csv"
+      ],
+      "data_sha256": "daf3c4d7ff5f39132c412668af76b8d9f3b157e278fbb15a2e794581fe35ac7a"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_E03_irregular.tex",
+      "label": "fig:E03-irregular-paper",
+      "kind": "figure",
+      "file": "fig_E03_irregular",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "results/supplemental/E03-P/884d7574c3848540/metrics.csv",
+        "results/supplemental/E03-P/884d7574c3848540/paired_differences.csv"
+      ],
+      "data_sha256": "993d375adda894db6687a41d9d1e16827fd92eb39b6b8d934f4cec48d154c3f0"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_E04_pooled.tex",
+      "label": "fig:E04-pooled",
+      "kind": "figure",
+      "file": "fig_E04_pooled",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "results/supplemental/E04-R/7c87628f8b1d0fc2/metrics.csv",
+        "results/supplemental/E04-R/7c87628f8b1d0fc2/replicates.csv"
+      ],
+      "data_sha256": "a655921eac1b2106ff189d150574ad9fc9d804d19dcf523a1b60516824beb8cf"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_E05_templates.tex",
+      "label": "fig:E05-templates",
+      "kind": "figure",
+      "file": "fig_E05_templates",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "results/confirmatory/E05_latent_templates/d33f1c5e067d38ff/metrics.csv"
+      ],
+      "data_sha256": "748b92cfe746ca2cef931fe893a955d715644b0fdb087ff3a180d33011a616bb"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_E06_nonconjugate.tex",
+      "label": "fig:E06-nonconjugate",
+      "kind": "figure",
+      "file": "fig_E06_nonconjugate",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "results/supplemental/E06-R/4819fbd96afe4fd7/fidelity.csv",
+        "results/supplemental/E06-R/4819fbd96afe4fd7/metrics.csv"
+      ],
+      "data_sha256": "15a3ea304a7f90d4e6a0b9c5e09f6e4b9c4cc85fd9de1ad891a6cbdb75ffaf91"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_E07_robustness.tex",
+      "label": "fig:E07-robustness-paper",
+      "kind": "figure",
+      "file": "fig_E07_robustness",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "results/confirmatory/E07_misspecification/a038ac8e7e4a17b9/metrics.csv",
+        "results/confirmatory/E07_misspecification/a038ac8e7e4a17b9/replicates.csv"
+      ],
+      "data_sha256": "92b722fa4f529a6175f442816f96b11130fe88bc300639e97cc4c6341f22fd50"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_E08_prediction.tex",
+      "label": "fig:E08-prediction-paper",
+      "kind": "figure",
+      "file": "fig_E08_prediction",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "results/confirmatory/E08_posterior_prediction/a23d9fe92c02724c/metrics.csv"
+      ],
+      "data_sha256": "990d077138ab537c29af7f9ec1d9ad279f52cd8ebc459f9d55c9be00eaf6db63"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_E10_scaling.tex",
+      "label": "fig:E10-scaling-paper",
+      "kind": "figure",
+      "file": "fig_E10_scaling",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "results/supplemental/E10-V/329a7c723956c7e1/metrics.json"
+      ],
+      "data_sha256": "4f21350981cb9def2d059b81aa728aa0e53c4cccd079b0ec0131de65081fd4de"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_block_scores_engines.tex",
+      "label": "fig:block-scores",
+      "kind": "schematic",
+      "file": "shared/figures/tikz/workflows/block_scores_two_engines.tex",
+      "generator": "hand-written TikZ"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_cgh.tex",
+      "label": "fig:cgh-paper",
+      "kind": "figure",
+      "file": "fig_cgh",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "data/raw/ACGH.RData",
+        "results/supplemental/E09-R/8415f21f2d8b6fd5/cells/cgh-pooled-geometric_decay_log4-m1.npz",
+        "results/supplemental/E09-X/3c1e9a3a64c92053/cells/CGH-G1.npz",
+        "results/supplemental/E09-X/3c1e9a3a64c92053/metrics.json"
+      ],
+      "data_sha256": "16b142445b54e0b3e70c03dd7117f4a13a394a3af802de5ff12bde65d92b40f6"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_claim_evidence_map.tex",
+      "label": "fig:claim-evidence",
+      "kind": "schematic",
+      "file": "shared/figures/tikz/generated/claim_evidence_map.tex",
+      "generator": "scripts/figures/schematic_claim_map.py"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_cohesion_hazard_gap.tex",
+      "label": "fig:cohesion-hazard-paper",
+      "kind": "schematic",
+      "file": "shared/figures/tikz/models/cohesion_hazard_gap.tex",
+      "generator": "hand-written TikZ"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_decision_toy.tex",
+      "label": "fig:decision-toy",
+      "kind": "figure",
+      "file": "fig_decision_toy",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "results/supplemental/TOY-S3/4569062dfcbd9c53/toy.json"
+      ],
+      "data_sha256": "5629e40a97bdc58d1b29ffd146c92b42531225e93c3418b35d9428a41f60d7ed"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_error_propagation.tex",
+      "label": "fig:error-propagation",
+      "kind": "schematic",
+      "file": "shared/figures/tikz/theory/error_propagation.tex",
+      "generator": "hand-written TikZ"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_gaussian_example.tex",
+      "label": "fig:gaussian-result-paper",
+      "kind": "figure",
+      "file": "fig_gaussian_example",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "results/supplemental/EX-1/7866f8a2d443b35f/example.json"
+      ],
+      "data_sha256": "622411ebb2d017489e02c30f8d927ba24e88825f16cd460d26985d9659b3df1c"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_heldout.tex",
+      "label": "fig:heldout-paper",
+      "kind": "figure",
+      "file": "fig_heldout",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "results/supplemental/E08-M/c9740fa8537a0e21/paired_differences.json",
+        "results/supplemental/E08-M/c9740fa8537a0e21/scores.json"
+      ],
+      "data_sha256": "02d9f5de1eaa7a407c58ff17b1a141d17d72018d57b1d56c611d8f074f16a711"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_hierarchy_ladder.tex",
+      "label": "fig:shared-boundary-paper",
+      "kind": "schematic",
+      "file": "shared/figures/tikz/models/hierarchy_ladder.tex",
+      "generator": "hand-written TikZ"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_methylation.tex",
+      "label": "fig:methylation-paper",
+      "kind": "figure",
+      "file": "fig_methylation",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "data/raw/test1.myCpG.txt",
+        "results/supplemental/E09-X/3c1e9a3a64c92053/cells/METH-BB.npz",
+        "results/supplemental/E09-X/3c1e9a3a64c92053/cells/METH-BETA.npz",
+        "results/supplemental/E09-X/3c1e9a3a64c92053/cells/METH-BIN-GAP.npz",
+        "results/supplemental/E09-X/3c1e9a3a64c92053/cells/METH-BIN.npz"
+      ],
+      "data_sha256": "6003b4310778351b4bc35b90130f6e4b91e17e88f0e633b55f31bccd479f768c"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_partition_lattice.tex",
+      "label": "fig:partition-lattice",
+      "kind": "schematic",
+      "file": "shared/figures/tikz/theory/partition_lattice.tex",
+      "generator": "hand-written TikZ"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_prediction_protocol.tex",
+      "label": "fig:prediction-protocol",
+      "kind": "schematic",
+      "file": "shared/figures/tikz/workflows/prediction_protocol.tex",
+      "generator": "hand-written TikZ"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_provenance_pipeline.tex",
+      "label": "fig:provenance-pipeline",
+      "kind": "schematic",
+      "file": "shared/figures/tikz/workflows/provenance_pipeline.tex",
+      "generator": "hand-written TikZ"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_template_mm.tex",
+      "label": "fig:template-mm",
+      "kind": "schematic",
+      "file": "shared/figures/tikz/models/template_mm_loop.tex",
+      "generator": "hand-written TikZ"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/figures/defs/fig_welllog.tex",
+      "label": "fig:welllog-paper",
+      "kind": "figure",
+      "file": "fig_welllog",
+      "generator": "scripts/figures/render.py",
+      "artifacts": [
+        "data/raw/well_log.txt",
+        "results/supplemental/E09-X/3c1e9a3a64c92053/cells/WL-G.npz",
+        "results/supplemental/E09-X/3c1e9a3a64c92053/cells/WL-NIG.npz"
+      ],
+      "data_sha256": "53562ef4a6d835e07b795e5a4fac3f5ab5510c3554d41f55a7491ab257a2919d"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_E00_oracles.tex",
+      "label": "tab:E00-oracles",
+      "kind": "static"
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_E01_ablation.tex",
+      "label": "tab:E01-ablation",
+      "kind": "table",
+      "file": "tab_E01_ablation",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E01-R"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_E01_recovery.tex",
+      "label": "tab:E01-recovery-paper",
+      "kind": "table",
+      "file": "tab_E01_primary",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E01-R"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_E02_recovery.tex",
+      "label": "tab:E02-recovery-paper",
+      "kind": "table",
+      "file": "tab_E02_recovery_body",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E02"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_E03_irregular.tex",
+      "label": "tab:E03-paired",
+      "kind": "table",
+      "file": "tab_E03_paired",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E03-P"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_E04_comparison.tex",
+      "label": "tab:E04-replay",
+      "kind": "table",
+      "file": "tab_E04_replay",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E04-R"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_E05_latent.tex",
+      "label": "tab:E05-latent",
+      "kind": "table",
+      "file": "tab_E05_body",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E05"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_E06_nonconjugate.tex",
+      "label": "tab:E06-corrected",
+      "kind": "table",
+      "file": "tab_E06_corrected",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E06-R"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_E07_robustness.tex",
+      "label": "tab:E07-robustness",
+      "kind": "table",
+      "file": "tab_E07_body",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E07"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_E08_prediction.tex",
+      "label": "tab:E08-prediction",
+      "kind": "table",
+      "file": "tab_E08_body",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E08"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_E10_scaling.tex",
+      "label": "tab:E10-scaling-paper",
+      "kind": "table",
+      "file": "tab_E10_body",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E10-V"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_comparators.tex",
+      "label": "tab:comparators",
+      "kind": "table",
+      "file": "tab_comparators",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E09-C"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_gaussian_summary.tex",
+      "label": "tab:gaussian-summary-paper",
+      "kind": "table",
+      "file": "tab_gaussian_summary",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "EX-1"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_heldout.tex",
+      "label": "tab:heldout-pairs",
+      "kind": "table",
+      "file": "tab_heldout_pairs",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E08-M"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_real_models.tex",
+      "label": "tab:real-models",
+      "kind": "table",
+      "file": "tab_real_models",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E09-X"
+      ]
+    },
+    {
+      "definition": "docs/manuscripts/bayesbreak-paper/shared/tables/defs/tab_real_summary.tex",
+      "label": "tab:real-summary-paper",
+      "kind": "table",
+      "file": "tab_real_corrected",
+      "generator": "scripts/tables/build_tables.py",
+      "runs": [
+        "E09-R"
+      ]
+    }
+  ]
+}

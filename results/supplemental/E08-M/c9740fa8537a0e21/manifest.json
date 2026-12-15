@@ -1,0 +1,35 @@
+{
+  "experiment_id": "E08-M",
+  "parent_artifact": "none",
+  "reason": "Held-out prediction for the three real datasets, used as the cross-model comparison rule for E09-X: ten interior blocks per dataset, endpoints retained, training-only conditioning, every E09-X model scored on identical splits; randomised PIT for count models.",
+  "config_sha256": "c9740fa8537a0e2156c55feea7b6d7ff5e22ca24b16eae4934e4c19774eb194a",
+  "config": {
+    "registered": {
+      "design": {
+        "splits": "10 non-overlapping interior blocks per dataset, block length 40 (well-log), 20 (CGH subject 0), 20 (methylation); first and last 5% of positions never held out; block starts drawn with np.random.default_rng([20261021, 8, dataset_index]) and fixed in splits.json before any fit",
+        "fit": "each model is refitted on the training points only (held-out points removed), with k_max equal to that model's final E09-X k_max",
+        "score": "posterior predictive log density of each held-out point under the training-data MAP partition (Case A pointwise predictive), extrapolation='error'",
+        "count_models": "randomised PIT of held-out counts under the same predictive",
+        "comparison": "per-split paired differences of summed held-out log scores"
+      },
+      "models": "all E09-X models except CGH-POOL and CGH-UNION"
+    },
+    "count_prior": "geometric_0.25",
+    "start_k_max": 60,
+    "experiment_id": "E08-M"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "git": "8aafa323a3ced5cb2e381f753e19f2eb495da32b+dirty",
+  "source_sha256": {
+    "src/bayesbreak (all .py)": "d3ba9dee4aa4c311e6974c07d5bdeb53a88a254a3ea916844167d710a0943a36",
+    "scripts/run_e09x_e08m.py": "025b66594e5e88625ccbc90acfe37ec0529cc04504fe3cdeec513c068b8b98eb"
+  },
+  "utc_start": "2026-12-15T19:15:03.771750+00:00",
+  "utc_complete": "2026-12-15T21:08:28.373485+00:00"
+}

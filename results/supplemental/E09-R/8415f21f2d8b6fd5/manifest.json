@@ -1,0 +1,72 @@
+{
+  "experiment_id": "E09-R",
+  "parent_artifact": "results/confirmatory/E09_real_data/0f5281c46ee8976e",
+  "reason": "E09 configurations rerun with the real-data guard (verified vendored raw files; the arrays match the parent's recorded data hashes) and full outputs (MAP boundaries, p(k|y), conditional and mixed marginals, Bayes mean and sd), plus k_max ladders extended for cells truncated at the parent's ceiling until P(k_max|y) < 0.01 or k_max = n/4.",
+  "config_sha256": "8415f21f2d8b6fd5a23a08cce6b04ea6a503aa55a1327ced9600777a7babfbab",
+  "config": {
+    "parent_config": {
+      "id": "E09",
+      "name": "real_data",
+      "protocol_revision": "2026-10-24-2",
+      "type": "real_data",
+      "k_max_grid": [
+        15,
+        30,
+        60
+      ],
+      "welllog_k_max_extended": 100,
+      "methylation_k_max_extended": 120,
+      "cgh_k_max_extended_single_subject": 100,
+      "budget_seconds_per_cell": 600,
+      "count_priors": [
+        "geometric_decay_log4",
+        "uniform"
+      ],
+      "welllog_min_seg_lengths": [
+        1,
+        5,
+        10
+      ],
+      "cgh_gaussian_prior_nu": 0.0,
+      "cgh_gaussian_prior_rho2": 4.0,
+      "welllog_gaussian_estimate_hyper": true,
+      "welllog_gaussian_sigma2": "robust_mad_diff",
+      "beta_obs_quadrature_points": 128,
+      "cgh_n_subjects_pooled": 43,
+      "seed_base": [
+        20261021,
+        9
+      ],
+      "incomplete": {
+        "spx": "yfinance not installed; load_spx() returns simulated fallback. SPX excluded from E09 per protocol: never label simulated data as real.",
+        "baselines_ruptures": "ruptures package not installed. PELT, OP, BS, WBS UNAVAILABLE.",
+        "baselines_rpy2": "rpy2 package not installed. CBS (DNAcopy), SMUCE, Fearnhead UNAVAILABLE."
+      }
+    },
+    "extension_factor": 1.5,
+    "ceiling_fraction_of_n": 0.25,
+    "truncation_rule": "k_map == k_max or P(k_max|y) >= 0.01",
+    "window_tau": [
+      3,
+      10
+    ],
+    "bayes_curve": "mix_k",
+    "data_guard": "verified raw files; parsed arrays must match parent data_sha256",
+    "experiment_id": "E09-R"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "git": "8aafa323a3ced5cb2e381f753e19f2eb495da32b+dirty",
+  "source_sha256": {
+    "src/bayesbreak (all .py)": "66e62ed3df52f6549070f8c03fc037973f48ba9d0be1d316efc5b2aeae0f2284",
+    "scripts/run_e09r_real_data.py": "48684ea067e7410224d26fdc2fed517f5cdeea1d867e2d54270bf5a353df9a9f"
+  },
+  "utc_start": "2026-12-15T17:50:57.914007+00:00",
+  "n_rows": 42,
+  "utc_complete": "2026-12-15T18:25:38.490739+00:00"
+}

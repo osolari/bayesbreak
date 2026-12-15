@@ -1,0 +1,13 @@
+10:22:38 cell 0 S=1 nf=0 pooled(common)=0.893 own=0.893 union=0.893 oracle=0.893 indep=0.893 58.9s
+10:23:29 cell 1 S=1 nf=0.25 pooled(common)=0.886 own=0.886 union=0.886 oracle=0.886 indep=0.886 51.1s
+10:24:19 cell 2 S=1 nf=0.5 pooled(common)=0.005 own=0.877 union=0.877 oracle=0.877 indep=0.877 50.5s
+10:26:24 cell 3 S=4 nf=0 pooled(common)=0.990 own=0.990 union=0.990 oracle=0.990 indep=0.890 124.7s
+10:29:02 cell 4 S=4 nf=0.25 pooled(common)=0.717 own=0.658 union=0.882 oracle=0.962 indep=0.906 157.5s
+10:31:18 cell 5 S=4 nf=0.5 pooled(common)=0.648 own=0.654 union=0.981 oracle=0.979 indep=0.899 136.6s
+10:38:08 cell 6 S=16 nf=0 pooled(common)=1.000 own=1.000 union=1.000 oracle=1.000 indep=0.892 410.3s
+10:46:06 cell 7 S=16 nf=0.25 pooled(common)=0.667 own=0.665 union=0.995 oracle=0.997 indep=0.892 477.7s
+10:53:07 cell 8 S=16 nf=0.5 pooled(common)=0.666 own=0.666 union=0.999 oracle=1.000 indep=0.896 420.7s
+11:20:13 cell 9 S=64 nf=0 pooled(common)=1.000 own=1.000 union=1.000 oracle=1.000 indep=0.893 1626.3s
+11:51:19 cell 10 S=64 nf=0.25 pooled(common)=0.667 own=0.667 union=1.000 oracle=1.000 indep=0.891 1866.0s
+12:20:49 cell 11 S=64 nf=0.5 pooled(common)=0.667 own=0.667 union=1.000 oracle=1.000 indep=0.896 1769.9s
+12:20:49 reproduction: 516 values, max rel diff 1.169e-15, mismatches 0

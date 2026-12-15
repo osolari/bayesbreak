@@ -1,0 +1,7 @@
+12:24:31 G=1 template=[60, 120] 220.9s
+12:27:56 G=1 template=[60, 180] 204.9s
+12:31:14 G=4 template=[60, 120] 197.6s
+12:34:29 G=4 template=[60, 180] 195.3s
+12:38:00 G=16 template=[60, 120] 210.8s
+12:41:30 G=16 template=[60, 180] 209.9s
+12:41:35 done /home/claude/bb/results/supplemental/E03-P/884d7574c3848540

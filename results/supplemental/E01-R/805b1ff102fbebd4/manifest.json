@@ -1,0 +1,90 @@
+{
+  "experiment_id": "E01-R",
+  "parent_artifact": "results/confirmatory/E01_gaussian_calibration/1e84a2673bc5b214",
+  "reason": "Replay of E01 with unchanged configuration and seeds to store per-position boundary probabilities (conditional on k_map and mixed over k) and exact window-event probabilities for tau in {2,5}, which the confirmatory artifact summarised away.",
+  "config_sha256": "805b1ff102fbebd4ae9f5261fd2c92f715b708c78c70cbe29430ee9f0ae0ad52",
+  "config": {
+    "parent_config": {
+      "id": "E01",
+      "name": "gaussian_calibration",
+      "type": "simulation",
+      "n_values": [
+        256,
+        512
+      ],
+      "k_true": [
+        1,
+        3,
+        6
+      ],
+      "jump_sigma": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "minimum_generating_segment_length": 32,
+      "sigma": 1.0,
+      "gaussian_prior": {
+        "mean": 0,
+        "variance": 4
+      },
+      "k_max": 12,
+      "replicates": 100,
+      "seed_base": [
+        20261021,
+        1
+      ],
+      "prior": "geometric_decay_log4",
+      "ablation_prior": "uniform",
+      "ablation_k_true": [
+        3,
+        6
+      ],
+      "ablation_jump_sigma": [
+        0.5,
+        2.0
+      ],
+      "boundary_tolerances": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "boundary_tolerance_primary": 3,
+      "bootstrap_resamples": 2000,
+      "calibration_bins": 10,
+      "protocol_revision": "2026-10-21-2"
+    },
+    "extra_outputs": [
+      "bm_conditional",
+      "window_tau2",
+      "window_tau5",
+      "truth"
+    ],
+    "added_arm": "uniform_true on the eight ablation cells, same seeds",
+    "relabel": {
+      "uniform": "geometric_0.5 (prior_k=None resolved to the library default)"
+    },
+    "experiment_id": "E01-R"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "git": "8aafa323a3ced5cb2e381f753e19f2eb495da32b+dirty",
+  "source_sha256": {
+    "src/bayesbreak (all .py)": "36cdf93879d1ea3c432293c0b618acb064fb8ff9bda650352e044e4a1707dfd0",
+    "scripts/run_e01r_replay.py": "21c372442898d04b5d4c5b39748de0b72ea3c212d48174f577d898e1e8ba573d"
+  },
+  "utc_start": "2026-12-15T17:43:49.172317+00:00",
+  "reproduction": {
+    "compared_values": 856,
+    "max_relative_difference": 4.2397740308309343e-13,
+    "n_mismatches_over_1e-12": 0,
+    "mismatches": []
+  },
+  "utc_complete": "2026-12-15T18:21:26.840277+00:00"
+}

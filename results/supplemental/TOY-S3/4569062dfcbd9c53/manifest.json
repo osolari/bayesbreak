@@ -1,0 +1,45 @@
+{
+  "experiment_id": "TOY-S3",
+  "parent_artifact": "none",
+  "reason": "Exact-enumeration toy for the decision-rule schematic: Gaussian, n = 24, first seed (from 0) for which coordinatewise boundary modes, the joint MAP and the posterior-mean step locations differ.",
+  "config_sha256": "4569062dfcbd9c53f05ac687b4bf4f8b92bc580fba2b9c202da84890f2778a7d",
+  "config": {
+    "n": 24,
+    "means": [
+      0.0,
+      1.2,
+      0.4
+    ],
+    "cuts": [
+      8,
+      16
+    ],
+    "sigma": 1.0,
+    "nu": 0.0,
+    "rho2": 4.0,
+    "k_max": 5,
+    "prior_k": "geometric_0.25",
+    "seed_scan": "first seed from 0",
+    "max_seed": 5000,
+    "experiment_id": "TOY-S3"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "git": "8aafa323a3ced5cb2e381f753e19f2eb495da32b+dirty",
+  "source_sha256": {
+    "src/bayesbreak (all .py)": "643b44d6f8890362b4792265990eee8f6905c2064a43effc4e31f5b6213403be",
+    "scripts/run_toy_s3_decision_rules.py": "ce8afb3955e601fdd9ed4aed4d9701b7bd42aace5d7fd5385eb2e95516ba0292"
+  },
+  "utc_start": "2026-12-15T17:13:46.171944+00:00",
+  "seed": 1307,
+  "enumeration_check": {
+    "max_abs_diff_p_k": 3.2518432391270835e-13,
+    "max_abs_diff_bayes_curve": 1.2885248423799567e-12
+  },
+  "utc_complete": "2026-12-15T17:14:02.934950+00:00"
+}

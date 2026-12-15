@@ -1,0 +1,58 @@
+{
+  "experiment_id": "E09-C",
+  "parent_artifact": "none",
+  "reason": "Compares other segmentation methods with the BayesBreak MAP boundaries: circular binary segmentation (Bioconductor DNAcopy::segment, alpha 0.01, 10000 permutations, undo.splits none, seed 0) and SMUCE (stepR::stepFit, family gauss, alpha 0.05, noise level estimated by stepR), and the ruptures comparators (l2 cost, jump 1, min_size 2; PELT with BIC 2 sigma^2 log n and MBIC 3 sigma^2 log n; Dynp for n <= 1200 and BinSeg with the change-point count matched to the BayesBreak MAP), all in one artifact. Datasets: well-log (full and every 8th observation) and CGH subject 1, unweighted for every comparator. Reference: BayesBreak MAP boundaries of the final E09-R fit with p(k) proportional to 4^-(k-1). Agreement is F1 at tau in {0,3,10} and the Hausdorff distance; it is not accuracy. Runs in the environment of environment.yml (R 4.5, rpy2) after scripts/setup_r_packages.sh.",
+  "config_sha256": "7e7d11bb5b1a6c2add8ee6f768da9f68f431f00afb429688bcf9ff9ce410f375",
+  "config": {
+    "ruptures_version": "1.1.10",
+    "cost": "l2",
+    "jump": 1,
+    "min_size": 2,
+    "pelt_penalties": {
+      "BIC": "2 sigma2 log n",
+      "MBIC": "3 sigma2 log n"
+    },
+    "count_matched": [
+      "Dynp",
+      "BinSeg"
+    ],
+    "cbs": {
+      "alpha": 0.01,
+      "nperm": 10000,
+      "undo_splits": "none",
+      "seed": 0
+    },
+    "smuce": {
+      "alpha": 0.05,
+      "family": "gauss",
+      "seed": 0
+    },
+    "r": {
+      "rpy2": "3.6.9",
+      "R": "R version 4.5.3 (2026-03-11)",
+      "DNAcopy": "1.86.0",
+      "stepR": "2.1.11"
+    },
+    "taus": [
+      0,
+      3,
+      10
+    ],
+    "reference": "E09-R MAP",
+    "experiment_id": "E09-C"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "git": "8aafa323a3ced5cb2e381f753e19f2eb495da32b+dirty",
+  "source_sha256": {
+    "src/bayesbreak (all .py)": "fe78eb203fdd506aee75d77b48632fe83d37914ef067a4625a8c812f8fb67a6e",
+    "scripts/run_e09c_comparators.py": "e019ca4a32ead67a5f5a625e8293f4541dec9709e27ebb879163d0726595b7da"
+  },
+  "utc_start": "2026-12-15T22:26:34.103854+00:00",
+  "utc_complete": "2026-12-15T22:27:00.547900+00:00"
+}
