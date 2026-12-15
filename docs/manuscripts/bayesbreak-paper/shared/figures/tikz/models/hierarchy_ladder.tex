@@ -1,0 +1,84 @@
+% S5. Hierarchy ladder (replaces shared_boundary_plate). Plates drawn with fit;
+% no bayesnet macros, so no stray tokens.
+\begin{tikzpicture}[
+  lat/.style={circle, draw=black, line width=0.5pt, fill=white, minimum size=7.2mm, inner sep=0pt, font=\footnotesize},
+  ob/.style={lat, fill=black!14},
+  pl/.style={draw=black, line width=0.45pt, rounded corners=2pt, inner sep=2.2mm},
+  plab/.style={font=\scriptsize, anchor=south east, inner sep=1.2pt},
+  ed/.style={-{Stealth[length=1.6mm, width=1.2mm]}, line width=0.5pt},
+  score/.style={font=\footnotesize, align=center, text width=3.55cm, anchor=north},
+  status/.style={font=\footnotesize, align=center, text width=3.55cm, anchor=north},
+]
+  % ---------- (a) one sequence ----------
+  \begin{scope}[shift={(0,0)}]
+    \node[shead] at (1.75,4.85) {(a) one sequence};
+    \node[lat] (t) at (1.75,3.4) {$t$};
+    \node[lat] (th) at (0.95,1.85) {$\theta_q$};
+    \node[ob]  (y)  at (2.55,1.85) {$y_i$};
+    \node[pl, inner sep=1.6mm, fit=(y)] (pi) {};
+    \node[plab] at (pi.south east) {$i$};
+    \node[pl, inner sep=2.0mm, fit=(th)(pi)] (pq) {};
+    \node[plab] at (pq.south east) {$q$};
+    \draw[ed] (t) -- (pq.north);
+    \draw[ed] (th) -- (y);
+    \node[score] at (1.75,0.75) {score $\log A_{ij}$};
+    \node[status, text=bbSteel] at (1.75,0.2) {exact posterior};
+  \end{scope}
+  % ---------- (b) shared boundaries ----------
+  \begin{scope}[shift={(3.85,0)}]
+    \node[shead] at (1.75,4.85) {(b) shared boundaries};
+    \node[lat] (t) at (1.75,3.4) {$t$};
+    \node[lat] (th) at (0.95,1.85) {$\theta^{(s)}_q$};
+    \node[ob]  (y)  at (2.55,1.85) {$y^{(s)}_i$};
+    \node[pl, inner sep=1.6mm, fit=(y)] (pi) {};
+    \node[plab] at (pi.south east) {$i$};
+    \node[pl, inner sep=2.0mm, fit=(th)(pi)] (pq) {};
+    \node[plab] at (pq.south east) {$q$};
+    \node[pl, inner sep=2.4mm, fit=(pq)] (ps) {};
+    \node[plab] at (ps.south east) {$s$};
+    \draw[ed] (t) -- (ps.north);
+    \draw[ed] (th) -- (y);
+    \node[score] at (1.75,0.75) {score $\sum_s\log A^{(s)}_{ij}$};
+    \node[status, text=bbSteel] at (1.75,0.2) {exact posterior};
+  \end{scope}
+  % ---------- (c) known groups ----------
+  \begin{scope}[shift={(7.7,0)}]
+    \node[shead] at (1.75,4.85) {(c) known groups};
+    \node[lat] (t) at (1.75,3.4) {$t_g$};
+    \node[lat] (th) at (0.95,1.85) {$\theta^{(s)}_q$};
+    \node[ob]  (y)  at (2.55,1.85) {$y^{(s)}_i$};
+    \node[pl, inner sep=1.6mm, fit=(y)] (pi) {};
+    \node[plab] at (pi.south east) {$i$};
+    \node[pl, inner sep=2.0mm, fit=(th)(pi)] (pq) {};
+    \node[plab] at (pq.south east) {$q$};
+    \node[pl, inner sep=2.4mm, fit=(pq)] (ps) {};
+    \node[plab] at (ps.south east) {$s$};
+    \node[pl, inner sep=1.6mm, fit=(ps)(t), dashed] (pg) {};
+    \node[plab] at (pg.north east) [anchor=north east] {$g$};
+    \draw[ed] (t) -- (ps.north);
+    \draw[ed] (th) -- (y);
+    \node[score] at (1.75,0.75) {score $\sum_{s\in g}\log A^{(s)}_{ij}$};
+    \node[status, text=bbSteel] at (1.75,0.2) {exact posterior in each group};
+  \end{scope}
+  % ---------- (d) latent templates ----------
+  \begin{scope}[shift={(11.45,0)}]
+    \node[shead] at (1.85,4.85) {(d) latent templates};
+    \node[lat] (tau) at (0.95,4.1) {$\tau_g$};
+    \node[pl, inner sep=1.3mm, fit=(tau)] (pg) {};
+    \node[plab] at (pg.south east) {$g$};
+    \node[lat] (z) at (2.55,3.0) {$z_s$};
+    \node[lat] (th) at (0.95,1.75) {$\theta^{(s)}_q$};
+    \node[ob]  (y)  at (2.55,1.75) {$y^{(s)}_i$};
+    \node[pl, inner sep=1.6mm, fit=(y)] (pi) {};
+    \node[plab] at (pi.south east) {$i$};
+    \node[pl, inner sep=2.0mm, fit=(th)(pi)] (pq) {};
+    \node[plab] at (pq.south east) {$q$};
+    \node[pl, inner sep=2.4mm, fit=(pq)(z)] (ps) {};
+    \node[plab] at (ps.south east) {$s$};
+    \draw[ed] (pg.south) -- (pq.north -| pg.south);
+    \draw[ed] (z) -- (pq.north -| z);
+    \draw[ed] (th) -- (y);
+    \node[score] at (1.85,0.75) {score $\sum_s r_{sg}\log A^{(s)}_{ij}$};
+    \node[status, text=bbGold!80!black] at (1.85,0.2) {MM optimum of a criterion, not a posterior};
+  \end{scope}
+\end{tikzpicture}

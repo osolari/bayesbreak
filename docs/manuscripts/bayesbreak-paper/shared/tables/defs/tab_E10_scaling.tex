@@ -1,11 +1,7 @@
 \begin{table}[!htbp]
 \centering
-\caption{Computational scaling benchmark: median wall-clock time (seconds) and peak memory (MB)
-over 7 timed repeats per cell. Block evidence and forward-backward timings are from direct
-DP function calls; end-to-end includes all setup and post-processing. BLAS threads pinned
-to 1. Gaussian family, $\nu=0$, $\rho^2=4$, $\sigma^2=1$; geometric-decay count prior;
-Apple Silicon, Python 3.11, NumPy 2.4.6. Config SHA256: \texttt{bece422c9d90093f}.}
+\scriptsize
+\caption[Computation time and memory]{Computation time and memory: median wall-clock time over seven repeats after three warm-up runs (loop timings at $n\ge1024$: three repeats; $n=\EtenVBigN$: one warm-up run and three repeats), one thread, Gaussian model, one sequence with $k^\ast=3$, two-core Linux machine (Python \EtenVPython). The loop implementation of the forward and backward recursions and the vectorised recursions of the current release were timed in the same session; the end-to-end and memory columns refer to the vectorised recursions. Memory is the peak traced allocation, dominated by the $(n+1)\times(n+1)$ block tables.}
 \label{tab:E10-scaling-paper}
-\small
-\input{shared/tables/results/tab_E10_scaling.tex}
+\adjustbox{max width=\textwidth}{\input{shared/tables/results/tab_E10_body.tex}}
 \end{table}

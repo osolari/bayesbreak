@@ -2,10 +2,10 @@
 \label{ch:map}
 \label{app:max-sum-proof}
 \label{app:complexity-proofs}
-\chapterpromise{Implementation-grade recursions, an in-place correctness proof, complexity, tie behavior, and log-space diagnostics.}
+\chapterpromise{Implementation-grade recursions, an in-place correctness proof, complexity, tie behaviour, and log-space diagnostics.}
 
 \begin{statusbox}[Estimator separation]
-The vector of marginal boundary modes is not generally a valid joint optimizer and can even contain
+The vector of marginal boundary modes is not generally a valid joint optimiser and can even contain
 crossing or duplicate positions under naive assembly. BayesBreak exports the joint MAP path only
 from max-sum DP with backtracking. Sum-product outputs remain posterior summaries.
 \end{statusbox}
@@ -15,7 +15,7 @@ Section~\ref{sec:dp} derives the exact dynamic program (DP) that sits at the cor
 The present section complements that development with implementation-ready pseudocode and a
 collection of numerical-stability considerations.
 The primary purpose is pragmatic: to make explicit what must be computed, stored, and
-normalized in order to reproduce the theoretical quantities (evidences, boundary posteriors,
+normalised in order to reproduce the theoretical quantities (evidences, boundary posteriors,
 Bayes curves) without relying on undocumented conventions.
 
 \section{Block-evidence precomputation via prefix sums}
@@ -91,11 +91,11 @@ Algorithm~\ref{alg:dp-log} presents a log-space version of the recursions in
 \KwIn{Log block evidences $\ell^{(0)}_{ij}=\log \widetilde{A}^{(0)}_{ij}$ on the index set $\{0\le i<j\le n\}$ (block $(i,j]$);
 maximum segments $k_{\max}$;
 log prior on $k$, $\log p(k)$;
-log normalizers $\log C_k$ computed under the same admissible-block and length-prior convention as the score array. For the index-uniform fixed-$k$ prior with $g\equiv1$, $C_k=\binom{n-1}{k-1}$ unless the caller has intentionally absorbed a normalized prior into the block or count scores.}
+log normalisers $\log C_k$ computed under the same admissible-block and length-prior convention as the score array. For the index-uniform fixed-$k$ prior with $g\equiv1$, $C_k=\binom{n-1}{k-1}$ unless the caller has intentionally absorbed a normalised prior into the block or count scores.}
 \KwOut{Forward messages $\log \widetilde{L}_{k,j}$, backward messages $\log \widetilde{R}_{k,i}$,
-log evidence per $k$, and normalized posterior $p(k\mid y)$.}
+log evidence per $k$, and normalised posterior $p(k\mid y)$.}
 \BlankLine
-\textbf{1. Initialize}\;
+\textbf{1. Initialise}\;
 Set $\log \widetilde{L}_{0,0}\leftarrow 0$ and $\log \widetilde{L}_{0,j}\leftarrow -\infty$ for $j\ge 1$;
 set $\log \widetilde{R}_{0,n}\leftarrow 0$ and $\log \widetilde{R}_{0,i}\leftarrow -\infty$ for $i\le n-1$.
 \BlankLine
@@ -116,7 +116,7 @@ set $\log \widetilde{R}_{0,n}\leftarrow 0$ and $\log \widetilde{R}_{0,i}\leftarr
 \textbf{4. Evidence and posterior over $k$}\;
 For each $k\in\{1,\dots,k_{\max}\}$ set
 $\log p(y\mid k)\leftarrow \log \widetilde{L}_{k,n} - \log C_k$;
-compute unnormalized log posterior scores
+compute unnormalised log posterior scores
 $\log \pi_k \leftarrow \log p(k) + \log p(y\mid k)$;
 set $p(k\mid y)\leftarrow \exp\{\log \pi_k - \texttt{logsumexp}_{k'}(\log \pi_{k'})\}$.
 \end{algorithm}
@@ -127,7 +127,7 @@ edge cases are handled by the same admissibility convention as the forward recur
 
 \paragraph{Boundary marginals and Bayes curves.}
 Once $\log\widetilde{L}$ and $\log\widetilde{R}$ are available, the boundary marginal in
-\eqref{eq:boundary-post} can be computed stably by subtracting the common normalizer
+\eqref{eq:boundary-post} can be computed stably by subtracting the common normaliser
 $\log\widetilde{L}_{k,n}$.
 Similarly, Bayes regression moments (Proposition~\ref{prop:block-covering-decomposition}; cf.\ \eqref{eq:segmom})
 can be computed by replacing $\ell^{(0)}_{ij}$ with compatible moment numerators and reusing the
@@ -147,7 +147,7 @@ message is $-\infty$, whenever the remaining suffix cannot support the requested
 
 The DP used for evidences can be augmented to recover a MAP segmentation in
 $\mathcal{O}(k_{\max}n^2)$ time.
-During the forward recursion, one stores, for each $(k,j)$, the maximizing split point
+During the forward recursion, one stores, for each $(k,j)$, the maximising split point
 \begin{equation}
     h^\star(k,j)\in\arg\max_{h\in\{k-1,\dots,j-1\}} \Big\{M_{k-1,h}+\ell^{(0)}_{h,j}\Big\},
     \label{eq:map-backpointer}
@@ -167,9 +167,9 @@ $\widehat b=(\widehat b_0,\dots,\widehat b_{\widehat k})$ that attains
 \Big\},
 \]
 where $T_{\widehat k,n}$ is the set of admissible boundary vectors of length $\widehat k$ on $n$
-observations under the segment-factorized partition prior of Section~\ref{sec:dp}. In particular,
+observations under the segment-factorised partition prior of Section~\ref{sec:dp}. In particular,
 $\widehat b$ is a joint MAP segmentation conditional on the chosen $\widehat k$, and any tie among
-maximizers is broken deterministically by the back-pointer convention encoded in
+maximisers is broken deterministically by the back-pointer convention encoded in
 $h^\star(k,j)$. The runtime is $\mathcal{O}(k_{\max}n^2)$ and the working space is
 $\mathcal{O}(k_{\max}n)$.
 \end{theorem}
@@ -178,9 +178,9 @@ $\mathcal{O}(k_{\max}n)$.
 For $q=1$, $V_{1,j}=\ell_{0j}$ is the best score among the sole one-block partition of $(0,j]$.
 Assume $V_{q-1,h}$ equals the best score over all admissible $(q-1)$-block partitions ending at
 $h$. Every admissible $q$-block partition ending at $j$ has a unique penultimate endpoint $h$ and
-score equal to a $(q-1)$-block prefix score plus $\ell_{hj}$. Maximizing over $h$ therefore gives
+score equal to a $(q-1)$-block prefix score plus $\ell_{hj}$. Maximising over $h$ therefore gives
 $V_{q,j}=\max_h\{V_{q-1,h}+\ell_{hj}\}$. Induction proves optimality at $(k,n)$. Storing one
-deterministically tie-broken maximizing predecessor at each state and following those predecessors
+deterministically tie-broken maximising predecessor at each state and following those predecessors
 backward reconstructs a path attaining $V_{k,n}$; hence the returned boundary vector is a joint MAP
 partition for fixed $k$.
 \end{proof}
@@ -264,12 +264,12 @@ floating-point underflow safely; sum $-\infty$ contributions are absorbed at the
 Component & Time & Memory & Numerical note \\
 \midrule
 Conjugate block precomputation & $\Theta(n^2)$ & $\Theta(n^2)$ & prefix summaries; invalid blocks stored as $-\infty$ \\
-Exact sum-product messages & $\Theta(k_{\max}n^2)$ & $\Theta(k_{\max}n)$ in addition to the block matrix & logsumexp normalization \\
-Boundary and Bayes-curve extraction & $\Theta(k_{\max}n^2)$ for streamed fixed-$k$ summaries & output dependent; up to $\Theta(k_{\max}^2n)$ for every ordered-boundary table & common evidence normalizer \\
+Exact sum-product messages & $\Theta(k_{\max}n^2)$ & $\Theta(k_{\max}n)$ in addition to the block matrix & logsumexp normalisation \\
+Boundary and Bayes-curve extraction & $\Theta(k_{\max}n^2)$ for streamed fixed-$k$ summaries & output dependent; up to $\Theta(k_{\max}^2n)$ for every ordered-boundary table & common evidence normaliser \\
 Max-sum recursion and backtracking & $\Theta(k_{\max}n^2)$ & $\Theta(k_{\max}n)$ for values and backpointers & deterministic tie rule \\
 Non-conjugate precomputation & $\Theta(n^2T_{\mathrm{block}})$ & $\Theta(n^2)$ plus routine state & routine convergence/failure flags \\
 Shared-boundary pooling & $\Theta(Sn^2+k_{\max}n^2)$ after subject blocks & $\Theta(Sn^2)$ or streamed subject sums & sum subject log scores \\
-Latent-group template ascent & per iteration $\Theta(GSn^2+Gk_{\max}n^2)$ & $\Theta(Sn^2+Gk_{\max}n)$ & log-responsibility normalization \\
+Latent-group template ascent & per iteration $\Theta(GSn^2+Gk_{\max}n^2)$ & $\Theta(Sn^2+Gk_{\max}n)$ & log-responsibility normalisation \\
 Prediction scoring & $\Theta(Gm)$ after segment assignment; $\Theta(Gk_{\max}m^2)$ for resegmentation & problem dependent & log predictive scores \\
 \bottomrule
 \end{tabular}%
@@ -310,8 +310,8 @@ partition recursions. This proves (iv).
 
 
 Two numerical practices are essential in realistic data sets:
-(i) always store evidences and DP messages in log space and normalize via \texttt{logsumexp};
-(ii) standardize/center sufficient statistics when available (e.g., for Gaussian blocks) to
+(i) always store evidences and DP messages in log space and normalise via \texttt{logsumexp};
+(ii) standardise/center sufficient statistics when available (e.g., for Gaussian blocks) to
 reduce catastrophic cancellation in moment computations.
 These practices do not affect correctness, but they materially improve stability when $n$ is
 in the hundreds or thousands.
@@ -329,10 +329,10 @@ messages as $\log$ values from the start, with explicit tags for signed quantiti
 linear space only for display.
 \item \textbf{Stable-logsumexp test.} Implement \texttt{logsumexp} as
 $\mathrm{lse}(x)=m+\log\sum\exp(x_i-m)$ with $m=\max_i x_i$ \citep{blanchard2021lse}. Cache the
-maximum once and reuse for both numerator and denominator when normalizing.
+maximum once and reuse for both numerator and denominator when normalising.
 \item \textbf{Prefix-array test.} Compute prefix sums of $w_t$, $w_t T(y_t)$, and
 (for Gaussian) $w_t y_t^2$ \emph{before} enumerating blocks. Store them as double-precision arrays
-of length $n+1$ initialized at index 0. Block summaries then cost one subtraction per block.
+of length $n+1$ initialised at index 0. Block summaries then cost one subtraction per block.
 \item \textbf{DP-invariant test.} After the forward recursion, verify that
 $\log\widetilde L_{0,0}=0$ and $\log\widetilde L_{k,j}=-\infty$ for $j<k$; after the backward
 recursion, verify the analogous boundary conditions on $\log\widetilde R$. Verify that
@@ -345,7 +345,7 @@ to reduce dynamic range, then add the shift back at the end.
 \item \textbf{Degenerate-block test.} Guard against $W_{ij}=0$ (missing-data blocks) by returning
 $\log A^{(0)}_{ij}=-\infty$ or a user-specified fallback. Guard against $Q_{ij}$ numerically
 negative (from catastrophic cancellation) by clamping to zero.
-\item \textbf{Reproducibility-metadata test.} Fix a seed for EM initializations and record it in the run
+\item \textbf{Reproducibility-metadata test.} Fix a seed for EM initialisations and record it in the run
 metadata; record hyperparameters, $k_{\max}$, the count prior $p(k)$, length factor $g$, approximation
 method and settings, data-preprocessing hashes, and the exact version of every family-specific
 \texttt{BlockRoutine} used.

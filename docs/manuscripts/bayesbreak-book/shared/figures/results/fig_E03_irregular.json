@@ -1,0 +1,19 @@
+{
+  "figure": "fig_E03_irregular",
+  "data_file": "docs/manuscripts/bayesbreak-paper/shared/figures/data/fig_E03_irregular.json",
+  "data_sha256": "993d375adda894db6687a41d9d1e16827fd92eb39b6b8d934f4cec48d154c3f0",
+  "provenance": {
+    "artifacts": [
+      "results/supplemental/E03-P/884d7574c3848540"
+    ],
+    "files": {
+      "results/supplemental/E03-P/884d7574c3848540/metrics.csv": "ae95ad2185765e4bebd853fbc5884e43a3358d96c2abfce2d6eb0b46b3bf4364",
+      "results/supplemental/E03-P/884d7574c3848540/paired_differences.csv": "ce22418c3568023e9afea7eff7dd8b5b9c5585ec1f906f7b39fb51875bc74971"
+    },
+    "generator": "scripts/figures/extract.py"
+  },
+  "renderer": "scripts/figures/render.py",
+  "outputs": {
+    "fig_E03_irregular.pdf": "2a4ab8ba4830f3ba31cdf4e3a5e1c38cdaabfbe5a1fd3c66838af4b3b2a45548"
+  }
+}

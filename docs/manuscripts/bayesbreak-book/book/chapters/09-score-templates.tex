@@ -1,6 +1,6 @@
 \chapter{Grouped and latent-group models}
 \label{ch:templates}
-\chapterpromise{Known-group shared-changepoint analysis and a finite latent-group criterion with Jensen minorization and exact template updates over a finite partition set.}
+\chapterpromise{Known-group shared-changepoint analysis and a finite latent-group criterion with Jensen minorisation and exact template updates over a finite partition set.}
 
 \section{Known groups}
 Suppose each sequence $s$ has an observed group label $g(s)\in\{1,\ldots,G\}$. Within a group,
@@ -25,20 +25,18 @@ $\sum_g\pi_g=1$, define
  \mathcal F(\pi,\tau)=\sum_{s=1}^{S}\log\left\{\sum_{g=1}^{G}\pi_g S_s(\tau_g)\right\}.
 \label{eq:template-lik}
 \end{equation}
-Equation~\eqref{eq:template-lik} is the optimization criterion studied in this chapter. The results
-below concern this finite criterion and do not require interpreting $S_s(\tau_g)$ as a normalized
+Equation~\eqref{eq:template-lik} is the optimisation criterion studied in this chapter. The results
+below concern this finite criterion and do not require interpreting $S_s(\tau_g)$ as a normalised
 mixture component.
 
 \begin{figure}[H]
 \centering
-\resizebox{0.96\textwidth}{!}{\input{shared/figures/tikz/models/latent_group_templates.tex}}
-\caption{Alternating optimization of the finite latent-group criterion. Auxiliary allocation
-weights make a Jensen lower bound tight; group-template updates maximize the resulting weighted
-partition score over the finite candidate set.}
+\adjustbox{max width=\textwidth}{\input{shared/figures/tikz/models/template_mm_loop.tex}}
+\caption{One cycle of finite-template score clustering. Responsibilities make the Jensen minoriser tight; the weight and template updates maximise it exactly, the latter by max-sum on responsibility-weighted block scores, so the criterion cannot decrease.}
 \label{fig:latent-group}
 \end{figure}
 
-\section{Jensen minorization and alternating updates}
+\section{Jensen minorisation and alternating updates}
 \label{sec:latent-em}
 For any nonnegative weights $r_{sg}$ satisfying $\sum_g r_{sg}=1$, the log-sum inequality gives
 \begin{equation}
@@ -52,7 +50,7 @@ Equality holds at
  r_{sg}=\frac{\pi_gS_s(\tau_g)}{\sum_h\pi_hS_s(\tau_h)}.
 \label{eq:template-resp}
 \end{equation}
-For fixed $r$, maximization over the group weights gives
+For fixed $r$, maximisation over the group weights gives
 $\pi_g=S^{-1}\sum_s r_{sg}$. Let $n_g=\sum_s r_{sg}$. Substituting
 Equation~\eqref{eq:template-sequence-score} into $\mathcal Q$ shows that, for a candidate segment
 count $k$, the group-$g$ template contribution is
@@ -71,14 +69,14 @@ responsibility on a zero sequence--template score makes that candidate value $-\
 \begin{theorem}[Monotonicity of exact latent-group updates]
 \label{thm:em-monotone}
 Consider an iteration that (i) sets $r$ according to Equation~\eqref{eq:template-resp}, (ii)
-maximizes $\mathcal Q$ over $\pi$, and (iii) exactly maximizes each responsibility-weighted template
+maximises $\mathcal Q$ over $\pi$, and (iii) exactly maximises each responsibility-weighted template
 criterion using the local score and segment-count offset in Equation~\eqref{eq:template-blockscore}
 over its declared finite candidate set. Then the iteration cannot decrease $\mathcal F$.
 \end{theorem}
 \begin{proof}
 At the current parameter values, Equation~\eqref{eq:template-resp} makes the Jensen bound tight:
-$\mathcal F_{\rm old}=\mathcal Q(r,\pi_{\rm old},\tau_{\rm old})$. Exact maximization of the
-minorizer gives
+$\mathcal F_{\rm old}=\mathcal Q(r,\pi_{\rm old},\tau_{\rm old})$. Exact maximisation of the
+minoriser gives
 \[
 \mathcal Q(r,\pi_{\rm new},\tau_{\rm new})\ge
 \mathcal Q(r,\pi_{\rm old},\tau_{\rm old}).
@@ -88,17 +86,21 @@ $\mathcal F_{\rm new}\ge\mathcal Q(r,\pi_{\rm new},\tau_{\rm new})$.
 Combining the inequalities yields $\mathcal F_{\rm new}\ge\mathcal F_{\rm old}$.
 \end{proof}
 
+The iteration is a minorise--maximise (MM) algorithm for the finite criterion; it is an EM algorithm only for the mixture likelihood of Proposition~\ref{prop:score-mixture}, which differs from $\mathcal F$ by a template-prior term.
+
+\input{shared/theory/score_clustering_mixture.tex}
+
 \begin{algorithm}[H]
-\caption{Alternating optimization for finite latent-group templates}
+\caption{Alternating optimisation for finite latent-group templates}
 \label{alg:multi-em}
 \KwIn{Sequence-specific segment-score arrays; number of groups $G$; admissible segment counts; number of restarts; convergence tolerance.}
 \ForEach{restart}{
- initialize $\pi$ and templates $\tau_{1:G}$\;
+ initialise $\pi$ and templates $\tau_{1:G}$\;
  evaluate the current value of $\mathcal F$\;
  \Repeat{the increase in $\mathcal F$ is at most the tolerance or the iteration limit is reached}{
   update $r_{sg}$ by Equation~\eqref{eq:template-resp}\;
   update $\pi_g\leftarrow S^{-1}\sum_s r_{sg}$\;
-  for each group $g$, set $n_g\leftarrow\sum_s r_{sg}$, build the local scores in Equation~\eqref{eq:template-blockscore}, solve the max-sum recursion at every allowed $k$, and select the offset-adjusted maximizer using $n_g\{\log p(k)-\log C_k\}$\;
+  for each group $g$, set $n_g\leftarrow\sum_s r_{sg}$, build the local scores in Equation~\eqref{eq:template-blockscore}, solve the max-sum recursion at every allowed $k$, and select the offset-adjusted maximiser using $n_g\{\log p(k)-\log C_k\}$\;
   evaluate and append the new value of $\mathcal F$\;
  }
  retain the restart with the largest final value in its recorded objective sequence\;
@@ -109,19 +111,19 @@ Combining the inequalities yields $\mathcal F_{\rm new}\ge\mathcal F_{\rm old}$.
 \section{Non-uniqueness and implementation limitation}
 The criterion is invariant to permutation of the group labels. It may have duplicate or collapsed
 templates when $G$ is larger than the effective number of groups, and multiple restarts do not
-guarantee a global maximum. These are optimization and identifiability limitations of the stated
+guarantee a global maximum. These are optimisation and identifiability limitations of the stated
 criterion.
 
 The archived implementation contains an exit path that can return the objective value from the
 previous iteration rather than the last value in the objective sequence. In one of three diagnostic
 restarts, the difference was $0.003137360860080$. The archived latent-group simulation remains a
 real computation, but the implementation verification must correct the returned objective and restart ranking
-before those values are treated as release-quality optimization results.
+before those values are treated as release-quality optimisation results.
 
 \begin{statusbox}[Established result and non-claim]
-For Equation~\eqref{eq:template-lik}, the auxiliary allocation update makes the Jensen minorizer
-tight, the group-weight update maximizes that minorizer, and the finite template step is solved
+For Equation~\eqref{eq:template-lik}, the auxiliary allocation update makes the Jensen minoriser
+tight, the group-weight update maximises that minoriser, and the finite template step is solved
 exactly by max-sum recursion when Equation~\eqref{eq:template-blockscore} applies. The monotonicity
-theorem is complete. No theorem is claimed for identifiability of a normalized finite mixture or
+theorem is complete. No theorem is claimed for identifiability of a normalised finite mixture or
 consistency of the estimated number of groups.
 \end{statusbox}

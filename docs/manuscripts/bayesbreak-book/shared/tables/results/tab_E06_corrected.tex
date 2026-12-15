@@ -1,0 +1,7 @@
+\begin{tabular}{lcccccc}\toprule
+ & \multicolumn{2}{c}{block $|\hat\ell-\ell|$ (nats)} & \multicolumn{4}{c}{segmentation, 100 sequences}\\\cmidrule(lr){2-3}\cmidrule(lr){4-7}
+Method & median & max & mean TV of $p(k\mid y)$ & MAP agrees & mean $E_{\hat k}$ & bound held\\\midrule
+Laplace & 0.021 & 0.038 & 0.0157 & 0.99 & 0.106 & 1.00\\
+Jaakkola--Jordan & 0.222 & 0.977 & 0.0698 & 0.81 & 0.747 & 1.00\\
+EP & 0.011 & 0.033 & 0.0044 & 1.00 & 0.039 & 1.00\\
+\bottomrule\end{tabular}

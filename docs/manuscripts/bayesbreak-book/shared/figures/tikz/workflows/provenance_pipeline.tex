@@ -1,0 +1,18 @@
+% S10. From raw data to printed numbers.
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \tikzset{pp/.style={text width=2.0cm, font=\footnotesize, minimum height=2.05cm},
+           gate/.style={text width=2.0cm, font=\scriptsize, minimum height=1.05cm}}
+  \node[sblockplain, pp] (raw) at (1.15,1.7) {\textbf{raw data}\\ vendored file, source URL, SHA-256};
+  \node[sblock, pp] (load) at (3.75,1.7) {\textbf{loader}\\ checks shape; refuses simulated substitutes};
+  \node[sblock, pp] (run) at (6.35,1.7) {\textbf{run}\\ declared configuration, its hash, seeds};
+  \node[sblockstrong, pp] (art) at (8.95,1.7) {\textbf{stored output}\\ manifest, metrics, arrays; never edited};
+  \node[sblock, pp] (gen) at (11.55,1.7) {\textbf{generators}\\ figure data with hashes; figures, tables, macros};
+  \node[sblockplain, pp] (ms) at (14.15,1.7) {\textbf{paper and book}\\ numbers enter only as macros};
+  \foreach \a/\b in {raw/load, load/run, run/art, art/gen, gen/ms}{ \draw[sarrow] (\a) -- (\b); }
+  \node[sblockgold, gate] (g1) at (3.75,-0.45) {arrays must match the recorded hashes};
+  \node[sblockgold, gate] (g2) at (6.35,-0.45) {the configuration is fixed before the run};
+  \node[sblockgold, gate] (g3) at (8.95,-0.45) {a rerun reproduces the values it shares};
+  \node[sblockgold, gate] (g4) at (11.55,-0.45) {each figure names its source files};
+  \foreach \g/\b in {g1/load, g2/run, g3/art, g4/gen}{ \draw[sguide] (\g) -- (\b); }
+  \node[font=\scriptsize, anchor=east, text=black!70, align=right] at (2.65,-0.45) {checks that\\ stop the pipeline};
+\end{tikzpicture}

@@ -1,6 +1,7 @@
 % BayesBreak technical-book entrypoint using the SAIM Unified Professional template.
 \documentclass[11pt,oneside,openany]{book}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}% Type 1 T1 fonts in every TeX distribution (cmss in T1 needs cm-super)
 \usepackage{lmodern}
 \input{shared/metadata.tex}
 
@@ -15,12 +16,16 @@
 \newcommand{\BookDescription}{\ProjectDescription}
 
 \usepackage{book/saim-book}
-\usepackage{bm,bbm,makecell,longtable,tablefootnote,pifont,float,wrapfig,epigraph}
+\usepackage{bm,bbm,makecell,longtable,tablefootnote,pifont,float,wrapfig,epigraph,adjustbox}
 \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
 \usetikzlibrary{bayesnet,matrix,chains}
 \input{shared/components/math.tex}
 \input{shared/components/bayesbreak.tex}
 \input{shared/components/bayesbreak-book-compat.tex}
+\input{shared/components/colors.tex}
+\input{shared/components/tikz.tex}
+\input{shared/components/theory-refs.tex}
+\input{shared/generated/results_macros.tex}
 
 \begin{document}
 \hypersetup{pageanchor=false}

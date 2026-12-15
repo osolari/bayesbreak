@@ -11,15 +11,17 @@ function must be explicit about its family, known descriptors and prior hyperpar
 $A_{ij}^{(0)}$ is computed numerically, record the approximation, objective and convergence state
 without asserting unverified finite error bounds. Validate the Gaussian, Poisson, Binomial and
 negative-Binomial integrated likelihoods by independent one-dimensional quadrature with both
-unit and nonunit descriptors.
+unit and nonunit descriptors, the normal-inverse-gamma likelihood by two-dimensional quadrature
+and by its known-variance limit, and the beta-binomial quadrature against dense-grid references
+on blocks with many reads (\texttt{tests/test\_new\_families.py}).
 
-\section{Partition normalizer and posterior calculations}
+\section{Partition normaliser and posterior calculations}
 For a fixed $k$, the admissible partitions have prior probabilities proportional to products
-of segment and interior-boundary factors. Compute their normalizing constant by the same
-factorized recursion with observation likelihoods set to one. Given the normalized prior,
+of segment and interior-boundary factors. Compute their normalising constant by the same
+factorised recursion with observation likelihoods set to one. Given the normalised prior,
 compute $p(y\mid k)$, $p(k\mid y)$, ordered changepoint marginals and boundary-event marginals
 by log-space forward and backward messages. Recover the joint MAP by max-sum DP and
-backtracking. For small $n$, exhaustive enumeration must agree on all normalized quantities.
+backtracking. For small $n$, exhaustive enumeration must agree on all normalised quantities.
 
 \section{Group structure and predictive inference}
 Shared-boundary pooling multiplies independent subject-specific segment integrals conditional
@@ -34,7 +36,7 @@ under prespecified training-only conditioning and split policies.
 \item Agreement between independent direct integration and analytic segment scores.
 \item Agreement between brute-force partitions and log-space forward, backward and max-sum DP.
 \item Consistent treatment of impossible boundaries, empty/masked blocks and supported coordinates.
-\item Monotone improvement of the declared finite-template optimization objective.
+\item Monotone improvement of the declared finite-template optimisation objective.
 \item Independent identity and convergence checks for nonconjugate numerical methods.
 \item Exact correspondence between observation axes, external annotations and comparison metrics.
 \item Identical figure, table and manuscript metrics for a common, verified run manifest.

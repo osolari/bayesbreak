@@ -7,7 +7,7 @@ model and dataset identifiers, and the requirements for regenerating the reporte
 The package separates observation-family calculations from partition inference. A segment routine
 computes the log integrated likelihood, any required posterior moments and, for nonconjugate
 models, a clearly identified numerical approximation. The partition routine combines those
-quantities with the normalized prior over admissible boundaries. Two recursions serve different
+quantities with the normalised prior over admissible boundaries. Two recursions serve different
 purposes: sum-product for integrated evidence and posterior marginals, and max-sum for the joint
 MAP partition. Replicate and group models construct pooled or responsibility-weighted segment
 scores before invoking the same recursion. Prediction must dispatch according to the fitted
@@ -18,7 +18,7 @@ observation family, rather than falling back to an unrelated sampling law.
 \section{Independent checks of the exact recursions}
 For short sequences, enumerate the full admissible partition set. At each fixed segment count,
 compare the sum of prior-weighted block likelihood products against the forward and backward
-recursions. Verify the partition normalizer separately using unit block scores. Check that the
+recursions. Verify the partition normaliser separately using unit block scores. Check that the
 ordered boundary and boundary-event marginals sum to one and $k-1$, respectively. Compare
 posterior moments and global MAP decisions against direct enumeration, including tied maxima,
 zero-probability blocks, negative Gaussian segment means and minimum-length constraints.
@@ -27,9 +27,9 @@ No self-consistency identity replaces an independent numerical oracle.
 \section{Observation-model semantics}
 Known Gaussian precisions, Poisson exposures and Binomial trial counts enter different likelihoods.
 Their sufficient-statistic and base-measure terms must be derived from the sampling model. In
-particular, raising a normalized observation density to an arbitrary positive power is not in
+particular, raising a normalised observation density to an arbitrary positive power is not in
 general equivalent to changing its precision or exposure. If likelihood powers are used,
-posterior calculations must be described as generalized-Bayes inference rather than as ordinary
+posterior calculations must be described as generalised-Bayes inference rather than as ordinary
 sampling-model evidence. Explicit masks distinguish missing observations from observations with
 invalid or zero-valued descriptors.
 
@@ -44,6 +44,15 @@ Jaakkola--Jordan and P\'olya--Gamma variational Bayes must not be reported as se
 implementations when they share one computational path.
 
 \section{Data, output and verification records}
+Figure~\ref{fig:provenance-pipeline} traces a reported number from the raw file to the page. Real data are vendored with their source address and SHA-256 checksum, and the loaders refuse to substitute simulated data. The configuration of a run is fixed before it is executed; its stored output (manifest, metrics and per-dataset arrays) is never edited afterwards. A rerun must reproduce the values it shares with an earlier run before its additional outputs are used, and a corrective run states which defect it removes. Figures, tables and the numbers quoted in the text are generated from the stored outputs, each with the hash of the file it read.
+
+\begin{figure}[H]
+\centering
+\adjustbox{max width=\textwidth}{\input{shared/figures/tikz/workflows/provenance_pipeline.tex}}
+\caption{From raw data to printed numbers. Each stage writes a record that the next one checks; the gold boxes are the checks that stop the pipeline.}
+\label{fig:provenance-pipeline}
+\end{figure}
+
 A reproducible experiment identifies the original data source and observation model, the ordered
 coordinate axis, data and descriptor checksums, train/validation/test partitions, model
 hyperparameters, algorithm configuration, random seed and implementation version. Store both
@@ -63,7 +72,7 @@ The preprint describing the method is available at
 \href{\ProjectArXiv}{\texttt{arxiv.org/abs/2603.14681}}.
 
 \section{Execution and publication controls}
-The controlled experiments E00--E10 in Appendix~\ref{app:experiments} are defined with their
+The studies of Appendix~\ref{app:experiments} are defined with their
 replication units, estimands, comparison methods and acceptance tests. Completed figures must
 be regenerated only from verified run records. Figures produced under an observation model later
 corrected in the implementation require refitting, not a change in caption or a numerical patch.

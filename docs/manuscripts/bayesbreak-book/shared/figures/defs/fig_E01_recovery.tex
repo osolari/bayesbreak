@@ -1,8 +1,6 @@
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.97\textwidth,keepaspectratio]{shared/figures/results/fig_E01_recovery.png}
-  \caption{E01 recovery metrics vs.\ signal-to-noise ratio $\Delta/\sigma$.
-    Solid lines: geometric-decay prior; dashed: uniform-prior ablation.
-    Points are cell means over 100 replicates; bands are 95\% bootstrap CIs.}
+  \includegraphics[width=\textwidth]{fig_E01_recovery.pdf}
+  \caption[Gaussian recovery by jump size]{Gaussian recovery as a function of jump size, for $k^\ast=3$ (left) and $k^\ast=6$ (right) generating segments. Lines: count prior $p(k)\propto4^{-(k-1)}$ for $n=256$ (light) and $n=512$ (dark). Markers without lines: the count-prior ablation at two jump sizes, $p(k)\propto2^{-(k-1)}$ (squares) and a uniform $p(k)$ (diamonds), open for $n=256$ and filled for $n=512$. (a, b) F1 at tolerance 3; (c, d) share of datasets whose modal count equals $k^\ast$; (e, f) mean absolute count error. Means over 100 datasets with 95\% bootstrap intervals.}
   \label{fig:E01-recovery-paper}
 \end{figure}

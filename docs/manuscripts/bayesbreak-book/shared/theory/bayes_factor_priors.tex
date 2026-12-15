@@ -1,0 +1,14 @@
+% T6. Shared statement (paper Section 5.1, book Chapter 7).
+\begin{proposition}[Bayes factors between normalised partition priors]
+\label{prop:bayes-factor-priors}
+Fix the data $y$, the observation model and its hyperparameters. For $m\in\{1,2\}$ let $\Pi_m$ be a partition prior with proper count prior $p_m(k)$ on $\{1,\ldots,k^{(m)}_{\max}\}$ and conditional partition prior $p_m(t\mid k)=C^{(m)}_k(u)^{-1}\prod_q c^{(m)}_u(t_{q-1},t_q)\prod_{q<k}h^{(m)}_u(t_q)$, each normalised by its own $C^{(m)}_k$ on its own admissible set. Then $p(y\mid\Pi_m)=\sum_kp_m(k)L^{(m)}_{k,n}/C^{(m)}_k(u)$ is the marginal likelihood of $y$ under prior $\Pi_m$, and $p(y\mid\Pi_1)/p(y\mid\Pi_2)$ is the Bayes factor between the two prior specifications. The same holds for two models of the same data that differ in how partitions are shared, such as a common partition for $S$ sequences and independent partitions, provided every partition prior involved is normalised.
+\end{proposition}
+\begin{proof}
+\textbf{Step 1 (proper prior).}
+By construction $\sum_{t\in\mathcal T_k}p_m(t\mid k)=1$ for every $k$ with $C^{(m)}_k>0$, and $\sum_kp_m(k)=1$; hence $p_m(k,t)$ is a probability distribution over admissible partitions, whatever constraints (minimum lengths, zero hazards) define the admissible set.
+\textbf{Step 2 (marginal likelihood).}
+Integrating the segment likelihood against the segment-parameter prior gives $p(y\mid k,t)=\prod_qA^{(0)}_{t_{q-1},t_q}$, a normalised density in $y$. Summing $p_m(k,t)p(y\mid k,t)$ over admissible $(k,t)$ gives $\sum_kp_m(k)C^{(m)}_k(u)^{-1}L^{(m)}_{k,n}$ by \RefSumProduct, which is therefore $p(y\mid\Pi_m)$.
+\textbf{Step 3 (ratio).}
+Both quantities are marginal densities of the same $y$ under proper priors, so their ratio is a Bayes factor. For the shared-versus-independent comparison, the independent model has marginal likelihood $\prod_sp(y^{(s)}\mid\Pi)$ and the common-partition model $\sum_{k,t}p(k,t)\prod_sp(y^{(s)}\mid k,t)$; both are densities of the same $y^{(1:S)}$.
+\end{proof}
+With empirical-Bayes hyperparameters the comparison is conditional on the plug-in values, and, as for any Bayes factor, it depends on the priors being compared.

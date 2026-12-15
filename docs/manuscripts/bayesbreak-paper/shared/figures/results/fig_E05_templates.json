@@ -1,0 +1,18 @@
+{
+  "figure": "fig_E05_templates",
+  "data_file": "docs/manuscripts/bayesbreak-paper/shared/figures/data/fig_E05_templates.json",
+  "data_sha256": "748b92cfe746ca2cef931fe893a955d715644b0fdb087ff3a180d33011a616bb",
+  "provenance": {
+    "artifacts": [
+      "results/confirmatory/E05_latent_templates/d33f1c5e067d38ff"
+    ],
+    "files": {
+      "results/confirmatory/E05_latent_templates/d33f1c5e067d38ff/metrics.csv": "02e529309cefc03236409737dacaa7d85ce563d1000e9f397eb30c8e13cc5bac"
+    },
+    "generator": "scripts/figures/extract.py"
+  },
+  "renderer": "scripts/figures/render.py",
+  "outputs": {
+    "fig_E05_templates.pdf": "e04accb68b56a458e070df5955ed0a3697d6b000bcada8c517422e09a3b2bbdc"
+  }
+}

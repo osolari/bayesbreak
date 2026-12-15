@@ -1,0 +1,14 @@
+% T4. Shared statement (paper Section 6.1, book Chapter 10).
+\begin{proposition}[Data-dependent error certificate]
+\label{prop:error-certificate}
+Let $|\ell_{ij}-\widehat\ell_{ij}|\le\varepsilon_{ij}$ on every admissible block and define
+\begin{equation}
+E_k=\max_{t\in\mathcal T_k}\sum_{q=1}^{k}\varepsilon_{t_{q-1}t_q},
+\label{eq:error-certificate}
+\end{equation}
+computed by the max-sum recursion of \RefMaxSum{} with $\varepsilon_{ij}$ in place of the block score and the same admissible set. Then $|\log\widehat L_{k,n}-\log L_{k,n}|\le E_k$, count log-odds move by at most $E_k+E_{k'}$, fixed-$k$ ordered-boundary log-odds by at most $2E_k$, and $E_k\le k\max_{ij}\varepsilon_{ij}$.
+\end{proposition}
+\begin{proof}
+Each $k$-block path weight is multiplied by $\exp(\sum_q\delta_{t_{q-1}t_q})$ with $|\sum_q\delta_{t_{q-1}t_q}|\le\sum_q\varepsilon_{t_{q-1}t_q}\le E_k$. Summing over paths as in the proof of \RefStability gives the bound on $\log\widehat L_{k,n}$; the odds statements follow as in \RefStabilitySteps, and $E_k\le k\max\varepsilon_{ij}$ because each path has $k$ blocks.
+\end{proof}
+Unlike \RefBlockErrorAss, the certificate uses only the errors along the worst single path, so long blocks with large errors that no plausible path uses do not loosen it. It requires block-level error bounds, available when a reference value or a rigorous two-sided bound exists for each block.

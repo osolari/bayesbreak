@@ -1,9 +1,6 @@
 \begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.98\linewidth]{figures/fig_E10_scaling.pdf}
-\caption{Computational scaling. Left: end-to-end wall-clock time (log scale) versus
-sequence length $n$ at $k_{\max}\in\{5,10,20\}$; right: peak memory (MB, log scale) versus $n$.
-Dashed lines are $O(n^2)$ and $O(n^{1.14})$ references. Timings are medians over 7 repeats per cell;
-BLAS pinned to 1 thread. Config SHA256: \texttt{bece422c9d90093f}.}
-\label{fig:E10-scaling-paper}
+  \centering
+  \includegraphics[width=\textwidth]{fig_E10_scaling.pdf}
+  \caption[Computation time and memory]{Computation time and memory (Gaussian model, $k^\ast=3$, one thread, two-core Linux machine). (a) Wall time of a complete fit with the vectorised recursions for $k_{\max}\in\{5,10,20\}$, and at $n=\EtenVBigN$ for $k_{\max}=20$. (b) Time of the forward and backward recursions at $k_{\max}=20$ for the element-wise loop implementation and the vectorised recursions, measured in the same session. (c) Peak memory, the same for every $k_{\max}$. Grey dashed lines are proportional to $n^2$. Measured slopes describe these implementations over these ranges; the bounds of \RefComplexity are $\Theta(k_{\max}n^2)$ operations and $\Theta(n^2)$ memory.}
+  \label{fig:E10-scaling-paper}
 \end{figure}

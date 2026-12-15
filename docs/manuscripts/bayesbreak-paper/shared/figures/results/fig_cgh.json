@@ -1,0 +1,24 @@
+{
+  "figure": "fig_cgh",
+  "data_file": "docs/manuscripts/bayesbreak-paper/shared/figures/data/fig_cgh.json",
+  "data_sha256": "16b142445b54e0b3e70c03dd7117f4a13a394a3af802de5ff12bde65d92b40f6",
+  "provenance": {
+    "artifacts": [
+      "data/raw",
+      "results/supplemental/E09-R/8415f21f2d8b6fd5/cells",
+      "results/supplemental/E09-X/3c1e9a3a64c92053",
+      "results/supplemental/E09-X/3c1e9a3a64c92053/cells"
+    ],
+    "files": {
+      "results/supplemental/E09-R/8415f21f2d8b6fd5/cells/cgh-pooled-geometric_decay_log4-m1.npz": "388fb17f2bd84f192ecc568bb072cae1e41a6ed25707c6b9c2564cb23031c74d",
+      "results/supplemental/E09-X/3c1e9a3a64c92053/cells/CGH-G1.npz": "fbd43be29a11fef589b718daddc16c9bc22a5a1afc6ff3c1913de23c2b958346",
+      "results/supplemental/E09-X/3c1e9a3a64c92053/metrics.json": "37481abd8818e79673cd9236a0d70a306a8112d91fce2c464f0a26c77cec7c54",
+      "data/raw/ACGH.RData": "b82da97ffe6b5c431a60c3f811ee5c339708562126ed4a3d0b0344f2f2e09a63"
+    },
+    "generator": "scripts/figures/extract.py"
+  },
+  "renderer": "scripts/figures/render.py",
+  "outputs": {
+    "fig_cgh.pdf": "61acbcd3df42196eaa3f176af33e7cef4ae46d83bce22450a77729958f260881"
+  }
+}

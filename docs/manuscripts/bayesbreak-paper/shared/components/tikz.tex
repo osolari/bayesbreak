@@ -8,7 +8,7 @@
 %   - Solid fills with semantic colors from colors.tex.
 %   - Relative node positioning throughout.
 %   - Clean thin arrows with consistent arrowheads.
-\usetikzlibrary{positioning,arrows.meta,calc}
+\usetikzlibrary{positioning,arrows.meta,calc,decorations.pathreplacing,fit,backgrounds,shapes.geometric}
 
 \tikzset{
   % ------------------------------------------------------------------
@@ -101,4 +101,27 @@
   csmethodbox/.style={bbstage, minimum width=2.6cm, minimum height=0.8cm, font=\small\rmfamily\bfseries},
   cspropbox/.style={bbnode, minimum width=2.6cm, minimum height=0.6cm, font=\scriptsize\rmfamily, text width=2.6cm},
   csstagelbl/.style={font=\rmfamily\bfseries\small, text=bbRose},
+}
+
+% ------------------------------------------------------------------
+% Schematic standard (PLANS_02, S): rounded blocks with a light steelblue
+% fill and a thin black rule, document serif type, Stealth arrows.
+% Schematics are drawn at final size; no upscaling.
+% ------------------------------------------------------------------
+\tikzset{
+  sblock/.style={rectangle, rounded corners=1.5pt, draw=black, line width=0.5pt,
+    fill=bbSteel!10, align=center, inner sep=3pt, font=\small},
+  sblockstrong/.style={sblock, fill=bbSteel!28},
+  sblockplain/.style={sblock, fill=white},
+  sblockalt/.style={sblock, fill=bbForest!10},
+  sblockgold/.style={sblock, fill=bbGold!14},
+  sop/.style={circle, draw=black, line width=0.5pt, fill=white, inner sep=1.2pt, font=\small},
+  sdata/.style={circle, fill=black, inner sep=0pt, minimum size=3.2pt},
+  struth/.style={draw=bbCrimson, line width=0.8pt},
+  sarrow/.style={-{Stealth[length=1.9mm, width=1.4mm]}, line width=0.55pt, draw=black},
+  sarrowsteel/.style={sarrow, draw=bbSteel},
+  sguide/.style={draw=black!45, line width=0.5pt, dashed},
+  snote/.style={font=\footnotesize, align=center, text=black!80},
+  shead/.style={font=\small\bfseries, align=center},
+  splate/.style={draw=black, line width=0.45pt, rounded corners=2pt},
 }

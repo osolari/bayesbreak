@@ -1,0 +1,18 @@
+{
+  "figure": "fig_E10_scaling",
+  "data_file": "docs/manuscripts/bayesbreak-paper/shared/figures/data/fig_E10_scaling.json",
+  "data_sha256": "4f21350981cb9def2d059b81aa728aa0e53c4cccd079b0ec0131de65081fd4de",
+  "provenance": {
+    "artifacts": [
+      "results/supplemental/E10-V/329a7c723956c7e1"
+    ],
+    "files": {
+      "results/supplemental/E10-V/329a7c723956c7e1/metrics.json": "de2af23474c69bfa9211a74b879f37ca38fb8258241a00746d159322a54777ce"
+    },
+    "generator": "scripts/figures/extract.py"
+  },
+  "renderer": "scripts/figures/render.py",
+  "outputs": {
+    "fig_E10_scaling.pdf": "1ae05b47cb48452d64258feef10e48f610ddef595bad16aa5923654c4f71d81b"
+  }
+}

@@ -1,0 +1,10 @@
+% Shared statement (paper and book): beta-binomial segment model.
+Read counts often vary between the positions of a segment more than binomial sampling allows. With a shared concentration $\phi>0$, let
+\[
+y_r\mid\mu\sim\mathrm{BetaBin}\bigl(N_r,\phi\mu,\phi(1-\mu)\bigr),\qquad \mu\sim\mathrm{Beta}(a_0,b_0),
+\]
+so that $E(y_r\mid\mu)=N_r\mu$ and $\mathrm{var}(y_r\mid\mu)=N_r\mu(1-\mu)\{1+(N_r-1)/(\phi+1)\}$; $\phi\to\infty$ recovers the Binomial model. The block score
+\[
+A^{(0)}_B=\int_0^1\prod_{r\in B}\binom{N_r}{y_r}\frac{\mathrm B\{y_r+\phi\mu,\,N_r-y_r+\phi(1-\mu)\}}{\mathrm B\{\phi\mu,\phi(1-\mu)\}}\,\mathrm{Beta}(\mu;a_0,b_0)\dd\mu
+\]
+has no closed form. For every node $\mu_g$ of a fixed grid the log-likelihood of a block is a difference of prefix sums over observations, so the trapezoid rule on $G$ nodes equally spaced in $\operatorname{logit}\mu$ gives every block score at cost $O(G)$ after $O(nG)$ preprocessing. The implementation uses $G=600$ nodes on $[-9,9]$; the test suite compares it with references computed on dense grids for blocks of 200 positions with 10 to 200 reads each, where the error was below $10^{-6}$ nats at $\phi=5$ and a few thousandths of a nat at $\phi=1000$. The signal moments are computed with the same nodes. The concentration $\phi$ is a hyperparameter of every segment; \RefRealData{} chooses it by type-II maximum likelihood of the full segmentation evidence $p(y\mid\phi)$ over a grid declared before fitting.

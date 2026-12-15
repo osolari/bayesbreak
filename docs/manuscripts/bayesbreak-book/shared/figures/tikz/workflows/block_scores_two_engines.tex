@@ -1,0 +1,58 @@
+% S1. Block scores feed two engines (replaces semiring_inference_routes).
+% Drawn at final size for a 15.4 cm text width; no scaling.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ---------------- column 1: data and the block integral ----------------
+  \node[shead, anchor=west] at (0,5.6) {Segment model};
+  \draw[black!35, line width=0.4pt] (0.1,3.75) -- (4.1,3.75);
+  \fill[bbSteel!18] (1.55,3.85) rectangle (3.05,5.15);
+  \foreach \x/\y in {0.3/4.2, 0.65/4.35, 1.0/4.15, 1.35/4.3, 1.7/4.85, 2.05/4.7, 2.4/4.95, 2.75/4.75, 3.1/4.25, 3.45/4.1, 3.8/4.3}{
+    \node[sdata] at (\x,\y) {};
+  }
+  \draw[decorate, decoration={brace, amplitude=3pt, mirror}, line width=0.45pt] (1.55,3.7) -- (3.05,3.7)
+    node[midway, below=3pt, font=\footnotesize] {block $(i,j]$};
+  \node[font=\footnotesize, anchor=north west] (eq) at (0,3.0)
+    {$A_{ij}=\int\pi(\theta)\prod_{r=i+1}^{j} f(y_r\mid\theta)\,d\theta$};
+  \node[sblockplain, below=2.5mm of eq.south west, anchor=north west, text width=3.95cm, font=\footnotesize, align=flush left] (cf)
+    {\textbf{closed form}: Gaussian (known or unknown variance), Poisson, Binomial, negative Binomial};
+  \node[sblockgold, below=1.5mm of cf.south west, anchor=north west, text width=3.95cm, font=\footnotesize, align=flush left] (qd)
+    {\textbf{one-dimensional integral}: Beta response, Beta-binomial, logistic-normal};
+
+  % ---------------- column 2: the block-score table ----------------
+  \node[shead] at (6.98,5.6) {Block-score table};
+  \begin{scope}[shift={(5.3,1.25)}, x=0.42cm, y=0.42cm]
+    \foreach \i in {0,...,7}{
+      \foreach \j in {1,...,8}{
+        \ifnum\j>\i
+          \fill[bbSteel!14] (\j-1,7-\i) rectangle (\j,8-\i);
+          \draw[white, line width=0.6pt] (\j-1,7-\i) rectangle (\j,8-\i);
+        \fi
+      }
+    }
+    \fill[bbSteel] (5,4) rectangle (6,5);   % cell (i = 3, j = 6)
+    \draw[black, line width=0.4pt] (0,0) -- (0,8) -- (8,8);
+    \node[font=\footnotesize, anchor=south] at (4,8.05) {end $j$};
+    \node[font=\footnotesize, rotate=90, anchor=south] at (-0.15,4) {start $i$};
+    \node[font=\footnotesize, anchor=north west] at (0.2,3.2) {$\ell_{ij}=\log A_{ij}$};
+    \coordinate (cell) at (5.5,5);
+    \coordinate (tabE) at (8.3,3.2);
+  \end{scope}
+  \draw[sarrowsteel] (3.05,5.15) .. controls (4.6,5.6) and (7.6,5.2) .. (cell);
+  \node[sblockplain, font=\footnotesize, text width=2.6cm] (prior) at (6.9,0.25)
+    {prior factors\\$\gamma(i,j)$, $p(k)$, $C_k$};
+  \node[sop] (plus) at (9.2,2.65) {$+$};
+  \draw[sarrow] (tabE) -- (plus);
+  \draw[sarrow] (prior.east) -| (plus.south);
+
+  % ---------------- column 3: two engines ----------------
+  \node[shead] at (12.6,5.6) {Two recursions, one table};
+  \node[sblockstrong, text width=5.35cm, anchor=north] (sp) at (12.6,5.25)
+    {\textbf{sum-product} ($\log\sum\exp$):\\ forward $L_{p,h}$ and backward $R_{p,h}$};
+  \node[sblock, text width=5.35cm, below=0.8mm of sp, font=\footnotesize, align=flush left] (spout)
+    {$p(y\mid k)$ and $p(k\mid y)$; boundary-event and changepoint marginals; segment probabilities $P_{ij}$; window events; Bayes curve mean and standard deviation};
+  \node[sblockstrong, text width=5.35cm, anchor=north] (ms) at (12.6,1.55)
+    {\textbf{max-sum} ($\max$, back-pointers)};
+  \node[sblock, text width=5.35cm, below=0.8mm of ms, font=\footnotesize, align=flush left] (msout)
+    {joint MAP partition for each $k$; with block error bounds, the certificate $E_k$};
+  \draw[sarrow] (plus) |- (sp.west);
+  \draw[sarrow] (plus) |- (ms.west);
+\end{tikzpicture}

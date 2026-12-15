@@ -36,7 +36,7 @@
 \makeatother
 
 \input{shared/metadata.tex}
-\graphicspath{{figures/}{shared/figures/tikz/}{shared/saim/brand/logos/}}
+\graphicspath{{shared/figures/results/}{shared/figures/tikz/}{shared/saim/brand/logos/}}
 
 \usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools,bm,bbm}
 \usepackage{float,makecell,longtable,tablefootnote,pifont,adjustbox,xspace,multicol}
@@ -46,7 +46,6 @@
 \usetikzlibrary{bayesnet,matrix,chains}
 \input{shared/components/colors.tex}
 \input{shared/components/tikz.tex}
-\input{shared/components/planned-results.tex}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -62,10 +61,12 @@
 \SAIMPaperTheoremStyle{corollary}
 \SAIMPaperTheoremStyle{definition}
 \input{shared/components/bayesbreak-paper.tex}
+\input{shared/components/theory-refs.tex}
+\input{shared/generated/results_macros.tex}
 \SAIMPaperTheoremStyle{assumption}
 \SAIMPaperTheoremStyle{proofobligation}
 
-\newcommand{\PaperTitle}{\ProjectTitle}
+\newcommand{\PaperTitle}{Exact Bayesian segmentation with exponential-family segment models, irregular designs and shared changepoints}
 \newcommand{\PaperShortTitle}{BayesBreak}
 \newcommand{\PaperVersion}{}
 \paperlabel{}
@@ -79,7 +80,7 @@
 \hypersetup{
   pdftitle={\PaperTitle},
   pdfauthor={\ProjectAuthors},
-  pdfsubject={Generalized hierarchical Bayesian segmentation},
+  pdfsubject={Generalised hierarchical Bayesian segmentation},
   pdfkeywords={\ProjectKeywords}
 }
 \input{sections/00-abstract.tex}

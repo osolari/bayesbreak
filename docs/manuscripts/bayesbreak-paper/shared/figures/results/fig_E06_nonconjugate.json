@@ -1,0 +1,19 @@
+{
+  "figure": "fig_E06_nonconjugate",
+  "data_file": "docs/manuscripts/bayesbreak-paper/shared/figures/data/fig_E06_nonconjugate.json",
+  "data_sha256": "15a3ea304a7f90d4e6a0b9c5e09f6e4b9c4cc85fd9de1ad891a6cbdb75ffaf91",
+  "provenance": {
+    "artifacts": [
+      "results/supplemental/E06-R/4819fbd96afe4fd7"
+    ],
+    "files": {
+      "results/supplemental/E06-R/4819fbd96afe4fd7/metrics.csv": "5e7874e17532e3146b4fb89f4579c4abd827f4373c916eecb50db163ab2cf813",
+      "results/supplemental/E06-R/4819fbd96afe4fd7/fidelity.csv": "21c3a01b89ed0677188309eabcea82b79b522518135ab794e2a2f91bda425719"
+    },
+    "generator": "scripts/figures/extract.py"
+  },
+  "renderer": "scripts/figures/render.py",
+  "outputs": {
+    "fig_E06_nonconjugate.pdf": "37c3a8eb26b1fd9f2472537aeb6ee87386db3c0fbcf34bab72aee711633f18fc"
+  }
+}

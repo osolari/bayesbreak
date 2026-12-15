@@ -83,7 +83,7 @@ extraction.
 \caption{Generic algebraic DP for EF segmentation (prefix/suffix form)}
 \label{alg:dp-core}
 \KwIn{Block evidences $\widetilde{A}^{(0)}_{ij}$ for $0\le i<j\le n$; $k_{\max}$; $C_k$ (default $C_k=\binom{n-1}{k-1}$)}
-Initialize $\widetilde{L}_{0,0}=1$, $\widetilde{L}_{0,j>0}=0$; $\widetilde{R}_{0,n}=1$, $\widetilde{R}_{0,i<n}=0$\;
+Initialise $\widetilde{L}_{0,0}=1$, $\widetilde{L}_{0,j>0}=0$; $\widetilde{R}_{0,n}=1$, $\widetilde{R}_{0,i<n}=0$\;
 \For{$k=0$ \KwTo $k_{\max}-1$}{
   \For{$j=1$ \KwTo $n$}{
     $\widetilde{L}_{k+1,j}\leftarrow \sum_{h=k}^{j-1} \widetilde{L}_{k,h}\widetilde{A}^{(0)}_{h j}$\;
@@ -100,10 +100,10 @@ Compute $P(k\mid y)\propto p(k)\,\widetilde{L}_{k n}/C_k$ (cf.\ \eqref{eq:post-k
 \KwOut{$\{\widetilde{L}_{k j}\}$, $\{\widetilde{R}_{k i}\}$, $P(k\mid y)$, $\widehat{k}$, and boundary-marginal diagnostics}
 \end{algorithm}
 
-\section{Incorporating segment-factorized boundary priors}
+\section{Incorporating segment-factorised boundary priors}
 \label{subsec:priorinc}
 
-Suppose the boundary prior given $k$ factorizes over segment lengths as in \eqref{eq:partition-prior-factor}:
+Suppose the boundary prior given $k$ factorises over segment lengths as in \eqref{eq:partition-prior-factor}:
 \[
 p(t\mid k) = \frac{1}{C_k}\prod_{q=1}^k g(\Delta_x(t_{q-1},t_q)),
 \qquad
@@ -117,7 +117,7 @@ Then we can absorb $g$ into block evidences by defining
 \label{eq:Atilde}
 \end{equation}
 Running the DP \eqref{eq:LR} with $\widetilde{A}^{(0)}_{ij}$ computes $\widetilde{L}_{k n}$,
-the \emph{unnormalized} evidence sum over all segmentations weighted by $g$. The normalizer
+the \emph{unnormalised} evidence sum over all segmentations weighted by $g$. The normaliser
 $C_k$ can be computed by the same DP with $A^{(0)}_{ij}\equiv 1$:
 \begin{equation}
 C_k
@@ -137,7 +137,7 @@ P(y\mid k) = \frac{L_{k n}}{C_k},
 \qquad
 P(k\mid y)\propto p(k)\,\frac{L_{k n}}{C_k}.
 \]
-For general segment-factorized $p(t\mid k)$, replace $L$ by $\widetilde{L}$ and $C_k$ by
+For general segment-factorised $p(t\mid k)$, replace $L$ by $\widetilde{L}$ and $C_k$ by
 \eqref{eq:Ck-general}. In all cases we can write compactly
 \begin{equation}
 P(k\mid y)\ \propto\ p(k)\,\frac{\widetilde{L}_{k n}}{C_k},
@@ -155,8 +155,8 @@ h\in\{p,\dots,n-(k-p)\},
 \label{eq:boundary-post}
 \end{equation}
 where $(\widetilde{L},\widetilde{R})$ are computed from $\widetilde{A}^{(0)}$ as in
-\eqref{eq:LR}. The denominator is the unnormalized evidence under the length-weighted partition
-prior; the normalizer $C_k$ cancels in \eqref{eq:boundary-post} because the same $C_k$ multiplies
+\eqref{eq:LR}. The denominator is the unnormalised evidence under the length-weighted partition
+prior; the normaliser $C_k$ cancels in \eqref{eq:boundary-post} because the same $C_k$ multiplies
 every boundary vector in the numerator and denominator. (When $g\equiv 1$, tildes can be dropped.)
 
 \begin{remark}[Boundary-event marginal]
@@ -182,7 +182,7 @@ A useful diagnostic is the \emph{marginal boundary mode}
 \widetilde{t}^{\,\mathrm{marg}}_p(k)
   \in \arg\max_h P(t_p=h\mid y,k).
 \]
-However, maximizing the marginals independently need not yield an ordered boundary vector and, in
+However, maximising the marginals independently need not yield an ordered boundary vector and, in
 general, does \emph{not} recover the joint MAP segmentation.
 
 \begin{remark}[A small counterexample]
@@ -213,7 +213,7 @@ h^\star(k+1,j) \in \arg\max_{h} \big\{M_{k,h} + \log \widetilde{A}^{(0)}_{hj}\bi
 \end{equation}
 with initial conditions $M_{0,0}=0$, $M_{0,j}=-\infty$ for $j>0$, and backtracking from
 $(k,n)$ as detailed in Section~\ref{sec:algorithms}.
-In the sequel, whenever we report an \emph{exported MAP segmentation}, we mean the joint optimizer
+In the sequel, whenever we report an \emph{exported MAP segmentation}, we mean the joint optimiser
 $\widehat{t}^{\,\mathrm{MAP}}:=\widehat{t}^{\,\mathrm{MAP}}(\widehat{k})$ rather than a vector of marginal
 boundary modes.
 
@@ -253,13 +253,13 @@ that actually covers $t$:
 In particular, $\widehat{\mu}'_t := \widehat{\mu}'^{(1)}_t$ is the Bayes regression curve and
 $\mathbb{V}[\mu'_t\mid y,k]
  = \widehat{\mu}'^{(2)}_t - (\widehat{\mu}'^{(1)}_t)^2$.
-If a fully $k$-marginalized curve is desired, compute the same conditional curve for each admissible
+If a fully $k$-marginalised curve is desired, compute the same conditional curve for each admissible
 $k$ and average the resulting moments using $P(k\mid y)$ from \eqref{eq:post-k}. The empirical
 sections report curves conditional on the selected $\widehat k$ unless explicitly stated otherwise.
 
 \begin{proposition}[Block-covering decomposition for Bayes-curve moments]
 \label{prop:block-covering-decomposition}
-Fix $k$ and an index $t\in\{1,\dots,n\}$. Under the support and factorization hypotheses of
+Fix $k$ and an index $t\in\{1,\dots,n\}$. Under the support and factorisation hypotheses of
 Theorem~\ref{thm:dp-correctness}, the conditional posterior moment of the latent mean at $t$ is
 obtained by summing the block contributions $F^{(r)}_{ij}(k)$ over exactly those candidate blocks
 $(i,j]$ with $i<t\le j$. No segmentation contributes more than once to the sum in
@@ -277,10 +277,12 @@ over all covering blocks gives \eqref{eq:segmom}. Disjointness of the covering b
 segmentation is double counted.
 \end{proof}
 
+\input{shared/theory/window_events.tex}
+
 \begin{theorem}[Correctness of the DP]
 \label{thm:dp-correctness}
 Assume finite block evidences on all admissible blocks, a finite segment-count range, and a
-segment-factorized conditional partition prior satisfying Assumption~\ref{ass:factorizing-prior}
+segment-factorised conditional partition prior satisfying Assumption~\ref{ass:factorizing-prior}
 with the boundary-coordinate convention of Section~\ref{sec:notation}. Under the EF--conjugate
 single-segment model of Section~\ref{sec:ef}, or under any other block model whose exact evidence
 array is supplied, the recursions \eqref{eq:LR} compute exact marginal evidences for all
@@ -298,7 +300,7 @@ proved immediately after its statement in Theorem~\ref{thm:map-correctness}.
 \end{theorem}
 
 \begin{proof}
-We argue for general $\widetilde{A}^{(0)}_{ij}$; $g\equiv 1$ is the untilded specialization.
+We argue for general $\widetilde{A}^{(0)}_{ij}$; $g\equiv 1$ is the untilded specialisation.
 
 \paragraph{Step 1: $\widetilde{L}_{k j}$ is the prefix evidence sum.}
 For any $k$-segmentation $(t_0,\dots,t_k)$ of $y_{1:j}$ with $t_0=0$, $t_k=j$, integrating out
@@ -318,7 +320,7 @@ $P(y\mid k)=\widetilde{L}_{k n}/C_k$ by definition of $C_k$; Bayes' rule yields 
 \paragraph{Step 4: boundary posteriors.}
 Conditioning on $t_p=h$ splits the sequence into a $p$-segmentation of $y_{1:h}$ and a
 $(k{-}p)$-segmentation of $y_{h+1:n}$, contributing
-$\widetilde{L}_{p,h}\,\widetilde{R}_{k-p,h}$; normalizing by $\widetilde{L}_{k n}$ yields
+$\widetilde{L}_{p,h}\,\widetilde{R}_{k-p,h}$; normalising by $\widetilde{L}_{k n}$ yields
 \eqref{eq:boundary-post}.
 
 \paragraph{Step 5: moments.}
@@ -329,12 +331,12 @@ block $(i,j]$ that contains index $t$.
 \end{proof}
 
 \paragraph{Posterior-evidence sanity checks.}
-After every DP run, verify four invariants: normalized segment-count weights
+After every DP run, verify four invariants: normalised segment-count weights
 sum to one; the full-sequence forward and backward evidences agree, $\widetilde L_{kn}=\widetilde
 R_{k0}$; boundary-event marginals satisfy $\sum_{i=1}^{n-1}P(b_i=1\mid y,k)=k-1$; and the
 max-sum backtracking score equals the stored terminal max-sum value. In log-space arithmetic these
 checks are evaluated with a declared tolerance, typically a small multiple of machine epsilon times
-the number of accumulated summands. A failure of the first two checks is treated as a normalization
+the number of accumulated summands. A failure of the first two checks is treated as a normalisation
 or admissibility mismatch; a failure of the boundary-sum check indicates an indexing or support
 error; and a failure of the backtracking check indicates inconsistent tie-breaking or stale
 backpointers.
@@ -373,20 +375,24 @@ workspace.
 For the loss $\ell_{01}(t,t')=\mathbbm{1}\{t\neq t'\}$ on the full boundary vector, the Bayes
 estimator is the joint MAP segmentation $\widehat{t}^{\,\mathrm{MAP}}(k)$ from
 \eqref{eq:joint-map-k}. For a separable coordinatewise loss and an unconstrained Cartesian action
-space, each coordinate can instead be chosen by minimizing its marginal posterior risk; under
+space, each coordinate can instead be chosen by minimising its marginal posterior risk; under
 coordinatewise 0--1 loss this gives the marginal modes. If the reported action must belong to the
 strictly ordered partition space $\mathcal T^+_{k,n}$, coordinatewise marginal modes can be
-inadmissible, and the Bayes action must minimize posterior expected loss over that constrained set.
+inadmissible, and the Bayes action must minimise posterior expected loss over that constrained set.
 It can differ from both the coordinatewise marginal modes and the joint MAP partition.
 \end{corollary}
 
 \begin{proof}
 The posterior risk of $t'$ under full-vector 0--1 loss is $1-p(t=t'\mid y,k)$, so any joint
-posterior mode minimizes it. Under a separable loss on an unconstrained Cartesian action space, the
-posterior risk is a sum of coordinatewise risks, each minimized using the corresponding marginal
+posterior mode minimises it. Under a separable loss on an unconstrained Cartesian action space, the
+posterior risk is a sum of coordinatewise risks, each minimised using the corresponding marginal
 posterior. Restricting the action to strictly ordered boundary vectors couples the coordinates, so
-independent coordinatewise minimization no longer solves the constrained decision problem.
+independent coordinatewise minimisation no longer solves the constrained decision problem.
 \end{proof}
+
+Figure~\ref{fig:decision-toy} computes the three summaries exactly for one short sequence in which they disagree.
+
+\input{shared/figures/defs/fig_decision_toy.tex}
 
 \begin{remark}[Memory/time trade-offs for large $n$]
 \label{rem:mem-time}
@@ -404,16 +410,16 @@ the same segment can be revisited at different DP layers.
 \begin{remark}[Evidence across segment counts need not be monotone]
 \label{prop:mono-k}
 The fixed-$k$ evidence $P(y\mid k)=\widetilde L_{kn}/C_k$ is not monotone in general. Adding a boundary changes both the set of admissible partitions and
-the product of block evidences, while the normalized conditional prior contributes the normalizer
-$C_k$. Consequently, diagnose segment-count behavior through the normalized evidences
-$P(y\mid k)$ and posterior weights $P(k\mid y)$ rather than through an unnormalized pathwise
+the product of block evidences, while the normalised conditional prior contributes the normaliser
+$C_k$. Consequently, diagnose segment-count behaviour through the normalised evidences
+$P(y\mid k)$ and posterior weights $P(k\mid y)$ rather than through an unnormalised pathwise
 ``add one boundary'' heuristic.
 \end{remark}
 
 \section{End-to-end BayesBreak inference routine}\label{sec:dp-alg}
 Collecting the ingredients from Sections~\ref{sec:ef} and \ref{sec:dp}---block-evidence precomputation,
 exact sum-product DP over partitions, and max-sum backtracking for exported segmentations---yields an
-end-to-end routine suitable for direct implementation. Algorithm~\ref{alg:bayesbreak} summarizes
+end-to-end routine suitable for direct implementation. Algorithm~\ref{alg:bayesbreak} summarises
 this workflow in a modular way: the only model-specific input is a function that evaluates (or
 approximates) block evidences $\log \mathcal{L}_{ij}$ and, when needed, block moment numerators.
 
@@ -468,7 +474,7 @@ If multiple subjects or groups are present, pool block evidences (Theorem~\ref{t
 
 \begin{figure}[H]
 \centering
-\resizebox{0.96\textwidth}{!}{\input{shared/figures/tikz/workflows/semiring_inference_routes.tex}}
-\caption{Same local scores, different semirings. Sum-product produces marginal posterior quantities; max-sum produces one joint maximizing path.}
+\adjustbox{max width=\textwidth}{\input{shared/figures/tikz/theory/partition_lattice.tex}}
+\caption{Every ordered partition of $n=10$ observations into $k=4$ segments is a monotone path through the lattice of states $(p,h)$, where $p$ segments cover the first $h$ observations. The forward sum $L_{2,5}$ collects every path into $(2,5)$ and the backward sum $R_{2,5}$ every path from $(2,5)$ to $(4,10)$; their product over $L_{4,10}$ is the changepoint marginal. Replacing sums by maxima and storing the maximising predecessor gives the joint MAP path.}
 \label{fig:semiring-routes}
 \end{figure}

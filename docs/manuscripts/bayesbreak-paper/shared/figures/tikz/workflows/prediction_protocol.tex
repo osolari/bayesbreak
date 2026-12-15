@@ -1,0 +1,33 @@
+% S9. Posterior prediction protocol (replaces posterior_prediction_workflow).
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % ---------------- held-out design strip ----------------
+  \fill[black!8] (3.4,2.62) rectangle (5.6,3.38);
+  \fill[black!8] (9.3,2.62) rectangle (11.2,3.38);
+  \draw[black!50, line width=0.4pt] (0.2,3.0) -- (14.9,3.0);
+  \foreach \x in {0.3,0.65,1.0,1.35,1.7,2.05,2.4,2.75,3.1,5.9,6.25,6.6,6.95,7.3,7.65,8.0,8.35,8.7,9.05,11.5,11.85,12.2,12.55,12.9,13.25,13.6,13.95,14.3,14.65}{
+    \node[sdata] at (\x,3.0) {};
+  }
+  \foreach \x in {3.6,3.95,4.3,4.65,5.0,5.35,9.5,9.85,10.2,10.55,10.9}{
+    \draw[black, line width=0.5pt, fill=white] (\x,3.0) circle (1.6pt);
+  }
+  \node[font=\footnotesize, anchor=south] at (4.5,3.4) {held-out block};
+  \node[font=\footnotesize, anchor=south] at (10.25,3.4) {held-out block};
+  \node[font=\footnotesize, anchor=south west] at (0.2,3.15) {fitted support};
+  \node[font=\footnotesize, anchor=south east] at (14.9,3.15) {endpoints kept};
+  \draw[bbSteel, line width=1.3pt] (0.25,2.55) -- (7.1,2.55);
+  \draw[bbSteel, line width=1.3pt] (7.1,2.45) -- (14.7,2.45);
+  \draw[bbSteel, line width=0.6pt] (7.1,2.55) -- (7.1,2.45);
+  \node[font=\scriptsize, text=bbSteel, anchor=north] at (7.1,2.4) {MAP boundary};
+
+  % ---------------- the steps ----------------
+  \tikzset{st/.style={sblock, text width=2.5cm, font=\footnotesize, minimum height=1.65cm}}
+  \node[st] (fit) at (1.3,0.6) {\textbf{fit} on training\\ coordinates only};
+  \node[st] (exp) at (4.35,0.6) {\textbf{export}\\ joint MAP partition, or average over partitions};
+  \node[st] (asg) at (7.4,0.6) {\textbf{assign} each held-out point to a segment; outside the support: error};
+  \node[st] (pred) at (10.45,0.6) {\textbf{predict} with the family's posterior predictive};
+  \node[st, sblockstrong] (score) at (13.5,0.6) {\textbf{score} log density, PIT, coverage; pair models by split};
+  \draw[sarrow] (fit) -- (exp);
+  \draw[sarrow] (exp) -- (asg);
+  \draw[sarrow] (asg) -- (pred);
+  \draw[sarrow] (pred) -- (score);
+\end{tikzpicture}

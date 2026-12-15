@@ -1,1 +1,7 @@
-\input{shared/tables/results/tab_E04_comparison.tex}
+\begin{table}[!htbp]
+\centering
+\small
+\caption[Shared-boundary pooling]{Shared-boundary pooling: F1 at $\tau=3$, means over 100 datasets per cell. ``Pooled vs common'' scores the pooled MAP against the template shared by most sequences; the other columns score the pooled MAP against each sequence's own generating boundaries and against the union of all generating boundaries, and give the known-group oracle and independent per-sequence fits.}
+\label{tab:E04-replay}
+\adjustbox{max width=\textwidth}{\input{shared/tables/results/tab_E04_replay.tex}}
+\end{table}

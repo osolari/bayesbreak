@@ -1,0 +1,18 @@
+% T1. Shared statement (paper Section 5.3, book Chapter 9).
+For a template $\tau=(k_\tau,t)$ write $w(\tau)=p(k_\tau)C_{k_\tau}^{-1}\prod_q\gamma_u(t_{q-1},t_q)$, the prior probability of $\tau$, and $M_s(\tau)=\prod_qA^{(0,s)}_{t_{q-1},t_q}$, the integrated likelihood of sequence $s$ under $\tau$, so that $S_s(\tau)=w(\tau)M_s(\tau)$ in \RefTemplateScore. Each $M_s(\tau)$ is a normalised density of $y^{(s)}$.
+
+\begin{proposition}[The score-clustering criterion as a reweighted mixture likelihood]
+\label{prop:score-mixture}
+For $\pi$ in the open simplex put $Z=\sum_h\pi_hw(\tau_h)$ and $\pi'_g=\pi_gw(\tau_g)/Z$. Let $\ell_{\rm mix}(\pi',\tau)=\sum_s\log\sum_g\pi'_gM_s(\tau_g)$ be the log likelihood of the finite mixture with components $M_s(\tau_g)$ and weights $\pi'$. Then
+\begin{enumerate}
+\item[(a)] $\mathcal F(\pi,\tau)=\ell_{\rm mix}(\pi',\tau)+S\log Z$;
+\item[(b)] $Z=\bigl(\sum_g\pi'_g/w(\tau_g)\bigr)^{-1}$, so $\mathcal F(\pi,\tau)=\ell_{\rm mix}(\pi',\tau)-S\log\sum_g\pi'_g/w(\tau_g)$;
+\item[(c)] $\mathcal F(\pi,\tau)\le\ell_{\rm mix}(\pi',\tau)+S\sum_g\pi'_g\log w(\tau_g)\le\ell_{\rm mix}(\pi',\tau)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\textbf{(a)} $\sum_g\pi_gS_s(\tau_g)=\sum_g\pi_gw(\tau_g)M_s(\tau_g)=Z\sum_g\pi'_gM_s(\tau_g)$; take logarithms and sum over $s$.
+\textbf{(b)} $\sum_g\pi'_g/w(\tau_g)=\sum_g\pi_g/Z=1/Z$. The map $\pi\mapsto\pi'$ is a bijection of the open simplex with inverse $\pi_g\propto\pi'_g/w(\tau_g)$.
+\textbf{(c)} By Jensen's inequality for the concave logarithm, $-\log\sum_g\pi'_g/w(\tau_g)\le\sum_g\pi'_g\log w(\tau_g)$, and $\log w(\tau_g)\le0$ because $w$ is a probability.
+\end{proof}
+The criterion is therefore a mixture log likelihood plus a template-prior term counted once per sequence. That term grows linearly in $S$ and penalises templates with low prior probability, which favours coarse and duplicated templates when the sequences do not separate them; $\mathcal F$ is not a posterior over templates, and its maximisers need not be unique.

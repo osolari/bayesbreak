@@ -1,0 +1,8 @@
+% T3. Shared statement (paper Section 6.1, book Chapter 10).
+\begin{corollary}[One-sided block errors]
+\label{cor:one-sided-errors}
+If $0\le\ell_{ij}-\widehat\ell_{ij}\le\varepsilon$ on every admissible block, as for a certified lower bound such as the Jaakkola--Jordan bound, then $\log L_{k,n}-k\varepsilon\le\log\widehat L_{k,n}\le\log L_{k,n}$, count log-odds move by at most $\max(k,k')\varepsilon$, and fixed-$k$ ordered-boundary log-odds by at most $k\varepsilon$.
+\end{corollary}
+\begin{proof}
+Every $k$-block path weight is multiplied by a factor in $[e^{-k\varepsilon},1]$, which gives the sandwich for $L_{k,n}$. A difference of two quantities that each lie in $[-k\varepsilon,0]$ and $[-k'\varepsilon,0]$ lies in $[-k\varepsilon,k'\varepsilon]$, so its absolute value is at most $\max(k,k')\varepsilon$; the ordered-boundary statement is the case $k=k'$.
+\end{proof}

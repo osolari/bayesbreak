@@ -1,6 +1,6 @@
 \chapter[Limitations and failure modes]{Limitations and failure modes}
 \label{ch:failures}
-\chapterpromise{Conditions under which the factorized partition model, segment distribution, numerical approximation, hierarchical assumptions, prediction rule, or empirical comparison is not valid.}
+\chapterpromise{Conditions under which the factorised partition model, segment distribution, numerical approximation, hierarchical assumptions, prediction rule, or empirical comparison is not valid.}
 
 \label{sec:limitations}
 
@@ -54,12 +54,7 @@ fixed segmentwise error can have a larger effect for large $k$. If the numerical
 establish this condition, the dynamic program returns the exact posterior for the approximate score
 array but no error bound relative to the intended posterior.
 
-In the archived comparison, the maximum absolute discrepancy for expectation propagation was
-approximately $14.5$ relative to the quadrature reference on the examined segment set. This is not
-a small-error setting. The associated boundary score is descriptive and does not verify the
-stability theorem. A scientifically interpretable nonconjugate analysis should compare numerical
-methods on the same admissible segments, examine convergence and tail behavior, and use a more
-accurate calculation when the discrepancy is too large for the desired posterior comparison.
+An earlier version of the logistic-normal comparison reported expectation-propagation errors of up to 30 nats; the cause was a site normaliser that omitted the mean terms, not a property of the method. After the correction (Section~\ref{sec:e06}), every approximation fell below the quadrature reference, corrected expectation propagation was the most accurate, and the certificate of Proposition~\ref{prop:error-certificate} held in every tested sequence. The lesson is general: a numerical block score is part of the model, its implementation must be checked against an independent reference on the admissible blocks, and the certificate turns such a check into a bound on posterior odds.
 
 \section{Hierarchical assumptions}
 \paragraph{Common changepoints across sequences.}
@@ -73,11 +68,11 @@ satisfy that condition as the number of sequences increases.
 \paragraph{Latent-group non-uniqueness.}
 The finite latent-group criterion is invariant under permutation of the group labels and may have
 duplicate or collapsed templates. Multiple restarts do not prove that a global maximum has been
-found. Because the sequence-template scores are not assumed to be normalized component densities,
+found. Because the sequence-template scores are not assumed to be normalised component densities,
 finite-mixture identifiability theorems do not apply. The archived implementation must also be
 corrected so that restart ranking uses the final value in each objective sequence.
 
-\paragraph{Posterior summaries versus joint optimization.}
+\paragraph{Posterior summaries versus joint optimisation.}
 Marginal changepoint probabilities and the joint MAP partition are different summaries. Selecting
 the marginal mode for each ordered changepoint coordinate need not yield a valid or jointly most
 probable partition. Applications should report the posterior quantities relevant to the decision
@@ -94,15 +89,14 @@ methylation calculation excluded from predictive conclusions.
 Tolerance-based boundary $F_1$ depends on the tolerance and matching rule. When \BayesBreak MAP
 boundaries are used as the reference, a comparator score measures agreement with \BayesBreak, not
 accuracy against independent truth. A location error is undefined when no pair is matched and is
-reported as \NA. The four real-data analyses do not contain independent changepoint annotations,
-so their fitted red lines cannot be interpreted as verified geological, genomic, or financial
-events.
+reported as \NA. The three real-data analyses do not contain independent changepoint annotations,
+so their fitted boundaries cannot be interpreted as verified geological or genomic events.
 
 \paragraph{Incompatible comparator coordinates.}
-The array-CGH comparator flattened a $43\times2215$ fitted matrix to 95,245 values while the
+An earlier array-CGH comparison flattened a $43\times2215$ fitted matrix to 95,245 values while the
 reference changepoints remained on the 2,215-probe axis. Those objects do not define a common
-matching problem. The executed values remain recorded, but they are excluded from comparator
-conclusions.
+matching problem, and that comparison was discarded; the comparison of Chapter~\ref{ch:realdata}
+scores one subject on its own probe axis.
 
 \section{Choice of analysis}
 \begin{enumerate}[label=(\arabic*),leftmargin=2.3em]
@@ -116,22 +110,18 @@ Chapter~\ref{ch:shared}; examine sensitivity to sequence dependence and violatio
 structure.
 \item For observed groups, fit the shared-changepoint model within each group. For unobserved
 groups, use the finite latent-group criterion of Chapter~\ref{ch:templates} and interpret its
-allocations and templates according to that criterion, without importing normalized-mixture
+allocations and templates according to that criterion, without importing normalised-mixture
 claims.
 \item For prediction, use the posterior predictive distribution of the fitted observation family
 and state whether conditioning is on a selected partition or averaged over partition uncertainty.
 \end{enumerate}
 
 \section{Empirical coverage}
-The synthetic studies and four real-data fits demonstrate the calculations under their archived
-settings. They do not provide a complete fairness-controlled comparison with all relevant
-frequentist and Bayesian methods, broad repeated uncertainty intervals, comprehensive
-misspecification studies, or large-$n$ scaling. Those studies remain necessary before making broad
-comparative or robustness claims.
+The synthetic studies and the three real-data analyses check the calculations under their declared designs. They do not provide a fairness-controlled comparison with every relevant frequentist and Bayesian method (the other methods were run with one declared setting each), external accuracy on real data, or a complete map of misspecification. Broad comparative or robustness claims need those studies.
 
 \begin{figure}[H]
 \centering
-\resizebox{0.96\textwidth}{!}{\input{shared/figures/tikz/workflows/scope_and_failure_map.tex}}
+\adjustbox{max width=\textwidth}{\input{shared/figures/tikz/workflows/scope_and_failure_map.tex}}
 \caption[Scope and failure modes]{Scope of the exact partition calculation. Unsupported candidate
 sets, nonlocal dependence, misspecified segment distributions, uncontrolled numerical scores,
 undefined extrapolation, and incompatible comparator axes require a revised model or analysis.}

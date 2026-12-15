@@ -1,6 +1,6 @@
 \chapter{Formal setup, notation, and model specification}
 \label{ch:formal}
-\chapterpromise{Ordered segmentation, exposure-aware local likelihoods, posterior targets, and the exact factorization required by the partition dynamic program.}
+\chapterpromise{Ordered segmentation, exposure-aware local likelihoods, posterior targets, and the exact factorisation required by the partition dynamic program.}
 
 \section{Notation and symbols}
 \label{sec:notation}
@@ -16,9 +16,9 @@ $\Delta_x(i,j):=u_j-u_i$. On a regular index grid set $u_i=i$; for interval data
 $u_i$ are the observed interval endpoints. Point observations without meaningful physical interval
 endpoints use the index-uniform prior or provide an external left endpoint $u_0$.
 
-\paragraph{Conjugate-prior normalization convention.}
+\paragraph{Conjugate-prior normalisation convention.}
 For exponential-family blocks we use the following (Diaconis--Ylvisaker) convention for the
-conjugate prior normalizer. For hyperparameters $(\alpha,\beta)$,
+conjugate prior normaliser. For hyperparameters $(\alpha,\beta)$,
 \begin{equation}
 \begin{aligned}
 p(\theta\mid \alpha,\beta)
@@ -52,7 +52,7 @@ $(i,j]$ & Candidate block $\{i+1,\dots,j\}$. \\
 $S(y,d)$, $E(d)$, $\eta(\theta)$, $A(\theta)$, $h(y,d)$ & Family-specific statistic contribution, exposure multiplier, natural-parameter map, log-partition function, and base measure for the chosen exponential-family block model. \\
 $m_\star(\theta)=m(\theta;d_\star)$ & Declared segment functional on the reporting scale, evaluated at a fixed reference descriptor $d_\star$ when the observation mean depends on exposure or trial structure. Examples include a Gaussian mean, a Poisson rate at unit exposure, and a Binomial success probability. \\
 \midrule
-$(\alpha,\beta)$ & Conjugate hyperparameters with normalizer $Z(\alpha,\beta)$ defined in \eqref{eq:Zconvention}. \\
+$(\alpha,\beta)$ & Conjugate hyperparameters with normaliser $Z(\alpha,\beta)$ defined in \eqref{eq:Zconvention}. \\
 $(\alpha_0,\beta_0)$ & Prior hyperparameters before observing block data. \\
 \midrule
 $S_{ij}$ & Block statistic sum $\sum_{t=i+1}^j a_t S(y_t,d_t)$. \\
@@ -64,7 +64,7 @@ $\widetilde A^{(r)}_{ij}$ & Prior-adjusted block quantity $A^{(r)}_{ij}\gamma_x(
 \midrule
 $L_{k,j}$ & Prefix evidence for $y_{1:j}$ with exactly $k$ segments. \\
 $R_{k,i}$ & Suffix evidence for $y_{i+1:n}$ with exactly $k$ segments. \\
-$C_k$ & Normalizer of $p(t\mid k)$ under a segment-factorized partition prior. \\
+$C_k$ & Normaliser of $p(t\mid k)$ under a segment-factorised partition prior. \\
 $p(k\mid y)$ & Posterior over segment counts. \\
 $p(t_p=h\mid y,k)$ & Marginal posterior of the $p$th boundary given $k$. \\
 $p(b_i=1\mid y,k)$ & Boundary-event marginal at interior index $i$, equal to $\sum_{p=1}^{k-1} p(t_p=i\mid y,k)$. This is the calibration target in Section~\ref{sec:experiments}. \\
@@ -115,9 +115,9 @@ set $\{1,\dots,k_{\max}\}$ is finite. Structural admissibility of a candidate bl
 before observing the response values by the candidate grid, declared segment-length restrictions,
 and prior support. Every structurally admissible block has finite nonnegative block evidence; a zero
 evidence contributes zero to the likelihood-weighted partition sum but does not change the prior
-support or its normalizer $C_k$. Structurally excluded blocks have local prior factor zero and are
+support or its normaliser $C_k$. Structurally excluded blocks have local prior factor zero and are
 stored with log-score $-\infty$. Segment parameters are conditionally independent across blocks
-given a segmentation, and the conditional partition prior factorizes over segments as in
+given a segmentation, and the conditional partition prior factorises over segments as in
 Assumption~\ref{ass:factorizing-prior}. For approximate non-conjugate blocks, the same statement
 applies to the supplied approximate score array, while comparison with the exact non-conjugate model
 requires the additional error hypothesis of Assumption~\ref{ass:uniform-block-error}.
@@ -151,12 +151,12 @@ those boundary vectors for which every block satisfies the declared grid and len
 and has positive local prior factor $\gamma_x(t_{q-1},t_q)$. Conditional on the design and model
 specification, this set is fixed independently of the observed response values and of
 $A^{(0)}_{ij}$. A structurally admissible partition may have zero likelihood for the observed data;
-it then contributes zero to the posterior partition sum, while the prior normalizer $C_k$ continues
+it then contributes zero to the posterior partition sum, while the prior normaliser $C_k$ continues
 to sum over the full structural support.
 \end{definition}
 
 The corresponding segment parameter is denoted $\theta_q\in\Theta$. Conditionally on
-$(k,t,\theta_{1:k})$, observations factorize across blocks:
+$(k,t,\theta_{1:k})$, observations factorise across blocks:
 \begin{equation}
 p(y_{1:n}\mid k,t,\theta_{1:k})
 = \prod_{q=1}^k \prod_{i\in I_q(t)} p(y_i\mid \theta_q, w_i),
@@ -186,7 +186,7 @@ DP.
 For a boundary vector $t\in\mathcal{T}_{k,n}$, define the interior boundary indicator
 $b_i(t):=\sum_{p=1}^{k-1}\mathbf{1}\{t_p=i\}$ for $i=1,\dots,n-1$. Because the boundaries are
 strictly ordered, $b_i(t)\in\{0,1\}$. For fixed $k$, the Bayes regression curve at index $i$ is
-the posterior mean of the observation-scale segment mean covering $i$ after marginalizing over
+the posterior mean of the observation-scale segment mean covering $i$ after marginalising over
 $t\in\mathcal{T}^{+}_{k,n}$ and over segment parameters. The exported segmentation estimator is a
 deterministic boundary vector, usually the joint MAP vector $\widehat t^{\mathrm{MAP}}(k)$, paired
 with segment-level posterior summaries for downstream prediction. These two objects need not
@@ -214,8 +214,8 @@ The inferential targets are:
     \(\widehat t^{\mathrm{MAP}}(k)\in\arg\max_t p(t\mid y,k)\)
     differs from the vector of marginal boundary modes
     \(\arg\max_h p(t_p=h\mid y,k)\)
-    and is recovered by max-sum DP. The prior on $k$ and the normalizer $\log C_k$ enter the
-    objective only when also optimizing over $k$.
+    and is recovered by max-sum DP. The prior on $k$ and the normaliser $\log C_k$ enter the
+    objective only when also optimising over $k$.
 \end{enumerate}
 
 The three posterior summaries entering downstream analysis are isolated as labelled objects so
@@ -258,7 +258,7 @@ BayesBreak treats three progressively richer settings.
 A shared-boundary replicate model has one boundary vector $t$ and subject-specific segment
 parameters $\theta^{(s)}_{1:k}$. A known-group model has observed labels $z_s$ and one boundary
 vector $t^{(g)}$ per group. A latent-template model has unobserved labels $z_s$ and a finite set of
-templates $\tau_g=(k_g,t^{(g)})$ optimized under the finite latent-group criterion of
+templates $\tau_g=(k_g,t^{(g)})$ optimised under the finite latent-group criterion of
 Section~\ref{sec:latent-em}. These three classes preserve the block-evidence interface; fully
 Bayesian averaging over both unknown labels and all group segmentations is a different target and
 is not claimed for the score-template model.
@@ -286,10 +286,10 @@ and across subjects given $t^{(g)}$.
 Group labels are unknown. A fully Bayesian formulation averages over both
 assignments and group-specific segmentations. BayesBreak adopts a tractable
 \emph{template-mixture} formulation: each group is associated with a single latent boundary
-template $\tau_g=(k_g,t^{(g)})$, and coordinate ascent alternates between soft assignments (normalized auxiliary weights for the current
+template $\tau_g=(k_g,t^{(g)})$, and coordinate ascent alternates between soft assignments (normalised auxiliary weights for the current
 templates) and exact responsibility-weighted max-sum DP updates of those templates. The
 finite latent-group criterion is non-decreasing under the exact alternating updates
-(Theorem~\ref{thm:em-monotone}); this is a finite-template optimization model rather than exact Bayesian
+(Theorem~\ref{thm:em-monotone}); this is a finite-template optimisation model rather than exact Bayesian
 averaging over latent-group segmentations.
 
 \subsection{Computational scope}
@@ -352,12 +352,12 @@ Binomial, trials $m$ & $y$ & $m$ & log-partition is multiplied by the trial coun
 Unweighted point observation & $T(y)$ & $1$ & $d$ is empty and $a=1$\\
 \bottomrule
 \end{tabularx}
-\caption{Valid specializations of the exposure-aware segment likelihood. Optional $a_t$ is a separate likelihood-power weight.}
+\caption{Valid specialisations of the exposure-aware segment likelihood. Optional $a_t$ is a separate likelihood-power weight.}
 \label{tab:exposure-model}
 \end{table}
 
-\section{Ordered partitions and factorized priors}
-\begin{assumption}[Factorizing ordered-partition prior]
+\section{Ordered partitions and factorised priors}
+\begin{assumption}[Factorising ordered-partition prior]
 \label{ass:factorizing-prior}
 For fixed $k$ and candidate-boundary coordinates $x$, the prior on
 $t=(0=t_0<\cdots<t_k=n)$ has the form
@@ -371,7 +371,7 @@ where $c_x(i,j)\ge0$ is a segment cohesion and $h_x(j)\ge0$ is an interior-bound
 The terminal endpoint $n$ receives no hazard factor. Define
 $\gamma_x(i,j)=c_x(i,j)h_x(j)^{\mathbf1\{j<n\}}$.
 \end{assumption}
-The normalizer is
+The normaliser is
 \begin{equation}
  C_k(x)=\sum_{t\in\mathcal T^+_{k,n}}
  \prod_{q=1}^{k}c_x(t_{q-1},t_q)\prod_{q<k}h_x(t_q),
@@ -382,5 +382,5 @@ and the prior-adjusted local arrays are
  \widetilde A^{(r)}_{ij}=A^{(r)}_{ij}\gamma_x(i,j).
 \label{eq:Atilde-setup}
 \end{equation}
-This factorization subsumes an index-uniform prior, a length cohesion, a local boundary-intensity
+This factorisation subsumes an index-uniform prior, a length cohesion, a local boundary-intensity
 model, or their product without confusing their interpretations.

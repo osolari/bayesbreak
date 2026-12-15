@@ -1,33 +1,33 @@
 \section{Limitations and scope}
 \label{sec:limitations}
 
-The partition recursions are exact for the stated offline, contiguous, locally factorized segmentation model when each segment marginal likelihood is exact or bounded. The following conditions define the scope of the method and the empirical conclusions.
+The recursions are exact for the stated offline, contiguous and locally factorised segmentation model when every block score is exact; with approximate scores they are exact for the supplied table, and Section~\ref{sec:approx-predict} states what can then be said about the intended posterior. The following conditions bound the method and the empirical conclusions.
 
-\paragraph{Computational regime.}
-The exact dynamic program has worst-case cost $\Theta(k_{\max}n^2)$ and is designed for offline analysis of complete sequences. For sequences where $n$ or $k_{\max}$ prohibit full computation, a restricted candidate set, a pruning rule with its own correctness analysis, or an approximate calculation can be used; the finite-range timing results in Section~\ref{sec:results} characterize this implementation over the measured range and do not alter the asymptotic bound.
+\paragraph{Computation.}
+The dynamic program costs $\Theta(k_{\max}n^2)$ arithmetic and stores $(n+1)\times(n+1)$ block tables, so memory, not time, limits the sequence length: one table of double-precision scores occupies $8(n+1)^2$ bytes, about 34 MB at $n=2048$, families with second moments store three, and the measured peak allocation of a Gaussian fit was $\EtenVMem$ MB at $n=2048$ and $\EtenVBigMem$ MB at $n=\EtenVBigN$ (Section~\ref{sec:e10}). Pooled models add the tables of all sequences into one while fitting. Longer sequences need a restricted candidate set, a pruning rule with its own correctness argument, or a banded maximum segment length. The timings of Section~\ref{sec:e10} describe the tested implementations over the measured range.
 
-\paragraph{Candidate changepoints and dependence across segments.}
-Only changepoints in the candidate set are recoverable. Nonlocal segment interactions and priors that cannot be expressed by local transition factors fall outside the dynamic program derived here. Some forms of dependence can be incorporated through an enlarged state space, but this requires a separate recursion and analysis.
+\paragraph{Candidate set and dependence.}
+Only boundaries in the candidate set can be recovered. Dependence between segment parameters, and priors that do not factor over segments, fall outside these recursions; some such models can be handled with an enlarged state space, which requires its own recursion and analysis.
 
-\paragraph{Observation-model scope.}
-Posterior conclusions are conditional on the chosen segment model, descriptor semantics, hyperparameters, and within-segment independence. The method does not itself select the appropriate observation family; that choice should be made on scientific grounds before fitting. The array-CGH analysis uses per-probe precision weights derived from rolling median absolute deviation, treated as known inverse-variance scale factors rather than likelihood power weights; comparison to platform-calibrated or uniform-precision specifications remains a natural extension.
+\paragraph{Observation model and hyperparameters.}
+Posterior conclusions are conditional on the observation model, its descriptors and its hyperparameters. When the model is too narrow for the data, the posterior explains the excess variation with additional segments (Section~\ref{sec:e07}); on the real data, models without within-segment overdispersion placed many segments of one or two observations, and the beta-binomial model of the methylation counts gave $\EnineXMethBbKmap$ segments where the Binomial model gave $\EnineXMethBinKmap$ (Section~\ref{sec:e09}). Hyperparameters set by empirical Bayes are estimated from the data being segmented, and their uncertainty is not propagated. Models with different observation models should be compared by held-out prediction on identical splits rather than by their evidence.
 
-\paragraph{Prior sensitivity.}
-Posterior distributions over segment count and changepoint location can be sensitive to $p(k)$, $c_u(i,j)$, and $h_u(j)$, particularly with irregularly spaced observations. Sensitivity analyses over prior parameters should be reported alongside primary results.
+\paragraph{Priors.}
+The count prior dominates the segment count when the data are weakly informative (Section~\ref{sec:e01}), and design-aware priors change boundary probabilities at large gaps by construction (Section~\ref{sec:e03}). Evidence ratios between normalised partition priors are Bayes factors (Proposition~\ref{prop:bayes-factor-priors}); ratios between an unnormalised and a normalised prior are not. Analyses should report the sensitivity of $p(k\mid y)$ and of the boundary probabilities to the priors used.
 
-\paragraph{Nonconjugate approximation.}
-Theorem~\ref{thm:stability-paper} provides posterior-odds perturbation bounds conditional on a uniform bound $\varepsilon$ on the block log-score error over all reachable segments. A numerical method that establishes this bound yields an error-controlled approximation; one that does not yields an exact dynamic-programming calculation for its approximate score matrix. Among the methods evaluated in Section~\ref{sec:results}, the Laplace approximation achieved a maximum absolute block-score error of $0.038$ across all tested cells, establishing practical control in those settings. Expectation propagation did not satisfy the bound and should not be used for applications requiring certified posterior accuracy.
+\paragraph{Approximate block scores.}
+The bounds of Section~\ref{sec:approx-predict} require block-level error bounds. In Section~\ref{sec:e06} every approximation fell below the quadrature reference, the Jaakkola--Jordan value is a certified lower bound, and the certificate held in every tested sequence, but these are verifications against a reference in the declared cells. Without a reference or a rigorous two-sided bound for each block, an approximate dynamic program is exact for its own scores only.
 
-\paragraph{Latent-group non-uniqueness.}
-The finite latent-group criterion is invariant to label permutation and may admit duplicate or collapsed templates under weak separation. Multiple restarts mitigate but do not eliminate local optima. All reported trajectories were monotone, and all restarts were valid; results should be interpreted as finite-sample evidence for the algorithm's behavior in the declared simulation cells, not as identifiability guarantees for the generative mixture.
+\paragraph{Latent templates.}
+The template criterion is not a posterior: it equals a mixture log likelihood plus a template-prior term counted once per sequence (Proposition~\ref{prop:score-mixture}). Its maximisers need not be unique, labels are not identified, templates collapse when the groups are weakly separated, and restarts reduce but do not remove local optima (Section~\ref{sec:e05}).
 
-\paragraph{Shared-changepoint assumptions.}
-Exact pooling requires aligned candidate coordinates and conditional sequence independence given the common partition. When sequences have genuinely sequence-specific changepoints or are otherwise dependent, a common-partition model may be inappropriate; the experimental results show that pooling correctly degrades rather than silently producing invalid boundaries under declared misspecification.
+\paragraph{Shared changepoints.}
+Exact pooling assumes a common partition and conditionally independent sequences. When some sequences change elsewhere, the pooled partition approaches the union of the sequences' boundaries rather than a compromise between them (Sections~\ref{sec:e04} and~\ref{sec:e09}), so the common-partition model should be checked against known-group or separate fits before its boundaries are read as shared.
 
-\paragraph{Posterior prediction.}
-The observation family and coordinate support are constitutive parts of the predictive model. Prediction outside the fitted coordinate range requires an explicit extrapolation model. The predictive score for held-out observations must use the same observation family as the fitted model; substituting a different distribution produces a finite but invalid score.
+\paragraph{Prediction.}
+The observation family and the coordinate support are part of the predictive model, and prediction outside the support requires a declared extrapolation rule. A predictive that conditions on one exported partition undercovers held-out windows that contain a change (Section~\ref{sec:e08}); averaging over partitions spreads a change over the window and may reduce this undercoverage, which was not tested.
 
-\paragraph{Evaluation of changepoint accuracy.}
-Boundary $\mathrm{F_1}$ depends on the tolerance and matching rule. Agreement with the joint-MAP boundary set is not accuracy against independently annotated truth. The real-data case studies do not have externally verified boundary annotations; the reported boundaries are posterior summaries of the fitted model, not causal attributions to geological, genomic, or financial events.
+\paragraph{Accuracy on real data.}
+Boundary F1 depends on the tolerance and the matching rule, and agreement with the joint-MAP boundaries of another method is not accuracy. The real-data sets have no independently annotated boundaries, the CGH analysis uses probe indices rather than genomic coordinates, and the other methods were run with one declared setting each on unweighted data, so the comparison describes agreement under those settings, not the best each method can do. The reported boundaries are posterior summaries of the fitted models, not geological or genomic findings.
 
-\BayesBreak is a generalized hierarchical Bayesian method for offline segmentation of ordered data under locally factorized segment models; it is not a universal changepoint procedure. Online detection, changes in slope or curvature, reversible-jump posterior simulation, and segmentation of unordered or graph-structured data require different models or additional theory \citep{adamsmackay2007bocpd,ruggieri2014bcpvs,green1995rjMCMC,fearnhead2006exact}.
+\BayesBreak is a method for offline segmentation of ordered data under locally factorised segment models; it is not a universal changepoint procedure. Online detection, changes in slope or curvature, reversible-jump posterior simulation and segmentation of unordered or graph-structured data require different models or additional theory \citep{adamsmackay2007bocpd,ruggieri2014bcpvs,green1995rjMCMC,fearnhead2006exact}.

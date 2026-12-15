@@ -56,7 +56,7 @@ finite and strictly positive on the pooled support.
 
 \begin{theorem}[Exact pooling of block evidences]
 \label{thm:multisubject}
-Under Assumption~\ref{ass:cond-indep-subjects}, the pooled block evidence for $(i,j]$ factorizes as
+Under Assumption~\ref{ass:cond-indep-subjects}, the pooled block evidence for $(i,j]$ factorises as
 \[
 A^{(0)}_{ij,\mathrm{pool}}
  = \prod_{s=1}^S
@@ -112,7 +112,8 @@ shared-boundary model. Assume subjects are independent, the prior satisfies $p(t
 every $t\ne t^\star$:
 \begin{enumerate}[label=(\roman*)]
 \item $\mathbb E|\log M_s(t^\star)-\log M_s(t)|<\infty$;
-\item a strong law holds for the centered log-score differences; and
+\item the differences $D_s(t)=\log M_s(t^\star)-\log M_s(t)$ are independent across $s$ with
+$\sum_s\operatorname{Var}D_s(t)/s^2<\infty$, which holds when $\sup_s\operatorname{Var}D_s(t)<\infty$; and
 \item $\liminf_{S\to\infty}S^{-1}\sum_{s=1}^S
 \mathbb E[\log M_s(t^\star)-\log M_s(t)]=\delta_t>0$.
 \end{enumerate}
@@ -126,23 +127,26 @@ For any $t\ne t^\star$, the posterior ratio is
  =\frac{p(t)}{p(t^\star)}
  \exp\left\{-\sum_{s=1}^S\bigl[\log M_s(t^\star)-\log M_s(t)\bigr]\right\}.
 \]
-By the strong-law assumption and the positive limiting average expectation gap, the normalized sum
-in brackets has positive liminf $\delta_t$ almost surely. Hence the ratio converges to zero
+Kolmogorov's strong law for independent variables with $\sum_s\operatorname{Var}D_s(t)/s^2<\infty$
+makes $S^{-1}\sum_s[D_s(t)-\mathbb ED_s(t)]\to0$ almost surely, and with the positive limiting
+average expectation gap the normalised sum in brackets has liminf at least $\delta_t>0$ almost surely. Hence the ratio converges to zero
 exponentially on the $S$ scale. Because $\mathcal T$ is finite, summing these ratios over all wrong
-candidates still converges to zero. Normalization gives posterior concentration at $t^\star$; the
+candidates still converges to zero. Normalisation gives posterior concentration at $t^\star$; the
 MAP conclusion follows because all wrong posterior ratios are eventually below one.
 \end{proof}
 
 \begin{remark}[Why one informative subject is insufficient]
 A single fixed informative subject does not imply a positive \emph{average} score gap as the number
 of subjects grows. The theorem requires information to accumulate through a positive limiting
-average gap; this repairs the earlier asymptotic statement without altering exact finite-sample
-pooling.
+average gap. When subject $s$ is generated from the integrated law $P^{(s)}_{t^\star}$ of the
+shared-boundary model, $\mathbb E\,D_s(t)=\mathrm{KL}(P^{(s)}_{t^\star}\,\|\,P^{(s)}_t)$, so
+$\delta_t$ is a limiting average Kullback--Leibler divergence between integrated laws; for Gaussian
+blocks with bounded precisions the variance condition (ii) also holds.
 \end{remark}
 
 \begin{figure}[H]
 \centering
-\resizebox{0.96\textwidth}{!}{\input{shared/figures/tikz/models/shared_boundary_plate.tex}}
-\caption{Conditional independence across subjects converts each pooled block score into a product of subject-level block evidences, or a sum in log space.}
+\adjustbox{max width=\textwidth}{\input{shared/figures/tikz/models/hierarchy_ladder.tex}}
+\caption{From one sequence to latent groups. Shaded nodes are observed; plates repeat over observations, segments, sequences and groups. Models (a)--(c) receive exact posteriors from the block scores named beneath them; the template criterion of (d) is ascended exactly but is not a posterior.}
 \label{fig:shared-plate}
 \end{figure}

@@ -1,0 +1,6 @@
+\begin{figure}[!htbp]
+  \centering
+  \input{shared/figures/tikz/workflows/prediction_protocol.tex}
+  \caption[Held-out prediction]{Held-out prediction. Interior blocks are removed (open circles) with both ends of the sequence kept, so every held-out coordinate lies in the fitted support. The model is fitted to the remaining coordinates, a partition is exported, held-out points are assigned to segments by a declared rule, and each family's posterior predictive is scored; models are compared by paired differences over identical splits.}
+  \label{fig:prediction-protocol}
+\end{figure}

@@ -1,0 +1,21 @@
+{
+  "figure": "fig_welllog",
+  "data_file": "docs/manuscripts/bayesbreak-paper/shared/figures/data/fig_welllog.json",
+  "data_sha256": "53562ef4a6d835e07b795e5a4fac3f5ab5510c3554d41f55a7491ab257a2919d",
+  "provenance": {
+    "artifacts": [
+      "data/raw",
+      "results/supplemental/E09-X/3c1e9a3a64c92053/cells"
+    ],
+    "files": {
+      "data/raw/well_log.txt": "cd2a1be7dd895e92e28f00cc522d8c2721b67208ecb6ef942547b797d6dccb7a",
+      "results/supplemental/E09-X/3c1e9a3a64c92053/cells/WL-G.npz": "6b49c67d0f2f106d090c7fea16ee91ee92f1506bf784b1e24aea51393820b3f4",
+      "results/supplemental/E09-X/3c1e9a3a64c92053/cells/WL-NIG.npz": "7ac6be60feefa5be9f7bc00f9ff58513e60785db0b7e29dae07584d9583e319d"
+    },
+    "generator": "scripts/figures/extract.py"
+  },
+  "renderer": "scripts/figures/render.py",
+  "outputs": {
+    "fig_welllog.pdf": "e905cb246015230db5ff3d7b5b23c0ef131e8a76712ff4adbd71ce22a02a8b93"
+  }
+}

@@ -1,0 +1,37 @@
+% S6. Finite-template score clustering: the MM cycle (replaces latent_group_templates).
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \tikzset{mm/.style={text width=3.9cm, font=\footnotesize, align=center, minimum height=1.35cm}}
+  % ---------------- the cycle ----------------
+  \node[sblockplain, mm] (cur) at (2.25,3.5) {current weights $\pi$ and\\ templates $\tau_1,\ldots,\tau_G$};
+  \node[sblock, mm] (resp) at (7.45,3.5) {responsibilities\\ $r_{sg}\propto\pi_g\,S_s(\tau_g)$};
+  \node[sblock, mm] (loc) at (7.45,0.85) {$n_g=\sum_sr_{sg}$,\enspace $\pi_g=n_g/S$;\\ block scores $\sum_sr_{sg}\log A^{(0,s)}_{ij}$\\ $+\,n_g\log\gamma_u(i,j)$};
+  \node[sblockstrong, mm] (ms) at (2.25,0.85) {exact max-sum per group;\\ counts compared with\\ offset $n_g\{\log p(k)-\log C_k\}$};
+  \draw[sarrow] (cur) -- node[below, font=\scriptsize] {tight $\mathcal Q$} (resp);
+  \draw[sarrow] (resp) -- (loc);
+  \draw[sarrow] (loc) -- (ms);
+  \draw[sarrow] (ms) -- node[left, font=\scriptsize, align=right] {$\mathcal F$ does not\\ decrease} (cur);
+
+  % ---------------- minoriser sketch ----------------
+  % F(x) = 1.8 - 0.15 (x - 3.2)^2; Q(x) = F(x0) + F'(x0)(x - x0) - 0.3 (x - x0)^2 <= F(x), x0 = 1.
+  \begin{scope}[shift={(10.2,1.0)}, x=0.95cm, y=1.05cm]
+    \draw[black!55, line width=0.4pt] (0,0) -- (5.2,0);
+    \node[font=\scriptsize, anchor=north] at (4.85,-0.02) {$(\pi,\tau)$};
+    \draw[black, line width=0.9pt, domain=0.15:5.0, samples=60] plot (\x, {1.8-0.15*(\x-3.2)^2});
+    \node[font=\footnotesize, anchor=south west] at (4.7,{1.8-0.15*(4.7-3.2)^2}) {$\mathcal F$};
+    \draw[bbSteel, line width=0.9pt, domain=0.15:3.75, samples=60] plot (\x, {1.074+0.66*(\x-1)-0.3*(\x-1)^2});
+    \node[font=\footnotesize, text=bbSteel, anchor=west] at (3.75,{1.074+0.66*2.75-0.3*2.75^2}) {$\mathcal Q$};
+    \draw[sguide] (1,0) -- (1,1.074);
+    \draw[sguide] (2.1,0) -- (2.1,1.6185);
+    \fill[black] (1,1.074) circle (1.5pt);
+    \fill[bbSteel] (2.1,1.437) circle (1.5pt);
+    \fill[black] (2.1,1.6185) circle (1.5pt);
+    \node[font=\scriptsize, anchor=north] at (1,-0.02) {old};
+    \node[font=\scriptsize, anchor=north] at (2.1,-0.02) {new};
+    \node[font=\scriptsize, anchor=south, align=center] at (2.6,2.0)
+      {$\mathcal F_{\rm new}\ge\mathcal Q_{\rm new}\ge\mathcal Q_{\rm old}=\mathcal F_{\rm old}$};
+  \end{scope}
+
+  % ---------------- T1 identity ----------------
+  \node[sblockgold, text width=14.9cm, font=\footnotesize, anchor=north west, align=flush left] at (0.05,-0.3)
+    {Proposition~\ref*{prop:score-mixture}:\enspace $\mathcal F(\pi,\tau)=\ell_{\rm mix}(\pi',\tau)-S\log\sum_g\pi'_g/w(\tau_g)$, with $\pi'_g\propto\pi_gw(\tau_g)$ and $w(\tau)$ the prior probability of template $\tau$. The criterion is a mixture log likelihood plus a template-prior term counted once per sequence; it is not a posterior over templates.};
+\end{tikzpicture}

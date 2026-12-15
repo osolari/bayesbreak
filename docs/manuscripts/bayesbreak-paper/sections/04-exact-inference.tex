@@ -2,9 +2,9 @@
 \label{sec:exact-inference}
 
 Once the prior-adjusted block array
-$\widetilde A^{(r)}_{ij}=A^{(r)}_{ij}\gamma_u(i,j)$ has been constructed, the observation family no longer enters the partition recursions. This section gives the two distinct inference routes used by \BayesBreak: sum-product for posterior quantities and max-sum for a joint maximizing partition.
+$\widetilde A^{(r)}_{ij}=A^{(r)}_{ij}\gamma_u(i,j)$ has been constructed, the observation family no longer enters the partition recursions. This section gives the two distinct inference routes used by \BayesBreak: sum-product for posterior quantities and max-sum for a joint maximising partition (Figure~\ref{fig:block-scores}).
 
-\input{shared/figures/defs/fig_semiring_inference_routes.tex}
+\input{shared/figures/defs/fig_block_scores_engines.tex}
 
 \subsection{Forward and backward partition sums}
 For $k\in\{0,\ldots,k_{\max}\}$ and $j\in\{0,\ldots,n\}$, let $L_{k,j}$ be the integrated score of all $k$-block partitions of the prefix $(0,j]$. Let $R_{k,i}$ be the corresponding score for all $k$-block partitions of the suffix $(i,n]$. Set
@@ -19,7 +19,9 @@ L_{k+1,j}&=\sum_{h=k}^{j-1}L_{k,h}\widetilde A^{(0)}_{h,j},
 R_{k+1,i}&=\sum_{h=i+1}^{n-k}\widetilde A^{(0)}_{i,h}R_{k,h}.
 \label{eq:backward}
 \end{align}
-In implementation, Equations~\eqref{eq:forward}--\eqref{eq:backward} are evaluated in log space using \texttt{logsumexp}.
+In implementation, Equations~\eqref{eq:forward}--\eqref{eq:backward} are evaluated in log space using \texttt{logsumexp}. Figure~\ref{fig:partition-lattice} shows the recursions as sums over monotone paths in a lattice of states $(p,h)$.
+
+\input{shared/figures/defs/fig_partition_lattice.tex}
 
 \begin{theorem}[Partition-sum identities and boundary marginals]
 \label{thm:sum-product}
@@ -46,12 +48,12 @@ Every $(k+1)$-segment partition of $(0,j]$ has exactly one penultimate boundary 
 \textbf{Step 3 (enumerate suffixes).}
 The analogous decomposition by the first segment after $i$ gives Equation~\eqref{eq:backward}. At $i=0$, the suffix enumeration covers precisely the same set of full paths as the prefix enumeration at $j=n$. Hence $R_{k,0}=L_{k,n}$, proving Equation~\eqref{eq:partition-sum}.
 \textbf{Step 4 (fix an ordered boundary).}
-Under the event $t_p=h$, each admissible path is uniquely split into a $p$-segment prefix ending at $h$ and a $(k-p)$-segment suffix beginning there. Multiplication of their total sums gives the unnormalized numerator $L_{p,h}R_{k-p,h}$. The prior factor $C_k^{-1}$ is common to numerator and denominator and cancels, so division by $L_{k,n}$ proves the first boundary identity.
+Under the event $t_p=h$, each admissible path is uniquely split into a $p$-segment prefix ending at $h$ and a $(k-p)$-segment suffix beginning there. Multiplication of their total sums gives the unnormalised numerator $L_{p,h}R_{k-p,h}$. The prior factor $C_k^{-1}$ is common to numerator and denominator and cancels, so division by $L_{k,n}$ proves the first boundary identity.
 \textbf{Step 5 (forget the boundary rank).}
-Within a strictly ordered partition, at most one of the events $\{t_p=h\}$ can occur at a given interior index $h$. They are disjoint as $p$ varies. Their probabilities therefore add, yielding the boundary-event marginal in Equation~\eqref{eq:boundary-marginals}. Normalization over $h$ of each ordered-boundary distribution gives one; summation over $h$ of boundary-event probabilities gives $k-1$.
+Within a strictly ordered partition, at most one of the events $\{t_p=h\}$ can occur at a given interior index $h$. They are disjoint as $p$ varies. Their probabilities therefore add, yielding the boundary-event marginal in Equation~\eqref{eq:boundary-marginals}. Normalisation over $h$ of each ordered-boundary distribution gives one; summation over $h$ of boundary-event probabilities gives $k-1$.
 \end{proof}
 
-Let $p(k)$ be a segment-count prior. Because $C_k(u)$ normalizes Equation~\eqref{eq:partition-prior},
+Let $p(k)$ be a segment-count prior. Because $C_k(u)$ normalises Equation~\eqref{eq:partition-prior},
 \begin{equation}
  p(k\mid y)\propto p(k)\frac{L_{k,n}}{C_k(u)},
  \qquad k=1,\ldots,k_{\max}.
@@ -86,9 +88,11 @@ Fix $s\in\{1,\ldots,n\}$. In every admissible partition there is exactly one seg
 Conditioning on $(i,j]$ occupying position $m$, all earlier segments contribute the prefix sum $L_{m-1,i}$. The covering block contributes $\widetilde A^{(r)}_{ij}$, because its signal functional is raised to the $r$th power before integration. All later segments contribute $R_{k-m,j}$.
 \textbf{Step 3 (sum without duplication).}
 Summing over positions $m$ and blocks $(i,j]$ covering $s$ enumerates each full $k$-segment path once, multiplied by its integrated target contribution. This gives the numerator of the posterior expectation.
-\textbf{Step 4 (normalize).}
+\textbf{Step 4 (normalise).}
 The denominator $L_{k,n}$ is the sum of unweighted path contributions by Theorem~\ref{thm:sum-product}. Division proves Equation~\eqref{eq:bayes-curve}. When $r=2$, subtracting the square of the $r=1$ result yields pointwise posterior variance, with no claim of a simultaneous credible band.
 \end{proof}
+
+\input{shared/theory/window_events.tex}
 
 \subsection{Joint MAP segmentation}
 Define local log scores $\ell_{ij}=\log\widetilde A^{(0)}_{ij}$ and max-sum messages
@@ -98,7 +102,7 @@ M_{k,j}=\max_{h\in\{k-1,\ldots,j-1\}}
 \quad M_{0,0}=0,
 \label{eq:max-sum}
 \end{equation}
-with $M_{0,j}=-\infty$ for $j>0$. Store a deterministic maximizing predecessor $h^\star(k,j)$. Starting at $(k,n)$ and following these predecessors recovers a complete boundary vector.
+with $M_{0,j}=-\infty$ for $j>0$. Store a deterministic maximising predecessor $h^\star(k,j)$. Starting at $(k,n)$ and following these predecessors recovers a complete boundary vector.
 
 \begin{theorem}[Correctness of max-sum backtracking]
 \label{thm:map-correctness-paper}
@@ -116,13 +120,13 @@ For a one-segment prefix $(0,j]$, the only admissible path consists of the block
 \textbf{Step 2 (induction hypothesis).}
 Assume that for each feasible $h$, $M_{k-1,h}$ is the maximum log score among all $(k-1)$-segment partitions ending at $h$.
 \textbf{Step 3 (optimal substructure).}
-Every $k$-segment path ending at $j$ has a unique penultimate endpoint $h\in\{k-1,\ldots,j-1\}$. Its score is the prefix path score plus $\ell_{h,j}$. At any fixed $h$, the best possible prefix is $M_{k-1,h}$ by the hypothesis. Therefore maximizing over $h$ gives exactly Equation~\eqref{eq:max-sum}, the best $k$-segment score.
-\textbf{Step 4 (recover a feasible maximizing path).}
-Each predecessor $h^\star(k,j)$ attains the recurrence maximum and satisfies $h^\star(k,j)<j$. Starting from $(k,n)$ and following these predecessors decreases the endpoint and block count by one each step until $(0,0)$. The resulting ordered boundary vector attains $M_{k,n}$ and maximizes Equation~\eqref{eq:joint-map-objective}. This is conditional on $k$; joint optimization over $k$ also needs the count-prior offset.
+Every $k$-segment path ending at $j$ has a unique penultimate endpoint $h\in\{k-1,\ldots,j-1\}$. Its score is the prefix path score plus $\ell_{h,j}$. At any fixed $h$, the best possible prefix is $M_{k-1,h}$ by the hypothesis. Therefore maximising over $h$ gives exactly Equation~\eqref{eq:max-sum}, the best $k$-segment score.
+\textbf{Step 4 (recover a feasible maximising path).}
+Each predecessor $h^\star(k,j)$ attains the recurrence maximum and satisfies $h^\star(k,j)<j$. Starting from $(k,n)$ and following these predecessors decreases the endpoint and block count by one each step until $(0,0)$. The resulting ordered boundary vector attains $M_{k,n}$ and maximises Equation~\eqref{eq:joint-map-objective}. This is conditional on $k$; joint optimisation over $k$ also needs the count-prior offset.
 \end{proof}
 
 \begin{cautionbox}[Marginal modes are not a joint MAP path]
-The vector formed from $\arg\max_h p(t_p=h\mid y,k)$ for each $p$ optimizes separate marginal decisions. Its entries can be incompatible or can have lower joint posterior probability than another partition. \BayesBreak therefore reports marginal modes as diagnostics and reserves ``joint MAP'' for Theorem~\ref{thm:map-correctness-paper}.
+The vector formed from $\arg\max_h p(t_p=h\mid y,k)$ for each $p$ optimises separate marginal decisions. Its entries can be incompatible or can have lower joint posterior probability than another partition. \BayesBreak therefore reports marginal modes as diagnostics and reserves ``joint MAP'' for Theorem~\ref{thm:map-correctness-paper}.
 \end{cautionbox}
 
 \input{sections/04a-decision-rules.tex}
@@ -143,4 +147,4 @@ At a feasible state $(k,j)$, sum-product or max-sum examines $j-k+1$ predecessor
 If each local score costs $T_{\rm block}$ operations rather than a constant, filling the array costs $\Theta(n^2T_{\rm block})$. Neither sum-product nor max-sum changes its predecessor traversal as a result. These are worst-case accounting statements; finite-range measured timing slopes need not equal the asymptotic exponents.
 \end{proof}
 
-Four numerical identities are checked in every implementation: the normalized segment-count posterior sums to one; forward and backward total evidence agree; conditional boundary-event probabilities sum to $k-1$; and the backtracked path score equals the terminal max-sum score within numerical tolerance. These checks test algebraic implementation rather than empirical model quality.
+Four numerical identities are checked in every implementation: the normalised segment-count posterior sums to one; forward and backward total evidence agree; conditional boundary-event probabilities sum to $k-1$; and the backtracked path score equals the terminal max-sum score within numerical tolerance. These checks test algebraic implementation rather than empirical model quality.

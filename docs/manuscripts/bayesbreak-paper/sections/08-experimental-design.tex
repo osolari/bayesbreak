@@ -1,267 +1,74 @@
 \section{Experimental protocols}
 \label{sec:experimental-design}
 
-This section specifies the data-generating mechanisms, sample sizes,
-comparators, estimands, replication, and primary analyses for each experiment.
-Completed numerical results are reported in Section~\ref{sec:results}.
-The complete configuration, data-source, metric, and reporting specifications are
-maintained with the implementation in the accompanying reproducibility
-protocol; the scientific definitions and primary comparisons are given here.
+This section states, for each study, the data-generating mechanism, sample sizes, comparisons and primary estimands; Section~\ref{sec:results} reports the results. Every design was fixed before its data were generated or its real data were fitted. The complete configurations, seeds and output specifications are kept with the implementation. Figure~\ref{fig:claim-evidence} maps each contribution to the statements and studies that support it.
+
+\input{shared/figures/defs/fig_claim_evidence_map.tex}
 
 \subsection{Common evaluation conventions}
 \label{subsec:evaluation-conventions}
-All simulations use independent datasets as the unit of replication. A
-configuration is fixed before the generating seed is drawn; all methods in a
-configuration receive identical simulated observations and candidate boundaries.
-The default generation scheme uses NumPy \texttt{SeedSequence} with separate
-components for experiment, design cell, and replicate, so new cells do not
-change existing seeds. The primary comparison uses 100 independently generated
-datasets per cell unless otherwise specified below. A five-dataset pilot per
-cell checks feasibility and memory use; pilot results are not included in
-reported performance estimates. Tests of the exact recursions use separate
-non-random exhaustive enumeration and numerical-integration oracles.
+All simulations use independent datasets as the unit of replication. A configuration was fixed before the generating seed was drawn, and all methods in a configuration received identical simulated observations and candidate boundaries. Seeds were generated with NumPy \texttt{SeedSequence}, with separate components for study, design cell and replicate, so that adding a cell does not change existing seeds. Unless stated otherwise, each cell has 100 independently generated datasets. A five-dataset pilot per cell checked feasibility and memory use and is not part of any reported estimate. Tests of the exact recursions use exhaustive enumeration and numerical integration, not random draws.
 
-For boundary evaluation, use a maximum-cardinality one-to-one matching of
-estimated to generating boundaries within tolerance $\tau$. Among matchings
-with maximal cardinality, minimize total displacement. The primary tolerance
-is $\tau=3$ indices; report $\tau\in\{0,1,5\}$ as sensitivity analyses.
-Compute precision, recall, and $F_1$ from the matched pairs, counting unmatched
-estimated and true boundaries in the usual manner. Matched-location error is
-not defined when no boundaries match. The segment-count metrics are
-$\Pr(\widehat k=k^\star)$, $|\widehat k-k^\star|$, and the probability of
-$k=k^\star$ under the count posterior. For signal estimation report mean
-squared error relative to the \emph{generating segment functional}, not across
-families with incompatible response scales.
+Estimated boundaries are matched to generating boundaries by a maximum-cardinality one-to-one matching within a tolerance of $\tau$ indices; among maximal matchings, the one with the least total displacement is used. The primary tolerance is $\tau=3$. Precision, recall and $F_1$ count unmatched estimated and generating boundaries in the usual way. Segment-count metrics are $\Pr(\widehat k=k^\star)$, $|\widehat k-k^\star|$ and the posterior probability of $k=k^\star$. Signal error is the mean squared error against the generating segment functional, and is not compared across families with different response scales.
 
-For posterior probabilities $\widehat p_{ri}=p(b_i=1\mid y^{(r)})$, report
-Brier score, logarithmic score using a prespecified numerical clipping rule,
-and reliability curves with counts per bin. Use ten equal-mass bins as the
-primary diagnostic, separately reporting event prevalence; show equal-width
-bins as a sensitivity analysis. Confidence intervals for simulation metrics
-use the independent sequence as the resampling unit (2,000 stratified
-bootstrap replicates with the resampling seed declared in the protocol).
-Dependent positions from one sequence are not treated as independent
-replicates. Intervals are descriptive across generated datasets, not
-frequentist coverage statements about an individual posterior interval.
+Boundary probabilities $\widehat p_{ri}=p(b_i=1\mid y^{(r)})$ are scored by the Brier score and by reliability curves with counts per bin; ten equal-mass bins are the primary calibration diagnostic, with equal-width bins as a sensitivity analysis. Intervals for simulation metrics are bootstrap intervals that resample the independent datasets of a cell; positions within one sequence are never treated as independent replicates. These intervals describe variation across generated datasets and are not frequentist coverage statements about an individual posterior interval.
 
-For any algorithm fitted to held-out data, hyperparameters and comparator
-penalties are selected on disjoint training/validation sequences or by a
-predeclared training-only rule. Methods are compared at matched input,
-coordinate axis, and observation law. An agreement score against the
-\BayesBreak MAP is never labeled ground-truth accuracy. Unless the models
-define proper probabilities for the same observed variables and base measure,
-their marginal-likelihood values are not directly compared.
+For held-out data, hyperparameters and comparator penalties are set by a rule that uses the training observations only. Methods are compared on the same input, coordinate axis and observation law. Agreement with the \BayesBreak MAP is never called accuracy, and marginal likelihoods are compared only between models that assign probabilities to the same observed variables with the same base measure.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Planned validation matrix. Entries specify experiments to run; they are
-not additional results. Exact parameter grids and artifact destinations are
-included in the companion experimental protocol.}
-\label{tab:planned-experiment-matrix}
-\begin{tabularx}{0.98\textwidth}{@{}L{0.07\textwidth}L{0.28\textwidth}Y L{0.21\textwidth}@{}}
+\caption{The studies, their questions and their main designs.}
+\label{tab:experiment-matrix}
+\begin{tabularx}{0.98\textwidth}{@{}L{0.24\textwidth}Y L{0.135\textwidth}@{}}
 \toprule
-ID & Question & Main design and primary estimand & Intended output \\
+Question & Main design and primary estimand & Results \\
 \midrule
-E00 & Exactness of partition inference & Exhaustive partitions for $n\le10$ and integrated-block quadrature & Oracle agreement table \\
-E01 & Posterior calibration and recovery & Gaussian $n\in\{256,512\}$, $k^\star\in\{1,3,6\}$, varying jump size & Reliability curves and recovery table \\
-E02 & Observation-model generality & Gaussian, Poisson, Binomial, negative Binomial, and Beta-valued responses & Family recovery table \\
-E03 & Irregular-design prior & Uniform, gap-hazard, length-cohesion, combined priors; controlled gaps & Boundary mass and detection plots \\
-E04 & Common-changepoint pooling & $S\in\{1,4,16,64\}$ sequences, with and without shared truth & Recovery and calibration table \\
-E05 & Latent-template estimation & $G\in\{1,2,3\}$; separation/noise sweeps; multiple restarts & ARI and collapse plots \\
-E06 & Nonconjugate segment integration & Logistic-normal blocks, adaptive quadrature reference & Error versus block length, posterior discrepancy \\
-E07 & Misspecification and missingness & Heavy tails, overdispersion, absent outcomes & Coverage and robustness plots \\
-E08 & Posterior prediction & Disjoint held-out contiguous regions; correct family scoring & Test log score and uncertainty table \\
-E09 & External comparators and case studies & Matched coordinate/likelihood analyses and annotations when verified & Independent benchmark tables \\
-E10 & Scaling and resource cost & $n\in\{128,256,512,1024,2048\}$ and $k_{\max}\in\{5,10,20\}$ & Time and memory plots \\
+Exactness of partition inference & Exhaustive enumeration of partitions for $n\le10$; one-dimensional quadrature of block integrals & Section~\ref{sec:e00} \\
+Calibration and recovery & Gaussian, $n\in\{256,512\}$, $k^\star\in\{1,3,6\}$, three jump sizes; count-prior ablation & Section~\ref{sec:e01} \\
+Observation families & Gaussian, Poisson, Binomial, negative Binomial and Beta-response data on one design & Section~\ref{sec:e02} \\
+Irregular designs & One gap of width $G\in\{1,4,16\}$; five partition priors on the same datasets & Section~\ref{sec:e03} \\
+Shared changepoints & $S\in\{1,4,16,64\}$ sequences, some with shifted boundaries; known-group oracle & Section~\ref{sec:e04} \\
+Latent templates & $G\in\{1,2,3\}$ templates, three separations, five restarts & Section~\ref{sec:e05} \\
+Nonconjugate blocks & Logistic-normal blocks against adaptive quadrature; certificate in segmentations & Section~\ref{sec:e06} \\
+Misspecification and missing data & Heavy tails, overdispersion, missing outcomes & Section~\ref{sec:e07} \\
+Posterior prediction & Held-out contiguous windows; family-specific predictive densities & Section~\ref{sec:e08} \\
+Real data & Well-log, array CGH and CpG methylation; declared model sets, held-out comparison, other methods & Section~\ref{sec:e09} \\
+Computation & $n\in\{128,\ldots,2048\}$ and $n=4096$, $k_{\max}\in\{5,10,20\}$; time and memory & Section~\ref{sec:e10} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Exactness verification}
-For $n\in\{2,\ldots,10\}$, enumerate every admissible partition at every
-segment count. Test uniform and nonuniform normalized priors, including zero
-prior factors and minimum-segment constraints. Compare $L_{k,n}$, $R_{k,0}$,
-$C_k$, $p(k\mid y)$, ordered and event boundary marginals, posterior moments,
-and conditional and global MAP decisions against direct enumeration. Include a
-Gaussian example with negative segment posterior means to test signed moment
-aggregation. Independently compare the Gaussian, Poisson, Binomial, and
-negative-Binomial block integrals to one-dimensional numerical integration for
-unit and nonunit exposure/trial/precision descriptors. Structural infeasibility
-is not conflated with a block whose observed-data likelihood equals one.
+\subsection{Exactness}
+For $n\in\{2,\ldots,10\}$ every admissible partition at every segment count was enumerated, under uniform and non-uniform normalised priors, including zero prior factors and minimum segment lengths. The quantities $L_{k,n}$, $R_{k,0}$, $C_k$, $p(k\mid y)$, ordered and event boundary marginals, posterior moments, and conditional and global MAP decisions were compared with direct enumeration. A Gaussian example with negative segment means tests signed moment aggregation. The Gaussian, Poisson, Binomial and negative Binomial block integrals were compared with one-dimensional numerical integration for unit and non-unit exposures, trials and precisions. A block that is structurally infeasible is distinguished from a block whose likelihood equals one.
 
-\begin{table}[!htbp]
-\centering\small
-\caption{Independent verification of the exact recursions and family-specific integrals
-(artifact \texttt{03a4d1c38bfe08c1}). Maximum observed numerical discrepancy across
-380 enumerated test cases; all 380 passed.}
-\label{tab:planned-oracles-paper}
-\begin{tabularx}{0.88\textwidth}{@{}Y L{0.17\textwidth}L{0.17\textwidth}L{0.19\textwidth}@{}}
-\toprule
-Quantity & Cases tested & Maximum absolute error & Acceptance tolerance \\
-\midrule
-Partition sums and normalizers & 4 families; $n\in\{2,\ldots,10\}$; nonuniform prior factors (Gaussian) & $1.07\times10^{-14}$ & $10^{-8}$ on log scale \\
-Boundary probabilities and moments & 4 families; $n\in\{2,\ldots,10\}$; first moments; 2nd-moment vs.\ quadrature (Gaussian, Poisson) & $7.11\times10^{-15}$ prob.; $6.30\times10^{-7}$ 2nd-moment & $10^{-9}$ prob.; $10^{-6}$ 2nd-moment \\
-Family-specific integrated likelihoods & 4 families; $n\in\{2,\ldots,10\}$; unit and nonunit descriptors vs.\ 1D adaptive quadrature & $3.91\times10^{-14}$ & $10^{-6}$ (absolute) \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\subsection{Recovery, calibration and observation families}
+The Gaussian study uses regularly spaced sequences of length $256$ and $512$ with $k^\star\in\{1,3,6\}$ generating segments, minimum generating segment length 32, and adjacent mean differences $\Delta/\sigma\in\{0.5,1,2\}$; for $k^\star=1$ the jump size is immaterial and the duplicate null cells are omitted. The segment prior is $\mu\sim\mathcal N(0,4)$ with known variance $\sigma^2=1$, and the primary count prior is $p(k)\propto4^{-(k-1)}$ with $k_{\max}=12$. The boundary probabilities mixed over $k$ and those conditional on the generating count are separate outputs. Primary metrics are $F_1$ at $\tau=3$, the posterior probability of the generating count, the Brier score and calibration of the boundary probabilities. Eight of the cells with a change were repeated on the same seeds under $p(k)\propto2^{-(k-1)}$ and under a uniform $p(k)$.
 
-\subsection{Simulated recovery, calibration, and observation-model generality}
-E01 uses regularly spaced Gaussian sequences of lengths $256$ and $512$, with
-$k^\star\in\{1,3,6\}$, minimum generating segment length 32, and adjacent
-mean differences $\Delta/\sigma\in\{0.5,1,2\}$. For $k^\star=1$, the
-jump-size parameter is immaterial and duplicate null cells are omitted.
-Use the fixed proper segment prior $\mu\sim N(0,4)$ and known
-observation variance $\sigma^2=1$; these quantities are held constant
-for the confirmatory runs. Analyze both the
-model-averaged boundary-event posterior and the posterior conditional on the
-true segment count as separately named outputs. Primary metrics are boundary
-$F_1@3$, count posterior coverage, Brier score, and calibration by boundary
-probability. Do not pool boundary positions as independent bootstrap units.
+The family study fixes three generating segments and $n=240$ for the conjugate families, and $n=120$ for the Beta response, whose block evidence needs numerical integration for every candidate segment. Generating rates, probabilities, dispersions and precisions are set at two effect sizes per family, with 100 datasets per conjugate cell and 50 per Beta-response cell. Each family is reported on its own scale. The study tests the common inference algorithm, not whether one family is better than another.
 
-E02 fixes three generating segments and $n=240$ for conjugate families; an
-initial $n=120$ setting is used for Beta-valued quadrature because it requires
-numerical integration for every candidate segment. The exact generating
-parameters are specified as rates, probabilities, dispersion and observation
-precisions, with two effect-size settings per family. Report each family on
-its own natural signal scale and include a standardized estimation metric for
-display across panels. Use 100 simulated datasets per conjugate cell
-and 50 per quadrature cell, after feasibility checks. The comparison tests
-the common inference algorithm, not whether one observation family is superior
-to another.
+\subsection{Irregular designs and design-aware priors}
+The design has $n=240$ observations, unit-spaced except for one gap of width $G\in\{1,4,16\}$ between observations 120 and 121. Gaussian data have generating boundaries $(60,120)$, with a change at the gap, or $(60,180)$, without one. Each dataset is analysed under five priors: index-uniform partitions; a boundary hazard equal to the gap width; a cohesion on segment spans; the last two together; and the Poisson gap hazard of Proposition~\ref{prop:poisson-gap-hazard}. Each conditional prior is normalised by its own $C_k$. The estimands are the posterior probability of a boundary within three cuts of the gap, with and without a generating change there, and $F_1$; priors are compared by paired differences on the same datasets. This is a prior-sensitivity analysis, not a claim that a gap prior is uniformly preferable.
 
-Results for E01 and E02 are reported in Section~\ref{sec:results}
-(Figure~\ref{fig:E01-calibration-paper}, Figure~\ref{fig:E01-recovery-paper},
-Table~\ref{tab:E01-recovery-paper}; Figure~\ref{fig:E02-recovery-paper},
-Table~\ref{tab:E02-recovery-paper}).
+\subsection{Shared changepoints and latent templates}
+For shared changepoints, $S\in\{1,4,16,64\}$ Gaussian sequences of length 240 have common boundaries $(80,160)$, except that a fraction $f\in\{0,0.25,0.5\}$ of the sequences has shifted boundaries. The pooled common-partition MAP is scored against the common boundaries, against each sequence's own boundaries and against the union of all generating boundaries, and is compared with independent fits to each sequence and with an oracle that pools the shared and shifted sequences separately.
 
-\subsection{Irregularly spaced observations and design-aware priors}
-Simulate $n=240$ design points with three piecewise-constant segments and an
-inserted empty interval between two clusters. Vary the relative gap width over
-$\{1,4,16\}$ times the within-cluster spacing and the changepoint location
-relative to the large gap. Analyze the same data under (i) index-uniform
-partitions, (ii) a candidate-boundary hazard proportional to the physical gap,
-(iii) segment-length cohesion, and (iv) their product. Normalize each
-conditional partition prior with its own $C_k$ and report posterior boundary
-mass at and near the gap as well as one-to-one recovery. Report a separate
-simulation in which the generating boundary is \emph{not} at the large gap so
-that the prior's false-positive behavior can be measured. This comparison is
-a prior-sensitivity analysis, not a guarantee that any gap prior is uniformly
-preferable.
+For latent templates, $G\in\{1,2,3\}$ templates, $S\in\{24,48\}$ sequences and three levels of separation give 18 cells of 50 datasets. Five initialisations are run per dataset and the one with the largest recomputed final finite-template criterion is kept. The estimands are label-invariant accuracy, the adjusted Rand index, the share of fits with duplicate templates, and the monotonicity of every objective trace. The criterion and its MM algorithm are those of Section~\ref{sec:extensions}.
 
-Results for this experiment are reported in Section~\ref{sec:results}
-(Figure~\ref{fig:E03-irregular-paper}, Table~\ref{tab:planned-E03-prior-paper}).
+\subsection{Nonconjugate blocks}
+Blocks are intercept-only Bernoulli blocks with a normal prior on the logit, of size $\{4,8,16,\allowbreak 32,64,128\}$ and generating success probability $\{0.05,\allowbreak 0.5,0.95\}$, with 100 blocks per cell. The reference is adaptive quadrature centred at the posterior mode, with absolute and relative tolerances $10^{-12}$ and $10^{-11}$. The Laplace approximation, the Jaakkola--Jordan bound and expectation propagation with its complete normalising constant are compared with it. The same block approximations are then used in 100 segmentations ($n=96$, $k^\ast=3$), in which the count posterior, the MAP partition and the error certificate of Proposition~\ref{prop:error-certificate} are compared with the reference.
 
-\subsection{Hierarchical segmentation: shared changepoints and latent groups}
-For E04, generate $S\in\{1,4,16,64\}$ independent Gaussian sequences
-conditionally on a common three-segment template, then replace 25\% and 50\%
-of the sequences with shifted subject-specific boundaries in separate
-misspecification cells. Compare the common-boundary posterior, separate fits,
-and a suitable partial-sharing baseline on boundary $F_1@3$, calibration, and
-signal error. Sequence-level bootstrap resampling respects the shared
-generating configuration.
+\subsection{Misspecification and prediction}
+The misspecification study repeats a three-segment design at $n=256$ with Student $t_3$ noise fitted by the Gaussian model, negative Binomial counts fitted by the Poisson model and overdispersed successes fitted by the Binomial model, each beside a correctly specified reference. Separately, 10\% or 30\% of responses are removed completely at random, or one contiguous run of 15\%. Missing outcomes are represented by the observation mask, not by a zero precision or a zero exposure.
 
-For E05, use $G\in\{1,2,3\}$ templates and $S\in\{24,48\}$ sequences, with
-predeclared low, medium, and high separation cells. Run five initializations
-per dataset and select using the \emph{recomputed final} finite-template
-objective. Report label-invariant clustering accuracy and adjusted Rand index,
-complete objective traces, the fraction of empty or duplicate templates, and
-failures under reduced separation. The criterion and its MM algorithm are
-those of Section~\ref{sec:extensions}; do not replace the criterion with a
-normalized generative mixture during this experiment.
+The prediction study withholds four contiguous windows, each 15\% of the sequence, from synthetic Gaussian, Poisson, Binomial and Beta-response sequences with three equal segments, 50 datasets per cell. The model is fitted to the remaining observations; each family uses its own posterior predictive with the observed exposure, trial count or precision of the new data. The estimands are the held-out log predictive density per observation relative to a one-segment model and the coverage of central 95\% predictive intervals, separately for windows with and without a generating change. Prediction conditional on one partition is distinguished from averaging over the segmentation posterior, and a pointwise score is not called a joint predictive density.
 
-Results for E04 and E05 are reported in Section~\ref{sec:results}
-(E04: Figure~\ref{fig:planned-pooled-paper}, Table~\ref{tab:planned-E04-paper};
-E05: Figure~\ref{fig:planned-templates-paper}, Table~\ref{tab:E05-latent}).
+\subsection{Real data}
+The analyses use the well-log record, the probe-aligned array CGH matrix and the \texttt{methylKit} chromosome-21 example, each read from a raw file whose SHA-256 was fixed before fitting; the loaders refuse to substitute simulated data. The full well-log record and its every-eighth subsample are analysed. The CGH analysis uses per-probe precisions from a rolling median absolute deviation of the $\log_2$ ratios with a reference variance pooled across subjects; this specification is data-driven, so it is varied (variance inflated by 2 and 4, and a segment-specific variance model). The precisions enter the Gaussian likelihood as known inverse-variance factors. For the methylation data, whose methylated and total read counts are available, Binomial and beta-binomial count models on genomic coordinates are compared with the continuous Beta-response model.
 
-\subsection{Nonconjugate segment integration}
-Use intercept-only Binomial--logistic segments with normal prior on the logit,
-block sizes $\{4,8,16,32,64,128\}$, and generating success probabilities
-$\{0.05,0.5,0.95\}$. For each cell generate 100 independent blocks.
-Establish a converged adaptive quadrature reference with absolute and relative
-tolerances $10^{-11}$ and $10^{-10}$, checking agreement with a second numerical
-method on a stress subset. Compare the segment log marginal likelihood and its
-first two posterior signal moments. Include Laplace, the implemented
-Jaakkola--Jordan bound, and expectation propagation only if its complete
-normalizing constant and stopping rule pass validation. The current
-\texttt{pg\_vb} option calls the JJ routine and is not counted as an
-independent method. Propagate these same block-score arrays through a
-segmentation simulation, reporting posterior count discrepancy, boundary
-probability error, ranking changes, and runtime. The maximum over reachable
-segments must be used when interpreting the uniform-error theorem; a
-posterior-weighted error is a distinct diagnostic.
+The model set for each dataset was declared before fitting. For every fit, $k_{\max}$ was increased until $P(k_{\max}\mid y)<0.01$, up to $\lfloor n/4\rfloor$, and a fit still truncated at that ceiling is reported as truncated. Evidence is compared only between models with the same observation model and partition-prior family. All models of a dataset are compared by held-out prediction on the same ten interior blocks. Change points from PELT (BIC and modified BIC penalties), optimal partitioning and binary segmentation given the \BayesBreak count, circular binary segmentation and SMUCE are compared with the \BayesBreak MAP boundaries. No dataset has independently annotated boundaries, so these comparisons measure agreement between methods, not accuracy.
 
-Results for this experiment are reported in Section~\ref{sec:results} (Figure~\ref{fig:planned-nonconjugate-paper}, Table~\ref{tab:planned-nonconjugate-paper}), artifact \texttt{9739f69c790aae6f}.
+\subsection{Computation}
+Time was measured for $n\in\{128,256,512,1024,2048\}$ and $k_{\max}\in\{5,10,20\}$, and for $n=4096$ at $k_{\max}=20$, on one machine with one BLAS thread, as the median of seven runs after three warm-up runs. The block scores, the forward and backward recursions, MAP backtracking, the boundary marginals, peak traced memory and the total time are recorded separately. The element-wise loop implementation of the forward and backward recursions was timed in the same session as the vectorised recursions, and both must return the same values. Observed slopes over the measured range and worst-case complexity are reported as different quantities.
 
-\subsection{Robustness to misspecification and held-out prediction}
-E07 repeats the $n=256$, three-segment recovery experiment with Student
-$t_3$ noise fitted by a Gaussian block model, negative-Binomial counts fitted
-by Poisson blocks, and overdispersed success counts fitted by Binomial blocks.
-Separately remove 10\% or 30\% of responses completely at random, or a single
-contiguous 15\% region. Missing outcomes are represented by the observation
-mask, not a zero Gaussian precision or a zero Poisson exposure. Compare
-boundary calibration, count selection, and frequentist recovery to the
-correctly specified reference.
-
-E08 holds out contiguous regions from synthetic and real sequences while
-retaining the fitted coordinate endpoints. The split is made before any
-hyperparameter estimation. Each fitted observation family uses its own
-posterior-predictive distribution with the \emph{observed} new-data exposure,
-trial count, or precision. Report log predictive density per held-out
-observation and proper prediction intervals or randomized PIT diagnostics as
-appropriate for the family. Distinguish prediction conditional on the
-estimated partition from averaging over the segmentation posterior. A
-pointwise composite score is never called a joint predictive density.
-
-Results for E07 are reported in Section~\ref{sec:results}
-(Figure~\ref{fig:E07-robustness-paper}, Table~\ref{tab:E07-robustness}).
-E08 predictive results are reported in Section~\ref{sec:e09}
-(Figure~\ref{fig:methyl-predictive-corrected-paper}).
-
-\subsection{External comparisons and real-data analysis}
-Use the original well-log record, the probe-aligned array-CGH matrix, the
-2015--2023 daily S\&P 500 series, and the \texttt{methylKit} chromosome-21
-example with dataset identity and checksums fixed before fitting. Reproduce
-the reported preprocessing and include the full well-log record alongside the
-subsample. Array-CGH analysis uses per-probe precision weights derived from rolling median absolute deviation of log$_2$ ratio differences, with a pooled reference variance estimate across subjects; this is a data-driven specification rather than a physically calibrated noise model. The precision weights enter the Gaussian likelihood as known inverse-variance scale factors, not as generalized-Bayes likelihood powers. Sensitivity of the segmentation to the precision specification, and comparison with a uniform-precision analysis, remain as potential future analyses.
-For methylation, compare count-based Binomial or Beta-Binomial modeling when
-raw methylated and total reads are available to the existing continuous-Beta
-response model; do not regard a Gaussian predictive fallback as a valid Beta
-score. Vary $k_{\max}$ until posterior mass near the upper truncation is
-small, or explicitly report truncation sensitivity if that criterion is not
-met. Evaluate a grid of segment-count priors and physical-coordinate priors
-with the normalizer recomputed for every model.
-
-Compare with PELT, optimal partitioning, binary segmentation, wild binary
-segmentation, and a Bayesian reference implementation when each comparator is
-appropriate to the response and feasible at the target length. Distinguish
-(a) reference-annotation accuracy when independent labels and alignment are
-actually verified, (b) model-to-model agreement when only fitted boundaries
-are available, and (c) held-out predictive comparisons on the same outcomes.
-No figure caption or table may relabel model agreement as biological or
-geological ground truth. Baseline penalties, feature transforms, and stopping
-criteria are determined by disjoint tuning data or stated a priori.
-
-Results for this experiment are reported in Section~\ref{sec:e09}
-(Table~\ref{tab:real-summary-paper}, Figure~\ref{fig:welllog-paper},
-Figure~\ref{fig:cgh-paper}, Figure~\ref{fig:methylation-paper}).
-
-\subsection{Computational cost and scaling}
-Benchmark $n\in\{128,256,512,1024,2048\}$ and
-$k_{\max}\in\{5,10,20\}$ on a single fixed machine, using three warmup
-runs and seven measured runs per configuration. Pin Python, NumPy, BLAS
-thread counts and data types. Record construction of the segment-score array,
-forward and backward recursions, MAP backtracking, posterior marginal
-extraction, peak resident memory, and the total wall time separately. Include
-the ordinary $\Theta(n^2)$ storage path and a documented streaming variant if
-it is implemented. Report observed finite-range slopes and theoretical
-worst-case complexity as different quantities.
-
-Results for this experiment are reported in Section~\ref{sec:e10} (Figure~\ref{fig:E10-scaling-paper}, Table~\ref{tab:E10-scaling-paper}), artifact \texttt{bece422c9d90093f}.
-
-\subsection{Reproducibility criteria}
-Each experiment result in Section~\ref{sec:results} is traceable to a generating
-configuration, data or simulation seed, code revision, software dependencies,
-method configuration, metric definition, and output artifact SHA256. Statistical
-results and their limitations are derived from those measurements. Numerical
-values not traceable to a completed run are not reported.
+\subsection{Reproducibility}
+Every number in Section~\ref{sec:results} is generated from a stored output by the figure and table scripts of the accompanying code, which record for each value the file and field it comes from. Each output stores its configuration, seeds, code revision, software versions and the SHA-256 of its files. No value is entered by hand.

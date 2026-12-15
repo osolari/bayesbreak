@@ -1,0 +1,23 @@
+{
+  "figure": "fig_methylation",
+  "data_file": "docs/manuscripts/bayesbreak-paper/shared/figures/data/fig_methylation.json",
+  "data_sha256": "6003b4310778351b4bc35b90130f6e4b91e17e88f0e633b55f31bccd479f768c",
+  "provenance": {
+    "artifacts": [
+      "data/raw",
+      "results/supplemental/E09-X/3c1e9a3a64c92053/cells"
+    ],
+    "files": {
+      "data/raw/test1.myCpG.txt": "f823f0eebd6ec44994c28882c1b7d16ea21eaf32ee49c93a1a149c5096b5b54e",
+      "results/supplemental/E09-X/3c1e9a3a64c92053/cells/METH-BIN.npz": "4a06cdf31f410510b4a6e4116856a42e38d892bb91ef0e025a768e0f32847e7d",
+      "results/supplemental/E09-X/3c1e9a3a64c92053/cells/METH-BIN-GAP.npz": "8e9bfbd8d54bb169eaf4ee727ca6583f873485db1be327f4029378800f5f8ea5",
+      "results/supplemental/E09-X/3c1e9a3a64c92053/cells/METH-BB.npz": "8eed7e0fe65a8ded0db67fa41ec47aa8e35ca6ff932e28668449eb4435809cd6",
+      "results/supplemental/E09-X/3c1e9a3a64c92053/cells/METH-BETA.npz": "3f35e537923aac09a8942135ae4a6457e75e735aa0dab99f4ecc0a5ea6d674e9"
+    },
+    "generator": "scripts/figures/extract.py"
+  },
+  "renderer": "scripts/figures/render.py",
+  "outputs": {
+    "fig_methylation.pdf": "733faa143039a9c7a39462afa8e7bb21e48f61d6a63b1ba0f4e8cccb74c50cb0"
+  }
+}

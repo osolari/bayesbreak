@@ -1,0 +1,19 @@
+{
+  "figure": "fig_E07_robustness",
+  "data_file": "docs/manuscripts/bayesbreak-paper/shared/figures/data/fig_E07_robustness.json",
+  "data_sha256": "92b722fa4f529a6175f442816f96b11130fe88bc300639e97cc4c6341f22fd50",
+  "provenance": {
+    "artifacts": [
+      "results/confirmatory/E07_misspecification/a038ac8e7e4a17b9"
+    ],
+    "files": {
+      "results/confirmatory/E07_misspecification/a038ac8e7e4a17b9/metrics.csv": "c811b1af1908ba3bc7f1e9bf21977f98eda7ca379ffd8a916398dfe34311e4d7",
+      "results/confirmatory/E07_misspecification/a038ac8e7e4a17b9/replicates.csv": "0c6ecab8023d444d9678e2f4e6b811d1863152a164b39eb9aab776313ce9c1a8"
+    },
+    "generator": "scripts/figures/extract.py"
+  },
+  "renderer": "scripts/figures/render.py",
+  "outputs": {
+    "fig_E07_robustness.pdf": "504c0187a3ce577359682244140125a695ebecc1d1067183a4003e14cb622557"
+  }
+}

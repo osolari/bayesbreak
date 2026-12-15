@@ -10,7 +10,7 @@ Binomial trial count, or a Gaussian precision. A separate indicator $o_i\in
 contribute likelihood factors. We write $y_{\mathrm{obs}}$ for the observed
 responses. The default analysis uses ordinary sampling likelihoods. When
 likelihood powers $a_i\geq0$ are deliberately introduced, they define a
-\emph{generalized Bayesian} calculation and are not interpreted as exposure,
+\emph{generalised Bayesian} calculation and are not interpreted as exposure,
 trial count, or physical spacing.
 
 Candidate partition edges are $u_0<u_1<\cdots<u_n$, with interior edge $u_i$
@@ -46,7 +46,7 @@ segment parameter $\theta_q$:
 The segment prior $\pi_0$ is proper and does not depend on the partition unless
 explicitly specified. The prior on the count and the conditional prior on the
 partition are $p(k)$ and $p(t\mid k,u)$, respectively. For the block-local
-factorization used below, write
+factorisation used below, write
 \begin{equation}
  p(t\mid k,u)=\frac{1}{C_k(u)}\prod_{q=1}^k
  \gamma_u(t_{q-1},t_q),\qquad
@@ -82,9 +82,9 @@ The inferential targets are the full count posterior, ordered-boundary
 marginals $p(t_q=h\mid y,k)$, boundary-event probabilities
 $p(b_h=1\mid y,k)$, posterior moments of a declared segment signal
 $m_\star(\theta)$, and the posterior predictive distribution. The
-\emph{marginal-MAP count} maximizes $p(k\mid y)$; a \emph{conditional joint MAP
-partition} maximizes $p(t\mid y,\widehat k)$; the \emph{global joint MAP pair}
-maximizes $p(k,t\mid y)$. These are different posterior summaries and can
+\emph{marginal-MAP count} maximises $p(k\mid y)$; a \emph{conditional joint MAP
+partition} maximises $p(t\mid y,\widehat k)$; the \emph{global joint MAP pair}
+maximises $p(k,t\mid y)$. These are different posterior summaries and can
 select different partitions. Exact formulas and algorithms are given in
 Section~\ref{sec:exact-inference}.
 
@@ -94,8 +94,8 @@ subject response and its segment parameter. In the shared-boundary model,
 $t$ is common to all $S$ sequences while the $\theta^{(s)}_q$ are independent
 given $t$. Known groups have distinct group-specific partitions. For unknown
 group labels, Section~\ref{sec:extensions} defines a separate finite-template
-score criterion and its minorization--maximization procedure. The latter is
-not a posterior distribution over a normalized finite mixture unless an
+score criterion and its minorisation--maximisation procedure. The latter is
+not a posterior distribution over a normalised finite mixture unless an
 additional probabilistic model is supplied.
 
 \begin{table}[!htbp]
@@ -111,7 +111,7 @@ $n,S,G$ & Observations, sequences, latent groups & $k,k_{\max}$ & Segment count 
 $t,\mathcal T_k$ & Partition and its admissible set & $I_q(t)$ & Index set of segment $q$ \\
 $\theta_q,\pi_0$ & Segment parameter and proper prior & $m_\star(\theta)$ & Reported segment-level signal functional \\
 $A^{(0)}_{ij}$ & Integrated block likelihood & $\gamma_u(i,j)$ & Local partition-prior factor \\
-$C_k(u)$ & Conditional partition-prior normalizer & $L_{k,j},R_{k,i}$ & Forward and backward partition sums \\
+$C_k(u)$ & Conditional partition-prior normaliser & $L_{k,j},R_{k,i}$ & Forward and backward partition sums \\
 $M_{k,j}$ & Max-sum optimal prefix score & $p(b_h=1\mid y,k)$ & Conditional boundary-event probability \\
 \bottomrule
 \end{tabularx}

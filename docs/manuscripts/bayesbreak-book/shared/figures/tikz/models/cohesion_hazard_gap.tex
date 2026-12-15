@@ -1,0 +1,55 @@
+% S4. Segment cohesion versus boundary hazard on an irregular design, with the
+% Poisson gap hazard of Proposition prop:poisson-gap-hazard. Bar heights are
+% exact for 14 observations, constant intensity lambda = 0.45 and one boundary
+% (k = 2): P(cut j) proportional to h(j). Computed values (sum to one):
+%   index-uniform 1/13; gap hazard e^{Lambda_j}-1 over (x_j, x_{j+1}];
+%   cell integral over (u_{j-1}, u_j] (not used; shown to mark the difference).
+\begin{tikzpicture}[x=1.45cm, y=1cm]
+  \def\xs{0.3,0.75,1.25,1.6,2.1,2.5,6.2,6.6,7.15,7.6,8.2,8.55,9.15,9.6}
+  % ---------------- physical axis ----------------
+  \fill[bbGold!16] (2.5,2.05) rectangle (6.2,3.85);
+  \draw[black!55, line width=0.45pt] (0.1,3.0) -- (9.85,3.0);
+  \node[font=\footnotesize, anchor=west] at (9.88,3.0) {$v$};
+  \foreach \x in \xs { \node[sdata] at (\x,3.0) {}; }
+  % candidate cut coordinates u_j (midpoints)
+  \foreach \u in {0.525,1.0,1.425,1.85,2.3,4.35,6.4,6.875,7.375,7.9,8.375,8.85,9.375}{
+    \draw[black, line width=0.5pt] (\u,2.86) -- (\u,2.72);
+  }
+  \node[font=\scriptsize, anchor=north] at (0.525,2.7) {$u_1$};
+  \node[font=\scriptsize, anchor=north] at (9.375,2.7) {$u_{n-1}$};
+  \node[font=\scriptsize, anchor=south] at (2.5,3.04) {$x_j$};
+  \node[font=\scriptsize, anchor=south] at (6.2,3.04) {$x_{j+1}$};
+  % Poisson events in the gap and the single cut they induce
+  \foreach \v in {3.15,3.95,5.35}{
+    \draw[bbCrimson, line width=0.8pt] (\v-0.06,3.06) -- (\v+0.06,3.18) (\v-0.06,3.18) -- (\v+0.06,3.06);
+  }
+  \draw[bbCrimson, line width=1.1pt] (4.35,2.88) -- (4.35,2.66);
+  \node[font=\footnotesize, align=center, anchor=south] at (4.35,3.22)
+    {changes anywhere in $(x_j,x_{j+1}]$\\ give the same cut $j$};
+  \node[font=\footnotesize, align=center, anchor=north] at (4.35,2.62)
+    {$h(j)=e^{\Lambda_j}-1$,\enspace $\Lambda_j=\int_{x_j}^{x_{j+1}}\lambda(v)\,dv$};
+  % cohesion over a complete segment
+  \draw[decorate, decoration={brace, amplitude=3.5pt}, line width=0.45pt] (6.6,3.25) -- (9.6,3.25)
+    node[midway, above=4pt, font=\footnotesize, align=center] {cohesion $c_u(i,j)$ scores\\ the span of a whole segment};
+  \draw[decorate, decoration={brace, amplitude=3.5pt}, line width=0.45pt] (0.3,3.25) -- (2.3,3.25)
+    node[midway, above=4pt, font=\footnotesize, align=center] {segment $(i,j]$\\ \phantom{x}};
+
+  % ---------------- prior probability of each cut, one boundary ----------------
+  \begin{scope}[yshift=-0.35cm]
+  \draw[black!55, line width=0.4pt] (0.1,0) -- (9.85,0);
+  \def\sc{3.0}
+  \foreach \u/\g/\c in {0.525/0.032/0.019, 1.0/0.036/0.043, 1.425/0.024/0.038, 1.85/0.036/0.038, 2.3/0.028/0.041,
+                        4.35/0.604/0.274, 6.4/0.028/0.274, 6.875/0.040/0.043, 7.375/0.032/0.046, 7.9/0.044/0.048,
+                        8.375/0.024/0.043, 8.85/0.044/0.043, 9.375/0.032/0.048}{
+    \fill[black!35]  (\u-0.135,0) rectangle (\u-0.045,{0.0769*\sc});
+    \fill[bbSteel]   (\u-0.045,0) rectangle (\u+0.045,{\g*\sc});
+    \fill[bbGold]    (\u+0.045,0) rectangle (\u+0.135,{\c*\sc});
+  }
+  \node[font=\footnotesize, anchor=north west, align=left] at (0.1,-0.08)
+    {prior probability of each cut when $k=2$ (one boundary), constant $\lambda$};
+  \node[font=\footnotesize, anchor=north west, align=left] at (0.1,1.95)
+    {\textcolor{black!50}{$\blacksquare$} index-uniform\\
+     \textcolor{bbSteel}{$\blacksquare$} gap hazard, Equation~(\ref*{eq:poisson-hazard})\\
+     \textcolor{bbGold}{$\blacksquare$} $\lambda$ integrated over the cell\\ \phantom{$\blacksquare$} around $x_j$ instead of the gap};
+  \end{scope}
+\end{tikzpicture}

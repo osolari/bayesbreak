@@ -1,0 +1,31 @@
+{
+  "figure": "fig_E01_calibration",
+  "data_file": "docs/manuscripts/bayesbreak-paper/shared/figures/data/fig_E01_calibration.json",
+  "data_sha256": "4d65ad0745923c2e525b82d482a4d30d2f767cc956b0f1bc9ec89afbeed92bab",
+  "provenance": {
+    "artifacts": [
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells"
+    ],
+    "files": {
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_00_geometric_decay_log4.npz": "40b6079b39830f6d1e665e1adadbdb53f3ff195ee4a49abb89986cff9401e003",
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_01_geometric_decay_log4.npz": "302f46ab2ae5e4ef41344b354ba781c0c75540b1e5b47b68af7802751ce35286",
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_02_geometric_decay_log4.npz": "c5be20ec2490c0f5b01b9c3855fc8aa097057397e0a39c6ff54ece25ed85d640",
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_03_geometric_decay_log4.npz": "3c7499957bb2e0ee053a1f602f3908fbd6854de9d00345f94cba747816a89b5b",
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_04_geometric_decay_log4.npz": "99f3bed3b5e826a6b73d171cb05cf1537f924a243da0a661dae62e96fb962f92",
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_05_geometric_decay_log4.npz": "81bae2d3f87dcff7a3b0651e1a99bca176f37c03b62ae7e6833172172cff8112",
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_06_geometric_decay_log4.npz": "27f3329a1af5dcb0f6da2fcaf2970720469c12edc90b7d306c4deff5c05daca8",
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_11_geometric_decay_log4.npz": "da93bfa005ab3267c5894ddf0de6d391e6c02b17e2576da5025b1dbc9bbae7df",
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_12_geometric_decay_log4.npz": "7e56946c9f9eb922b45ac3c531d560bea100cd9db007106a18a154e4799eea56",
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_13_geometric_decay_log4.npz": "9c978cf55093bbc75bc2ac54eb885bb44eda1ffa5e87f5404160c14374b408b7",
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_14_geometric_decay_log4.npz": "be5a95705df6627951e03d1599bd404b4a7b9ee7c07866ced9a6a2c8bfe464b0",
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_15_geometric_decay_log4.npz": "8902a3971c6054b1785978c8e17622e098d8fc189ce71f46784cdc7a6cdde9e5",
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_16_geometric_decay_log4.npz": "f9ab5f39ad94ba86db48f9ebd71e7f61fedf282cc3b8b9f829b156c9eaa64599",
+      "results/supplemental/E01-R/805b1ff102fbebd4/cells/cell_17_geometric_decay_log4.npz": "e6b23d948e68395b5c73977498758db6b51e06c7af15a7e8cba6e26344b61264"
+    },
+    "generator": "scripts/figures/extract.py"
+  },
+  "renderer": "scripts/figures/render.py",
+  "outputs": {
+    "fig_E01_calibration.pdf": "b34258249390c45f710e773cfc054319329134f6385eabcb734a8361eb11d1b2"
+  }
+}

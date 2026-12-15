@@ -4,8 +4,8 @@ All statistical plots, TikZ diagrams, and LaTeX tables use a single visual
 language defined in two files:
 
 - **Python**: `scripts/figures/_style.py`
-- **LaTeX**: `docs/manuscripts/shared/components/colors.tex` +
-  `docs/manuscripts/shared/components/tikz.tex`
+- **LaTeX**: `docs/manuscripts/bayesbreak-paper/shared/components/colors.tex` +
+  `docs/manuscripts/bayesbreak-paper/shared/components/tikz.tex`
 
 ---
 
@@ -72,7 +72,7 @@ from _style import (
 
 ## LaTeX color correspondence
 
-`docs/manuscripts/shared/components/colors.tex` is included in every paper
+`docs/manuscripts/bayesbreak-paper/shared/components/colors.tex` is included in every paper
 preamble. It defines `\definecolor{bbXxx}{HTML}{RRGGBB}` names that match the
 Python dictionaries exactly.
 
@@ -114,7 +114,7 @@ Captions and figure numbers are in the LaTeX wrapper, not the plot.
 
 ### Source files
 
-TikZ source lives in `docs/manuscripts/shared/figures/tikz/` organized by
+TikZ source lives in `docs/manuscripts/bayesbreak-paper/shared/figures/tikz/` organized by
 category:
 
 ```
@@ -132,7 +132,7 @@ environment, nothing else.
 ### Wrapper files
 
 Each TikZ figure has a separate wrapper in
-`docs/manuscripts/shared/figures/defs/` named `fig_<name>.tex`:
+`docs/manuscripts/bayesbreak-paper/shared/figures/defs/` named `fig_<name>.tex`:
 
 ```latex
 \begin{figure}[!htbp]
@@ -149,7 +149,7 @@ never with an inline `\begin{figure}` block.
 ### Node style conventions
 
 All TikZ nodes use the styles defined in
-`docs/manuscripts/shared/components/tikz.tex`:
+`docs/manuscripts/bayesbreak-paper/shared/components/tikz.tex`:
 
 | Style | Fill | Text | Use |
 |-------|------|------|-----|
@@ -189,8 +189,8 @@ python scripts/figures/prepare_data.py --only fig_E07 figA2
 ```
 
 Outputs go to:
-- `docs/manuscripts/shared/figures/data/` (CSV + JSON for figures)
-- `docs/manuscripts/shared/tables/data/` (CSV + JSON for tables)
+- `docs/manuscripts/bayesbreak-paper/shared/figures/data/` (CSV + JSON for figures)
+- `docs/manuscripts/bayesbreak-paper/shared/tables/data/` (CSV + JSON for tables)
 
 ### Stage B: render (zero scientific computation)
 
@@ -203,8 +203,8 @@ python scripts/figures/render.py --only fig_E07 fig6 tab_E01_recovery
 ```
 
 Outputs go to:
-- `docs/manuscripts/paper/figures/` (PDF + PNG — canonical output directory)
-- `docs/manuscripts/shared/tables/results/` (LaTeX .tex bodies)
+- `docs/manuscripts/bayesbreak-paper/shared/figures/results/` (PDF + PNG — canonical output directory)
+- `docs/manuscripts/bayesbreak-paper/shared/tables/results/` (LaTeX .tex bodies)
 
 ### Inventory validator
 
@@ -245,7 +245,7 @@ Same flow as figures but:
 ## Committed figure-input data
 
 Every figure's numerical input data is committed in
-`docs/manuscripts/shared/figures/data/`. These files are the canonical
+`docs/manuscripts/bayesbreak-paper/shared/figures/data/`. These files are the canonical
 source for `render.py` — style changes never require re-running
 experiments. Authoritative filenames are the `csvs` entries in
 `scripts/figures/validate_inventory.py`'s `_FIGURE_MANIFEST`.
@@ -253,14 +253,14 @@ experiments. Authoritative filenames are the `csvs` entries in
 To list all currently committed data files:
 
 ```bash
-ls docs/manuscripts/shared/figures/data/
-ls docs/manuscripts/shared/tables/data/
+ls docs/manuscripts/bayesbreak-paper/shared/figures/data/
+ls docs/manuscripts/bayesbreak-paper/shared/tables/data/
 ```
 
 ### Modifying the shared palette
 
 1. Edit `scripts/figures/_style.py` (Python) and
-   `docs/manuscripts/shared/components/colors.tex` (LaTeX) in tandem.
+   `docs/manuscripts/bayesbreak-paper/shared/components/colors.tex` (LaTeX) in tandem.
 2. Run `python scripts/figures/render.py --all` to regenerate all PDFs and PNGs.
 3. Verify with `python scripts/figures/validate_inventory.py`.
 
@@ -268,6 +268,6 @@ PDF and PNG are always generated together by `save_figure()`.
 
 ### Paper and book sharing
 
-Both `docs/manuscripts/paper/main.tex` and `docs/manuscripts/book/main.tex`
+Both `docs/manuscripts/bayesbreak-paper/main.tex` and `docs/manuscripts/bayesbreak-book/book/main.tex`
 reference figures from `paper/figures/` (the canonical output directory).
 Regenerating with `render.py --all` updates both publications simultaneously.

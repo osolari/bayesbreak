@@ -1,10 +1,6 @@
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.97\textwidth,keepaspectratio]{shared/figures/results/fig_E01_calibration.png}
-  \caption{E01 boundary-event reliability diagrams, one panel per pooling stratum
-    ($n\in\{256,512\}$, $k\in\{3,6\}$, prior $\in\{$geom., unif.$\}$).
-    Each panel pools all $\Delta/\sigma$ values within its stratum.
-    Bars show equal-mass bin frequencies; shaded bands are 95\% bootstrap confidence intervals
-    over 100 replicates; dashed diagonal is perfect calibration.}
+  \includegraphics[width=\textwidth]{fig_E01_calibration.pdf}
+  \caption[Calibration of boundary probabilities]{Calibration of boundary probabilities (Gaussian data; the twelve primary cells with at least one change, both $n$, count prior $p(k)\propto4^{-(k-1)}$; $\EoneNCuts$ cuts). Reliability on logit axes with twelve bins equally spaced in $\operatorname{logit}p$, 95\% Wilson intervals and the number of cuts per bin (grey); bins with fewer than 20 cuts are not drawn, and a triangle marks an observed frequency of one. (a) Boundary events $b_h$ mixed over $k$. (b) Window events ``at least one boundary within two cuts of $h$'' computed exactly (Proposition~\ref{prop:window-events}), scored against ``a generating change within two cuts of $h$''.}
   \label{fig:E01-calibration-paper}
 \end{figure}

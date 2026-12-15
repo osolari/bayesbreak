@@ -1,1 +1,7 @@
-\input{shared/tables/results/tab_E07_robustness.tex}
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption[Recovery under misspecification and missing data]{Recovery under misspecification and missing data: $n=256$, $k^\ast=3$, boundaries (85, 170), 100 datasets per cell, $p(k)\propto4^{-(k-1)}$, $k_{\max}=10$. $^\dagger$: misspecified observation model. F1 at $\tau=3$ with 95\% bootstrap intervals; $\widehat k=k^\ast$ is the share of datasets with the generating modal count; the last column is the mean signed count error. MCAR: missing completely at random; block: one contiguous run of $\lfloor0.15n\rfloor=38$ missing observations.}
+\label{tab:E07-robustness}
+\adjustbox{max width=\textwidth}{\input{shared/tables/results/tab_E07_body.tex}}
+\end{table}

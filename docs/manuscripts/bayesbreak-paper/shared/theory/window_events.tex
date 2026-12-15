@@ -1,0 +1,20 @@
+% Window events. Shared statement (paper Section 4.2, book Chapter 5).
+Every functional of the partition that is additive over segments is a linear functional of the segment probabilities $P_{ij}(k)=F^{(0)}_{ij}(k)$ of \RefBlockCover, the posterior probability that $(i,j]$ is a segment. Mixing over $k$ with $p(k\mid y)$ needs one pass: with $c_k=p(k\mid y)/L_{k,n}$,
+\begin{equation}
+P_{ij}=\sum_kp(k\mid y)P_{ij}(k)=\widetilde A^{(0)}_{ij}\sum_{a\ge0}L_{a,i}\sum_{b\ge0}c_{a+b+1}R_{b,j},
+\label{eq:mixed-segment-probabilities}
+\end{equation}
+which costs $O(k_{\max}n^2)$ for any weights, the same as the forward and backward passes.
+
+\begin{proposition}[Exact window events]
+\label{prop:window-events}
+For an interior cut $h$ and a radius $\tau\ge0$ let $a=\max(1,h-\tau)$ and $b=\min(n-1,h+\tau)$. Then
+\begin{equation}
+P\bigl(\exists\,q:\ t_q\in[a,b]\mid y\bigr)=1-\sum_{i\le a-1}\ \sum_{j\ge b+1}P_{ij}.
+\label{eq:window-event}
+\end{equation}
+\end{proposition}
+\begin{proof}
+No boundary lies in $\{a,\ldots,b\}$ exactly when the observations $a,\ldots,b+1$ belong to one segment, that is, when the unique segment covering observation $a$ starts at some $i\le a-1$ and ends at some $j\ge b+1$. These events are disjoint across $(i,j)$, so their probabilities add.
+\end{proof}
+The sum of boundary marginals over the window, $\sum_{c=a}^{b}P(b_c=1\mid y)$, is the expected number of boundaries in the window; it can exceed one and is not the probability of the window event. Boundary marginals conditional on the selected count, $P(b_h=1\mid y,\widehat k)$, sum to $\widehat k-1$; marginals mixed over $k$ sum to $E(k\mid y)-1$.

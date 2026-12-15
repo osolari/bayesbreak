@@ -1,0 +1,19 @@
+% T5. Shared statement (paper Section 5.1, book Chapter 7). Generated trees sync this file.
+A boundary-process interpretation applies to the hazard factor. Let changes occur on the physical axis as an inhomogeneous Poisson process with intensity $\lambda(v)\ge0$, and let the observations sit at $x_1\le\cdots\le x_n$. The cut $j$ between observations $j$ and $j+1$ carries a boundary exactly when at least one change falls in the gap $(x_j,x_{j+1}]$, because every change in that interval induces the same partition of the observations.
+
+\begin{proposition}[Poisson hazard on the observation gap]
+\label{prop:poisson-gap-hazard}
+Let $\Lambda_j=\int_{x_j}^{x_{j+1}}\lambda(v)\dd v$ for $j=1,\ldots,n-1$. The gap occupancies are independent Bernoulli variables with success probability $1-e^{-\Lambda_j}$, and conditional on exactly $k-1$ occupied gaps the occupied set has probability proportional to $\prod_{j\text{ occupied}}h(j)$ with
+\begin{equation}
+ h(j)=e^{\Lambda_j}-1 .
+\label{eq:poisson-hazard}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\textbf{Step 1 (independent gaps).}
+The gaps $(x_j,x_{j+1}]$ are disjoint, so the Poisson counts in them are independent with means $\Lambda_j$; a gap is occupied with probability $1-e^{-\Lambda_j}$.
+\textbf{Step 2 (condition on the number of occupied gaps).}
+For a set $J$ of $k-1$ gaps, $P(\text{exactly }J\text{ occupied})=\prod_{j\in J}(1-e^{-\Lambda_j})\prod_{j\notin J}e^{-\Lambda_j}=\prod_{j}e^{-\Lambda_j}\prod_{j\in J}(e^{\Lambda_j}-1)$. The first product does not depend on $J$, so conditioning on $|J|=k-1$ leaves weights proportional to $\prod_{j\in J}(e^{\Lambda_j}-1)$.
+\end{proof}
+
+The integral runs over the gap between neighbouring observations, not over the cell $(u_{j-1},u_j]$ of candidate cut coordinates that surrounds an observation; integrating over the cell would spread a single large gap over the two cuts adjacent to it. Constant intensity and equal spacing recover the index-uniform fixed-count boundary prior when $c_u\equiv1$. For a small integrated intensity, $e^{\Lambda_j}-1=\Lambda_j+O(\Lambda_j^2)$, so a hazard proportional to the gap width is the first-order form of Equation~\eqref{eq:poisson-hazard}. Equation~\eqref{eq:poisson-hazard} does not justify multiplying a segment likelihood by its physical length; a duration-dependent cohesion is a separate prior choice.

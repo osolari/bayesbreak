@@ -11,15 +11,15 @@ estimating a piecewise-constant signal or predicting future observations
 \citep{barry1992ppm,barry1993bayesCP,fearnhead2006exact,hutter2006bpcr}.
 
 For an offline changepoint model with independent segment parameters and a
-factorizing partition prior, the probability of a partition is a product of
+factorising partition prior, the probability of a partition is a product of
 integrated segment likelihoods and local prior terms. Dynamic programming
 then sums these products without enumerating every partition
 \citep{barry1992ppm,fearnhead2006exact,hutter2006bpcr}. This formulation is
 well established. Its practical use across heterogeneous outcomes depends on
 calculating segment marginal likelihoods with the correct sampling-model
-normalization and integrating the partition prior with the same care.
+normalisation and integrating the partition prior with the same care.
 
-\BayesBreak develops a generalized hierarchical formulation of this model.
+\BayesBreak develops a generalised hierarchical formulation of this model.
 For regular exponential-family observations with proper conjugate priors,
 segment marginal likelihoods and posterior moments follow from cumulative
 sufficient statistics. The resulting partition recursions do not depend on
@@ -37,30 +37,43 @@ The contributions of this paper are as follows.
   sampling models with known exposure, trial-count, and precision descriptors,
   explicitly distinguishing ordinary marginal likelihoods from powered
   likelihood integrals. The calculation provides segment marginal likelihoods
-  and the posterior moments required for Bayesian piecewise-constant regression.
-\item We derive normalized sum-product recursions for the segment-count
+  and the posterior moments required for Bayesian piecewise-constant regression,
+  and extends to segment-specific variances (normal-inverse-gamma) and to
+  overdispersed counts (beta-binomial) (Theorem~\ref{thm:block-integration},
+  Proposition~\ref{prop:nig-family}; Sections~\ref{sec:e00} and~\ref{sec:e02}).
+\item We derive normalised sum-product recursions for the segment-count
   posterior, ordered and unordered changepoint marginals, and posterior signal
   moments. We also derive a separate max-sum recursion for joint MAP
   segmentation, with immediate proofs of the identities and decision rules.
+  Every functional that is additive over segments, including exact
+  probabilities of a boundary within a window, follows from one table of
+  segment probabilities computed in the same $O(k_{\max}n^2)$ time
+  (Theorem~\ref{thm:sum-product}, Propositions~\ref{prop:window-events}
+  and~\ref{prop:loss-bayes-action}; Sections~\ref{sec:e00} and~\ref{sec:e01}).
 \item We extend the local-factor model to physical segment lengths and
-  candidate-boundary weights, and to the exact pooling of independently sampled
-  sequences under a common segmentation.
+  candidate-boundary weights, derive the boundary hazard implied by a Poisson
+  change process on the observation gaps, show that evidence ratios between
+  normalised partition priors are Bayes factors, and treat the exact pooling
+  of independently sampled sequences under a common segmentation
+  (Propositions~\ref{prop:poisson-gap-hazard} and~\ref{prop:bayes-factor-priors},
+  Theorem~\ref{thm:shared-consistency-paper}; Sections~\ref{sec:e03} and~\ref{sec:e04}).
 \item We study known-group pooling and a finite latent-template criterion for
-  unknown groups. A Jensen minorization leads to alternating allocation and
+  unknown groups. A Jensen minorisation leads to alternating allocation and
   responsibility-weighted optimal-partition updates, with monotonicity for the
-  specified objective rather than a claim of full Bayesian mixture inference.
-\item We analyze the effect of segment marginal-likelihood approximation error
+  specified objective, and we show that the criterion equals a finite-mixture
+  log likelihood plus a template-prior term counted once per sequence
+  (Theorem~\ref{thm:template-monotonicity-paper},
+  Proposition~\ref{prop:score-mixture}; Section~\ref{sec:e05}).
+\item We analyse the effect of segment marginal-likelihood approximation error
   on partition probabilities and posterior odds. The analysis is conditional
   on a uniform bound across admissible segments, not on a numerical method's
-  name or an unverified finite-sample error estimate.
+  name or an unverified finite-sample error estimate; one-sided bounds halve
+  the perturbation, and a max-sum certificate computed from block-level errors
+  bounds it along the worst admissible path (Theorem~\ref{thm:stability-paper},
+  Corollary~\ref{cor:one-sided-errors}, Proposition~\ref{prop:error-certificate}; Section~\ref{sec:e06}).
 \end{enumerate}
 
-The experiments examine simulation recovery, posterior calibration, numerical
-approximations, computation time, and applications to well-log measurements,
-array-CGH, and methylation. Existing results are reported
-separately from the additional experiments specified in
-Section~\ref{sec:experimental-design}. The latter are planned evaluations and
-are not used to support conclusions about accuracy or comparative performance.
+The experiments examine exactness against enumeration, simulation recovery and calibration, five observation families, design-aware priors, shared and latent-group segmentation, nonconjugate approximations, misspecification, prediction and computation time, and three real datasets (well-log measurements, array CGH and CpG methylation) with model sets and held-out comparisons declared before fitting. Every design was fixed before its data were generated or fitted (Section~\ref{sec:experimental-design}).
 
 Section~\ref{sec:related} reviews the relevant statistical literature.
 Section~\ref{sec:setup} defines the sampling model, partition, and inferential

@@ -6,17 +6,17 @@
 For a regular exponential family, likelihood contributions can be represented through sufficient
 statistics, a natural parameter, and a log-partition function. Conjugate priors for exponential
 families preserve the natural form of the posterior and express integrated likelihoods through
-normalizing-constant ratios \citep{diaconis1979conjugate,bernardo1994bayesian}. This is established
+normalising-constant ratios \citep{diaconis1979conjugate,bernardo1994bayesian}. This is established
 Bayesian theory, not a new property of \BayesBreak. Its role here is to provide exact segment
 marginal likelihoods and posterior moments for every candidate interval when the required
-normalizers are finite. Exposure in Poisson sampling and trial counts in Binomial sampling enter the
+normalisers are finite. Exposure in Poisson sampling and trial counts in Binomial sampling enter the
 likelihood through family-specific sufficient summaries; they are not generic likelihood weights.
 
 \section{Product-partition models and exact Bayesian changepoint inference}
 Product-partition models assign a probability to a partition through products of segment cohesion
 terms and combine this prior with segmentwise integrated likelihoods
 \citep{barry1992ppm,barry1993bayesCP}. Exact Bayesian multiple-changepoint recursions exploit the
-same factorization to sum over possible previous changepoints and compute posterior distributions
+same factorisation to sum over possible previous changepoints and compute posterior distributions
 without enumerating every partition explicitly \citep{fearnhead2006exact}. Bayesian
 piecewise-constant regression further shows how partition averaging yields posterior regression
 curves, changepoint probabilities, and marginal likelihoods \citep{hutter2006bpcr}.
@@ -30,18 +30,18 @@ partition are stated separately because they solve different algebraic problems 
 the same segment scores.
 
 \section{Frequentist segmentation and alternative Bayesian computation}
-Frequentist methods optimize additive segment costs or multiscale criteria. Segment-neighborhood
-and optimal-partitioning algorithms provide exact minimizers for fixed segment counts or penalties
+Frequentist methods optimise additive segment costs or multiscale criteria. Segment-neighbourhood
+and optimal-partitioning algorithms provide exact minimisers for fixed segment counts or penalties
 \citep{auger1989segment,jackson2005optpart}; pruned dynamic programming and PELT reduce practical
 cost under additional conditions \citep{rigaill2010pruned,killick2012pelt}. Total-variation and
-fused-lasso estimators use convex regularization, including group penalties for multiple sequences
+fused-lasso estimators use convex regularisation, including group penalties for multiple sequences
 \citep{rudin1992rof,tibshirani2005fused,bleakley2011groupfused}. SMUCE and wild binary segmentation
 provide multiscale or recursive detection procedures with different inferential targets
 \citep{frick2014smuce,fryzlewicz2014wbs}. Circular binary segmentation is widely used for array-CGH
 analysis \citep{olshen2004cbs}. These procedures are relevant comparators but do not, without
 additional construction, return the same posterior distribution over partitions.
 
-When segment parameters cannot be marginalized or the dependence structure is not amenable to a
+When segment parameters cannot be marginalised or the dependence structure is not amenable to a
 finite recursion, reversible-jump Markov chain Monte Carlo and other trans-dimensional sampling
 methods provide a general Bayesian alternative \citep{green1995rjMCMC,denison1998bayesian}. Bayesian
 online changepoint detection instead filters a run-length distribution as data arrive and solves a
@@ -49,7 +49,7 @@ different online problem \citep{adamsmackay2007bocpd}. \BayesBreak is an offline
 method.
 
 \section{Irregular designs and design-dependent partition priors}
-Product-partition models have been generalized so that cohesion depends on covariates or other
+Product-partition models have been generalised so that cohesion depends on covariates or other
 predictors \citep{park2010gppm,muller2011ppmx}. In changepoint problems, irregular observation
 coordinates affect the prior plausibility of segment lengths and boundary locations. This book
 therefore distinguishes a segment-cohesion factor $c_u(i,j)$ from an interior-boundary hazard
@@ -73,10 +73,10 @@ is an exact hierarchical model under those assumptions, not a claim to encompass
 partial synchrony or dependence among sequence-specific changepoints. Known groups repeat the
 calculation within each group.
 
-\section{Latent groups and optimization}
+\section{Latent groups and optimisation}
 Model-based clustering of longitudinal or ordered data with common structural changes is relevant
 prior work for clustering sequences through changepoint patterns
-\citep{corradin2026commonstructural}. Finite-mixture identifiability results concern normalized
+\citep{corradin2026commonstructural}. Finite-mixture identifiability results concern normalised
 component distributions \citep{teicher1963identifiability}, and the EM algorithm concerns
 likelihoods or objectives for which the auxiliary-function construction is valid
 \citep{dempster1977em}.
@@ -85,10 +85,10 @@ The latent-group calculation in this book is stated more narrowly. It defines a 
 \[
 \mathcal F(\pi,\tau)=\sum_s\log\!\left\{\sum_g\pi_gS_s(\tau_g)\right\},
 \]
-where $S_s(\tau_g)$ is a positive sequence-template score. A Jensen minorizer yields auxiliary
-allocation weights; exact maximization of the minorizer over template partitions uses a
+where $S_s(\tau_g)$ is a positive sequence-template score. A Jensen minoriser yields auxiliary
+allocation weights; exact maximisation of the minoriser over template partitions uses a
 responsibility-weighted max-sum recursion. The proof establishes monotone ascent of this stated
-criterion. It does not establish that $S_s(\tau_g)$ is a normalized component density, identify a
+criterion. It does not establish that $S_s(\tau_g)$ is a normalised component density, identify a
 finite mixture, or average over uncertainty in the templates.
 
 \section{Nonconjugate segment models}
@@ -101,11 +101,11 @@ within $\varepsilon$ of a reference value, then partition marginal likelihoods a
 obey explicit bounds. The theorem does not supply a method-specific value of $\varepsilon$.
 
 \section{Position of the present work}
-The contribution is a generalized hierarchical Bayesian segmentation formulation built from
+The contribution is a generalised hierarchical Bayesian segmentation formulation built from
 established components whose assumptions are kept explicit. It combines:
 \begin{enumerate}
 \item exact segment integration for a class of conjugate exponential-family observation models;
-\item sum-product posterior computation and separate max-sum MAP optimization over ordered
+\item sum-product posterior computation and separate max-sum MAP optimisation over ordered
 partitions;
 \item priors for irregular designs that distinguish segment cohesion from boundary hazard;
 \item exact common-changepoint pooling for aligned conditionally independent sequences and known
@@ -114,15 +114,13 @@ groups;
 \item conditional propagation of numerical segment-score error; and
 \item family-specific posterior prediction and clearly defined changepoint metrics.
 \end{enumerate}
-The novelty claim is attached to this combined generalized method and its derivations, not to the
+The novelty claim is attached to this combined generalised method and its derivations, not to the
 prior existence of dynamic programming, exponential-family conjugacy, product partitions, or EM.
 
 \begin{figure}[H]
 \centering
-\resizebox{0.96\textwidth}{!}{\input{shared/figures/tikz/theory/theorem_dependency_map.tex}}
-\caption{Logical dependence of the principal results. Exact partition calculations require finite
-segment marginal likelihoods and factorized prior contributions. The nonconjugate result additionally
-requires a uniform segmentwise error bound.}
+\adjustbox{max width=\textwidth}{\input{shared/figures/tikz/theory/theorem_dependency_map.tex}}
+\caption{Dependence of the main statements. Local prior factors and block integration define the prior-adjusted block scores; the sum-product and max-sum recursions turn them into every other result.}
 \label{fig:theorem-dependency}
 \end{figure}
 

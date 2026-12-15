@@ -6,12 +6,12 @@
 A prediction path must dispatch to the fitted observation family's posterior predictive. It may not
 fall through to a Gaussian default. The exported model also carries a coordinate support interval.
 Coordinates outside that interval raise an error by default; a named extrapolation policy may be
-used only when its behavior and provenance are recorded.
+used only when its behaviour and provenance are recorded.
 
 \begin{figure}[H]
 \centering
-\resizebox{0.96\textwidth}{!}{\input{shared/figures/tikz/workflows/posterior_prediction_workflow.tex}}
-\caption{Posterior prediction and evaluation. The fitted observation family and coordinate support are checked before a proper score is evaluated.}
+\adjustbox{max width=\textwidth}{\input{shared/figures/tikz/workflows/prediction_protocol.tex}}
+\caption{Held-out prediction. Interior blocks are removed with both ends of the sequence kept, the model is fitted to the remaining coordinates, a partition is exported, held-out points are assigned to segments by a declared rule, and the family's posterior predictive is scored; models are compared by paired differences over identical splits.}
 \label{fig:posterior-prediction}
 \end{figure}
 
@@ -59,7 +59,7 @@ hyperparameters, and (iii) optionally a Bayesian curve representation
 
 Typical outputs are group log scores, posterior group probabilities, optional unit-level
 responsibilities, exported MAP signal values, Bayes-curve values, and optional pointwise
-uncertainty summaries. These prediction interfaces define the outputs consumed by the planned real-data prediction diagnostics in Section~\ref{sec:realdata}.
+uncertainty summaries. These interfaces produce the held-out scores reported for the simulations in Section~\ref{sec:e08} and for the real data in Chapter~\ref{ch:realdata}.
 
 We pause to fix two terms that have been used informally above and that recur throughout the rest of this section.
 
@@ -79,7 +79,7 @@ it is what downstream prediction routines (P1 and P2) consume.
 \label{def:bayes-curve}
 The \emph{Bayes curve} for a fitted group-specific model $\mathcal{M}_g$ evaluated at design
 point $x$ is the posterior mean of the latent piecewise-constant signal under the
-segment-marginalized posterior:
+segment-marginalised posterior:
 \[
 \widehat f^{\mathrm{Bayes}}_g(x) := \mathbb{E}\!\left[\, f(x)\ \big|\ y,\, \mathcal{M}_g\,\right]
 = \sum_{k=1}^{k_{\max}} P(k\mid y,\mathcal{M}_g)\,
@@ -105,7 +105,7 @@ of the default interface.
 The \emph{exported segmentation} (Definition~\ref{def:exported-segmentation}) and the
 \emph{Bayes curve} (Definition~\ref{def:bayes-curve}) are distinct objects with different
 operational meanings: the exported segmentation is a fixed piecewise-constant function with a
-discrete change-point structure that is convenient for downstream tasks (e.g.\ region labeling,
+discrete change-point structure that is convenient for downstream tasks (e.g.\ region labelling,
 hypothesis testing, set-valued prediction); the Bayes curve is a continuous mixture that integrates
 segmentation uncertainty and is the appropriate target when smooth predictive quantities are needed.
 
@@ -176,7 +176,7 @@ integrating or aggregating over each unit's internal observations.
 \{(x_i^{\mathrm{new}}, \mathbf{y}_i^{\mathrm{new}}, w_i^{\mathrm{new}})\}_{i=1}^m
 \]
 where each $\mathbf{y}_i^{\mathrm{new}}\in\mathbb{R}^d$ is a vector response (or a mixed
-discrete/continuous component vector). Two sub-cases are admitted: (C-i) a factorized EF
+discrete/continuous component vector). Two sub-cases are admitted: (C-i) a factorised EF
 across dimensions, and (C-ii) a joint multivariate EF with a single joint log-partition
 function and conjugate or approximate block routine.
 \end{description}
@@ -302,15 +302,15 @@ Under Assumption~\ref{ass:prediction-independence}, the dataset likelihood under
 \[
 \ell_g^{\text{MV}}(\mathcal{D}^{\text{new}}_{\text{mv}})=\sum_{u=1}^{U}\ell_{u g}.
 \]
-This is the direct multivariate generalization of \eqref{eq:group-lik-map} and corresponds to
+This is the direct multivariate generalisation of \eqref{eq:group-lik-map} and corresponds to
 the earlier ``fragment-level'' intuition, but is fully application-agnostic.
 
-\subsection{Vector-valued responses (Case C): factorized and multivariate EF scoring}
+\subsection{Vector-valued responses (Case C): factorised and multivariate EF scoring}
 \label{sec:prediction-multivariate-response}
 
 Suppose each observation is $\mathbf{y}_i=(y_{i1},\dots,y_{id})$.
 
-\paragraph{Factorized EF across dimensions (recommended default).}
+\paragraph{Factorised EF across dimensions (recommended default).}
 Assume conditional independence across dimensions given segment parameters:
 \[
 p(\mathbf{y}_i\mid \boldsymbol{\theta})
@@ -318,7 +318,7 @@ p(\mathbf{y}_i\mid \boldsymbol{\theta})
 \qquad
 p(\boldsymbol{\theta})=\prod_{\ell=1}^d p_\ell(\theta_\ell).
 \]
-Then all block evidences and posterior-predictive terms factorize over $\ell$, so
+Then all block evidences and posterior-predictive terms factorise over $\ell$, so
 log-likelihoods are sums over dimensions:
 \[
 \ell_g(\mathbf{y})=\sum_{\ell=1}^d \ell_{g,\ell}(y_{\cdot\ell}),
@@ -328,7 +328,7 @@ dimension $\ell$. Computationally, this costs $\mathcal{O}(d)$ per observation (
 
 \paragraph{Multivariate EF (when available).}
 If $(\mathbf{y}_i)$ admit a multivariate EF with conjugate prior on a joint parameter
-$\theta\in\mathbb{R}^p$, then the same ratio-of-normalizers structure applies with vector-valued
+$\theta\in\mathbb{R}^p$, then the same ratio-of-normalisers structure applies with vector-valued
 sufficient statistics. BayesBreak's DP layer remains unchanged; only the definition of $S_{ij}$
 and $Z(\alpha,\beta)$ changes.
 
@@ -345,7 +345,7 @@ P(g\mid \text{new})
 \]
 This yields a \emph{group membership likelihood vector} (the $\ell_g$) and a
 \emph{group membership posterior vector} (the $P(g\mid\text{new})$), matching the requested
-prediction behavior in an application-agnostic way.
+prediction behaviour in an application-agnostic way.
 
 \paragraph{Unit-wise membership (one group per unit).}
 If each multivariate unit $u$ is assumed to originate from one group, then define unit-wise
@@ -356,7 +356,7 @@ r_{u g}
 = \frac{\pi_g\exp(\ell_{u g})}{\sum_{g'=1}^G \pi_{g'}\exp(\ell_{u g'})},
 \label{eq:unit-resp}
 \end{equation}
-where $\ell_{u g}$ is given by \eqref{eq:unit-lik}. This is precisely the out-of-sample analog
+where $\ell_{u g}$ is given by \eqref{eq:unit-lik}. This is precisely the out-of-sample analogue
 of the E-step responsibilities in the latent-group model (Section~\ref{sec:latent-em}).
 
 \subsection{MAP signal evaluation given group membership}
@@ -418,9 +418,9 @@ if Case B, also unit responsibilities $\{r_{u g}\}$
     $\ell_g \leftarrow \sum_{u=1}^U \ell_{u g}$\;
   }
 }
-Compute $P(g\mid \text{new}) \propto \pi_g\exp(\ell_g)$ and normalize over $g$\;
+Compute $P(g\mid \text{new}) \propto \pi_g\exp(\ell_g)$ and normalise over $g$\;
 \If{\textbf{Case B}}{
-  Compute unit responsibilities $r_{u g}\propto \pi_g\exp(\ell_{u g})$ and normalize over $g$ for each $u$ (cf.\ \eqref{eq:unit-resp})\;
+  Compute unit responsibilities $r_{u g}\propto \pi_g\exp(\ell_{u g})$ and normalise over $g$ for each $u$ (cf.\ \eqref{eq:unit-resp})\;
 }
 \end{algorithm}
 
@@ -449,13 +449,13 @@ Predicted signal values at $X^\star$ (and optionally uncertainty)
 For Case A, prediction under a fixed group is $\mathcal{O}(m)$ after segment assignment
 ($\mathcal{O}(m\log k)$ worst case via binary search; often $\mathcal{O}(m)$ with a streaming pointer).
 For Case B, it is $\mathcal{O}(\sum_u R_u)$ per group, plus segment assignment for internal points.
-Vector-valued responses add a factor of $d$ in the factorized EF construction. Importantly,
+Vector-valued responses add a factor of $d$ in the factorised EF construction. Importantly,
 prediction does \emph{not} require rerunning the DP unless the optional resegmentation scoring
 mode is enabled.
-Membership posterior normalization is performed in log space by subtracting
-$\texttt{logsumexp}_g(\log\pi_g+\ell_g)$; unit responsibilities use the same normalization
+Membership posterior normalisation is performed in log space by subtracting
+$\texttt{logsumexp}_g(\log\pi_g+\ell_g)$; unit responsibilities use the same normalisation
 independently for each unit. Segment assignment is a numerical convention, not an inferential
-identity: implementations must record whether binary search, streaming pointers, nearest-neighbor
+identity: implementations must record whether binary search, streaming pointers, nearest-neighbour
 assignment, or a declared extrapolation rule was used for out-of-range query points.
 \subsection{Prediction diagnostics}
 \label{sec:prediction-diagnostics}
@@ -475,6 +475,4 @@ evaluate the probability-integral transform $u_i=F_g(y_i^{\text{new}}\mid\mathca
 Under correct calibration the $\{u_i\}$ are Uniform$(0,1)$; histograms or Kolmogorov--Smirnov
 summaries flag miscalibration (overconfident predictive widths show up as U-shaped histograms).
 \end{itemize}
-These diagnostics are cheap post-hoc checks. In this book they are planned outputs
-for the real-data analyses in Section~\ref{sec:experiments}; the planned per-case-study results tables
-identify the HLL and boundary-recovery fields that the completed analyses report.
+These diagnostics are cheap post-hoc checks; Chapters~\ref{ch:synthetic} and~\ref{ch:realdata} report the held-out log scores, interval coverage and randomised PIT values of the studies.

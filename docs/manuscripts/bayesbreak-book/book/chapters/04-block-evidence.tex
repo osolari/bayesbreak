@@ -1,6 +1,6 @@
 \chapter[Integrated block evidence]{Integrated block evidence\\ and posterior moments}
 \label{ch:block}
-\chapterpromise{One local interface covers exact conjugate families and clearly labeled deterministic quadrature without changing the global partition engine.}
+\chapterpromise{One local interface covers exact conjugate families and clearly labelled deterministic quadrature without changing the global partition engine.}
 
 \paragraph{Plate model (single segment).}
 For a block $(i,j]$ and conjugate hyperparameters $(\alpha_0,\beta_0)$, the generative model is
@@ -10,7 +10,7 @@ For a block $(i,j]$ and conjugate hyperparameters $(\alpha_0,\beta_0)$, the gene
 y_t\mid \theta \stackrel{\mathrm{ind}}{\sim} p(y_t\mid\theta,d_t) \text{ as in \eqref{eq:EFbasic}},\quad t\in\{i+1,\dots,j\}.
 \label{eq:plate-ef}
 \end{equation}
-The block evidence $A^{(0)}_{ij}$ is obtained by marginalizing $\theta$ out of \eqref{eq:plate-ef}.
+The block evidence $A^{(0)}_{ij}$ is obtained by marginalising $\theta$ out of \eqref{eq:plate-ef}.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
@@ -23,7 +23,7 @@ The block evidence $A^{(0)}_{ij}$ is obtained by marginalizing $\theta$ out of \
   \edge {w} {y}
   \plate {plate1} {(y)} {$t\in(i,j]$}
 \end{tikzpicture}
-\caption[Single conjugate EF block plate model]{Plate model for a single conjugate EF block. Shaded nodes are observed; unshaded are latent; point nodes are fixed hyperparameters and family descriptors or power weights. Marginalizing $\theta$ gives $A^{(0)}_{ij}$.}
+\caption[Single conjugate EF block plate model]{Plate model for a single conjugate EF block. Shaded nodes are observed; unshaded are latent; point nodes are fixed hyperparameters and family descriptors or power weights. Marginalising $\theta$ gives $A^{(0)}_{ij}$.}
 \label{fig:plate-ef}
 \end{figure}
 
@@ -60,13 +60,13 @@ Multiplying the powered likelihood contributions gives
 \]
 After multiplication by the prior, the terms depending on $\theta$ are exactly the conjugate kernel
 with updated hyperparameters $\alpha_0+S_{ij}$ and $\beta_0+W_{ij}$. Integrating this kernel yields
-its normalizer and hence Equation~\eqref{eq:A0}. Division by that evidence gives the updated
+its normaliser and hence Equation~\eqref{eq:A0}. Division by that evidence gives the updated
 posterior. Finally, inserting $m_\star(\theta)^r$ into the same integral factors it as the evidence times
 the corresponding posterior moment, provided the moment is finite.
 \end{proof}
 
 \begin{remark}[Scope of ``exact'']
-The theorem is exact for the stated powered/exposure-aware model. It does not authorize treating an
+The theorem is exact for the stated powered/exposure-aware model. It does not authorise treating an
 arbitrary sample weight as exposure, a Binomial trial count as a likelihood power, or an
 approximate numerical integral as a conjugate closed form.
 \end{remark}
@@ -116,11 +116,11 @@ $A^{(2)}_{ij}=A^{(0)}_{ij}\,\big(\mathbb{V}[\mu\mid y_{(i,j]}]+\mathbb{E}[\mu\mi
 \begin{proof}
 Multiplying the weighted Gaussian likelihood by the Gaussian prior produces a quadratic kernel in
 $\mu$. Completing the square gives posterior precision $\rho^{-2}+W_{ij}/\sigma^2$, posterior mean
-$\nu_B$, and the stated normalizing-factor ratio. Multiplying the evidence by the first two moments
+$\nu_B$, and the stated normalising-factor ratio. Multiplying the evidence by the first two moments
 of $\mathcal N(\nu_B,\rho_B^2)$ yields the moment numerators.
 \end{proof}
 
-The proof specializes Theorem~\ref{thm:ef-integral} to the Gaussian--Gaussian conjugate pair with weighted base measure.
+The proof specialises Theorem~\ref{thm:ef-integral} to the Gaussian--Gaussian conjugate pair with weighted base measure.
 
 \paragraph{Implementation.}
 Algorithm~\ref{alg:gaussian-block} gives a numerically stable implementation of the Gaussian block log-evidence and posterior moments using cumulative weighted sums.
@@ -142,6 +142,10 @@ $\mu_{\text{mean}}\leftarrow (\rho^2 S+\sigma^2\nu)/\kappa$;\quad
 $\mu_{\text{var}}\leftarrow \sigma^2\rho^2/\kappa$\;
 \KwOut{$A0$, $\mu_{\text{mean}}$, $\mu_{\text{var}}$}
 \end{algorithm}
+
+\subsection{Gaussian with segment-specific variance (normal-inverse-gamma)}
+\label{sec:family-nig}
+\input{shared/theory/nig_family.tex}
 
 \subsection{Poisson with exposure}
 \label{sec:family-poisson}
@@ -168,10 +172,10 @@ rate $b_0+W_{ij}$. Integrating the kernel gives the evidence; its ordinary momen
 moment numerators.
 \end{proof}
 
-The proof specializes Theorem~\ref{thm:ef-integral} to the Gamma--Poisson conjugate pair.
+The proof specialises Theorem~\ref{thm:ef-integral} to the Gamma--Poisson conjugate pair.
 
 \paragraph{Implementation.}
-Algorithm~\ref{alg:poisson-block} summarizes the Poisson-with-exposure block evidence computation (and associated posterior summaries) in a form that matches the BayesBreak block-evidence interface.
+Algorithm~\ref{alg:poisson-block} summarises the Poisson-with-exposure block evidence computation (and associated posterior summaries) in a form that matches the BayesBreak block-evidence interface.
 
 \begin{algorithm}[H]
 \caption{PoissonBlock$(y,w,i,j,a_0,b_0)$}
@@ -210,11 +214,11 @@ with moment numerators $A^{(r)}_{ij}=A^{(0)}_{ij}\,\mathbb{E}[p^r\mid y_{(i,j]}]
 \begin{proof}
 Collecting success and failure powers gives
 $p^{C_{ij}}(1-p)^{M_{ij}-C_{ij}}$ times the product of binomial coefficients. Multiplication by the
-Beta prior gives a Beta$(a_0+C_{ij},b_0+M_{ij}-C_{ij})$ kernel. The ratio of Beta normalizers is the
+Beta prior gives a Beta$(a_0+C_{ij},b_0+M_{ij}-C_{ij})$ kernel. The ratio of Beta normalisers is the
 evidence, and Beta moments yield the remaining formulas.
 \end{proof}
 
-The proof specializes Theorem~\ref{thm:ef-integral} to the Beta--Binomial conjugate pair.
+The proof specialises Theorem~\ref{thm:ef-integral} to the Beta--Binomial conjugate pair.
 
 \paragraph{Implementation.}
 Algorithm~\ref{alg:binomial-block} provides pseudocode for Binomial/Bernoulli block evidence evaluation under Beta conjugacy, along with posterior mean/variance computations used for segment-wise moments and MAP/Bayes curve summaries.
@@ -234,6 +238,10 @@ $p_{\text{var}}\leftarrow \frac{(a_0+C)(b_0+M-C)}
 \KwOut{$A0$, $p_{\text{mean}}$, $p_{\text{var}}$}
 \end{algorithm}
 
+\subsection{Overdispersed binomial counts (beta-binomial)}
+\label{sec:family-betabinomial}
+\input{shared/theory/betabinomial_family.tex}
+
 \subsection{Negative-Binomial block (overdispersed counts) with fixed dispersion}
 \label{sec:nb-block}
 
@@ -251,9 +259,9 @@ and the moment numerators $A^{(r)}_{ij}$ on the observation-mean scale are obtai
 Beta posterior moments via the count-mean transformation $m_*(p)=r_*(1-p)/p$.
 \end{proposition}
 \begin{proof}
-Under the displayed parameterization, the block likelihood is the product of combinatorial terms
+Under the displayed parameterisation, the block likelihood is the product of combinatorial terms
 times $p^{N_{ij}}(1-p)^{C_{ij}}$. Multiplication by the Beta prior therefore updates its two shape
-parameters to $a_0+N_{ij}$ and $b_0+C_{ij}$. Integration gives the Beta-normalizer ratio. The
+parameters to $a_0+N_{ij}$ and $b_0+C_{ij}$. Integration gives the Beta-normaliser ratio. The
 observation-scale moments follow by integrating $r_*(1-p)/p$ and its square, which requires the
 stated posterior-shape conditions.
 \end{proof}
@@ -272,7 +280,7 @@ can be layered on top.
 \end{remark}
 
 \paragraph{Implementation.}
-Algorithm~\ref{alg:nb-block} summarizes the Negative-Binomial block computation in the same
+Algorithm~\ref{alg:nb-block} summarises the Negative-Binomial block computation in the same
 interface as Algorithms~\ref{alg:gaussian-block}--\ref{alg:binomial-block}.
 
 \begin{algorithm}[H]
@@ -315,7 +323,7 @@ A $Q$-node Gauss--Legendre rule on $(0,1)$ gives the deterministic approximation
 \widehat A^{(r)}_{ij}
 = \sum_{q=1}^Q w_q^{\mathrm{GL}}\,\mu_q^r\,\exp\{\ell_{ij}(\mu_q)+\log\pi(\mu_q)\}.
 \]
-Its convergence and error rate depend on the endpoint behavior and regularity of the transformed
+Its convergence and error rate depend on the endpoint behaviour and regularity of the transformed
 integrand. No monotonicity in $Q$ and no routine-wide algebraic rate are asserted here.
 \end{proposition}
 \begin{proof}
@@ -329,7 +337,7 @@ $(-1,1)$ to $(0,1)$.
 \begin{remark}[Quadrature error assessment]
 \label{rem:beta-quadrature-stability}
 The block log-posterior $\ell_{ij}(\mu)+\log\pi(\mu)$ is not generally log-concave and may have
-non-smooth endpoint behavior after exponentiation. Implementations therefore compare nested node
+non-smooth endpoint behaviour after exponentiation. Implementations therefore compare nested node
 counts or an independently more accurate reference calculation, evaluate in log space, and inspect
 endpoint contributions. A certified error statement must be tied to the chosen transformation,
 node rule, and integrand regularity.
@@ -357,14 +365,18 @@ $\mu_{\text{var}}\leftarrow S_2/S_0 - (\mu_{\text{mean}})^2$\;
 \KwOut{$A0$, $\mu_{\text{mean}}$, $\mu_{\text{var}}$}
 \end{algorithm}
 
+\subsection{Empirical-Bayes hyperparameters}
+\label{sec:families-eb}
+\input{shared/theory/empirical_bayes_defaults.tex}
+
 \subsection{Summary of block families}
 \label{sec:families-summary}
 Table~\ref{tab:family-summary} collects the block families derived in this section in a single
-reference view. The conjugate rows expose closed-form ratios of normalizers, while the
+reference view. The conjugate rows expose closed-form ratios of normalisers, while the
 Beta-observation row supplies deterministic quadrature values. In both cases the DP layer of
 Section~\ref{sec:dp} only requires a compatible block-evidence array and is invariant to the
 family used to fill that array. Numerical-implementation guidance common to all families
-(log-space arithmetic, \texttt{logsumexp} normalization, prefix-sum ordering, and sanity checks
+(log-space arithmetic, \texttt{logsumexp} normalisation, prefix-sum ordering, and sanity checks
 on the DP outputs) is collected in the implementation checklist of
 Section~\ref{sec:alg-checklist}; every numerical routine in this section and in
 Section~\ref{sec:nonconj} should be read against that checklist.
@@ -378,16 +390,18 @@ Section~\ref{sec:nonconj} should be read against that checklist.
 Family & Prior & Posterior & Block evidence $A^{(0)}_{ij}$ & Mean $\mathbb{E}[m_\star(\theta)|(i,j]]$ \\
 \midrule
 Gaussian$(\mu,\sigma^2/w)$ & $\mathcal{N}(\nu,\rho^2)$ & $\mathcal{N}(\nu_B,\rho_B^2)$ & closed-form normal ratio & $(\rho^2 S+\sigma^2\nu)/\kappa$ \\
+Gaussian$(\mu,\sigma^2/w)$ & $\mathcal N(\nu,\sigma^2/\kappa_0)\,\mathrm{IG}(a_0,b_0)$ & $\mathcal N\mathrm{IG}(\nu_B,\kappa_B,a_B,b_B)$ & Equation~\eqref{eq:nig-evidence} & $\nu_B$ \\
 Poisson$(\lambda w)$ & $\mathrm{Gamma}(a_0,b_0)$ & $\mathrm{Gamma}(a_0+C,b_0+W)$ & $\propto b_0^{a_0}\Gamma(a_0+C)/(b_0+W)^{a_0+C}$ & $(a_0+C)/(b_0+W)$ \\
 Binomial$(m,p)$ & $\mathrm{Beta}(a_0,b_0)$ & $\mathrm{Beta}(a_0+C,b_0+M-C)$ & $B(a_0+C,b_0+M-C)/B(a_0,b_0)$ & $(a_0+C)/(a_0+b_0+M)$ \\
+BetaBin$(N,\phi\mu,\phi(1-\mu))$ & $\mathrm{Beta}(a_0,b_0)$ & (1D quadrature) & trapezoid rule in $\operatorname{logit}\mu$ & from quadrature \\
 NegBin$(r,p)$ & $\mathrm{Beta}(a_0,b_0)$ & $\mathrm{Beta}(a_B,b_B)$ & $B(a_B,b_B)/B(a_0,b_0)$ & $r_\ast b_B/(a_B-1)$ \\
 Beta-obs$(\mu,\phi_t)$ & $\mathrm{Beta}(a_0,b_0)$ & (1D quadrature) & Gauss--Legendre nodes & from quadrature \\
 \bottomrule
 \end{tabular}%
 }
 \caption{Block families derived in Section~\ref{sec:families}. Base-measure factor
-$\exp\{H_{ij}\}$ is implicit in the conjugate rows. The first three rows are closed-form
-conjugate examples; the Negative-Binomial row distinguishes parameter-scale Beta moments from the
+$\exp\{H_{ij}\}$ is implicit in the conjugate rows. The Gaussian, normal-inverse-gamma, Poisson and Binomial rows are closed-form
+conjugate examples; the beta-binomial row uses one-dimensional quadrature; the Negative-Binomial row distinguishes parameter-scale Beta moments from the
 observation-mean target; and the Beta-observation row is non-conjugate but remains compatible with
 the DP layer through one-dimensional quadrature. This is a derivation/reference table; no source
 CSV is associated with it.}

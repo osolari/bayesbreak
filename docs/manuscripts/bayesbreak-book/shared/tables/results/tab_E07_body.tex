@@ -1,0 +1,27 @@
+\begin{tabular}{lllcccc}\toprule
+Data & Fitted model & Missing & F1 at $\tau=3$ & $\widehat k=k^\ast$ & $P(k=k^\ast\mid y)$ & mean $\widehat k-k^\ast$\\\midrule
+Gaussian & Gaussian & none & 0.918 [0.881, 0.950] & 0.96 & 0.764 & +0.04\\
+Gaussian & Gaussian & MCAR 10\% & 0.909 [0.870, 0.946] & 0.97 & 0.749 & +0.03\\
+Gaussian & Gaussian & MCAR 30\% & 0.809 [0.760, 0.856] & 0.97 & 0.752 & +0.03\\
+Gaussian & Gaussian & block of 38 & 0.721 [0.659, 0.783] & 0.97 & 0.741 & +0.04\\
+\addlinespace[2pt]
+Student $t_3$ & Gaussian$^\dagger$ & none & 0.767 [0.721, 0.814] & 0.53 & 0.434 & +1.19\\
+Student $t_3$ & Gaussian$^\dagger$ & MCAR 10\% & 0.804 [0.758, 0.848] & 0.61 & 0.499 & +0.85\\
+Student $t_3$ & Gaussian$^\dagger$ & MCAR 30\% & 0.737 [0.684, 0.788] & 0.61 & 0.480 & +0.88\\
+Student $t_3$ & Gaussian$^\dagger$ & block of 38 & 0.685 [0.629, 0.744] & 0.67 & 0.520 & +0.86\\
+\addlinespace[2pt]
+Neg.\ binomial & Poisson$^\dagger$ & none & 0.525 [0.472, 0.580] & 0.29 & 0.178 & +2.22\\
+Neg.\ binomial & Poisson$^\dagger$ & MCAR 10\% & 0.454 [0.401, 0.506] & 0.32 & 0.202 & +2.05\\
+Neg.\ binomial & Poisson$^\dagger$ & MCAR 30\% & 0.433 [0.373, 0.495] & 0.36 & 0.210 & +1.62\\
+Neg.\ binomial & Poisson$^\dagger$ & block of 38 & 0.443 [0.380, 0.505] & 0.36 & 0.205 & +1.91\\
+\addlinespace[2pt]
+Neg.\ binomial & Neg.\ binomial & none & 0.709 [0.636, 0.774] & 0.97 & 0.678 & +0.03\\
+Neg.\ binomial & Neg.\ binomial & MCAR 10\% & 0.698 [0.638, 0.758] & 0.98 & 0.685 & +0.02\\
+Neg.\ binomial & Neg.\ binomial & MCAR 30\% & 0.595 [0.525, 0.660] & 0.98 & 0.640 & -0.04\\
+Neg.\ binomial & Neg.\ binomial & block of 38 & 0.582 [0.518, 0.645] & 0.95 & 0.644 & +0.01\\
+\addlinespace[2pt]
+Beta-binomial & Binomial$^\dagger$ & none & 0.464 [0.431, 0.500] & 0.06 & 0.043 & +5.34\\
+Beta-binomial & Binomial$^\dagger$ & MCAR 10\% & 0.458 [0.428, 0.492] & 0.04 & 0.025 & +5.36\\
+Beta-binomial & Binomial$^\dagger$ & MCAR 30\% & 0.474 [0.431, 0.522] & 0.12 & 0.065 & +4.92\\
+Beta-binomial & Binomial$^\dagger$ & block of 38 & 0.365 [0.327, 0.406] & 0.07 & 0.039 & +5.52\\
+\bottomrule\end{tabular}

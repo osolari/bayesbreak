@@ -1,0 +1,30 @@
+% S7. How block-score errors reach posterior odds (replaces segment_error_propagation).
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % ---------------- a path and its block errors ----------------
+  \node[shead, anchor=west] at (0,3.95) {Errors add along a partition path};
+  \draw[black!55, line width=0.4pt] (0,0.9) -- (6.3,0.9);
+  \foreach \x/\lab in {0/$t_0$, 1.5/$t_1$, 3.6/$t_2$, 4.6/$t_3$, 6.3/$t_4$}{
+    \draw[black, line width=0.5pt] (\x,0.82) -- (\x,0.98);
+    \node[font=\footnotesize, anchor=north] at (\x,0.8) {\lab};
+  }
+  \foreach \a/\b/\e/\lab in {0/1.5/0.55/{\varepsilon_{t_0t_1}}, 1.5/3.6/1.35/{\varepsilon_{t_1t_2}}, 3.6/4.6/0.35/{\varepsilon_{t_2t_3}}, 4.6/6.3/0.85/{\varepsilon_{t_3t_4}}}{
+    \fill[bbSteel!22] (\a+0.04,0.95) rectangle (\b-0.04,0.95+\e);
+    \draw[bbSteel, line width=0.7pt] (\a+0.04,0.95+\e) -- (\b-0.04,0.95+\e);
+    \node[font=\scriptsize, anchor=south] at ({(\a+\b)/2},0.95+\e) {$\lab$};
+  }
+  \node[font=\footnotesize, anchor=north west, align=left, text width=6.4cm] at (0,0.3)
+    {A $k$-block path changes by at most $\sum_q\varepsilon_{t_{q-1}t_q}$. The certificate $E_k$ is the largest such sum over all $k$-block paths, found by one max-sum pass over the table $\varepsilon_{ij}$; $E_k\le k\max_{ij}\varepsilon_{ij}$.};
+
+  % ---------------- the three bounds ----------------
+  \node[shead, anchor=west] at (6.95,3.95) {Resulting bounds on log-odds};
+  \node[anchor=north west, inner sep=0pt, font=\footnotesize] at (6.95,3.55) {%
+    \renewcommand{\arraystretch}{1.35}%
+    \begin{tabular}{@{}l@{\hspace{7pt}}c@{\hspace{7pt}}c@{}}
+      block errors & count $k$ vs $k'$ & boundary at fixed $k$\\\hline
+      $|\ell_{ij}-\widehat\ell_{ij}|\le\varepsilon$ & $(k+k')\,\varepsilon$ & $2k\,\varepsilon$\\
+      $0\le\ell_{ij}-\widehat\ell_{ij}\le\varepsilon$ & $\max(k,k')\,\varepsilon$ & $k\,\varepsilon$\\
+      $|\ell_{ij}-\widehat\ell_{ij}|\le\varepsilon_{ij}$ & $E_k+E_{k'}$ & $2E_k$\\\hline
+    \end{tabular}};
+  \node[font=\scriptsize, anchor=north west, align=left, text width=7.8cm, text=black!75] at (6.95,1.45)
+    {rows: uniform two-sided error (\RefStability); a certified lower bound such as Jaakkola--Jordan (Corollary~\ref*{cor:one-sided-errors}); block-specific bounds (Proposition~\ref*{prop:error-certificate})};
+\end{tikzpicture}

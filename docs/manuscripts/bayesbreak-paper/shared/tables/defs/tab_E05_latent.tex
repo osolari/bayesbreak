@@ -1,1 +1,7 @@
-\input{shared/tables/results/tab_E05_latent.tex}
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption[Finite-template score clustering]{Finite-template score clustering: $n=180$, five restarts, 50 datasets per cell. Accuracy is label-permutation invariant; ARI is the adjusted Rand index (undefined for $G=1$); the last column is the share of datasets in which the best restart returned two identical templates. Intervals are 95\% bootstrap intervals over datasets. All 900 objective traces were non-decreasing.}
+\label{tab:E05-latent}
+\adjustbox{max width=\textwidth}{\input{shared/tables/results/tab_E05_body.tex}}
+\end{table}

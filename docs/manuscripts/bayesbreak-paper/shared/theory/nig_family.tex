@@ -1,0 +1,32 @@
+% Shared statement (paper and book): normal-inverse-gamma segment model.
+When the noise variance differs between segments, or is not known, the normal-inverse-gamma prior keeps the block integral in closed form.
+\begin{proposition}[Normal-inverse-gamma evidence and signal moments]
+\label{prop:nig-family}
+Suppose $y_r\mid\mu,\sigma^2\sim\mathcal N(\mu,\sigma^2/w_r)$ independently with known $w_r>0$, $\mu\mid\sigma^2\sim\mathcal N(\nu,\sigma^2/\kappa_0)$ and $\sigma^2\sim\mathrm{IG}(a_0,b_0)$, where $\kappa_0,a_0,b_0>0$. On a block $B$ of $N_B$ observations let $W_B=\sum_{r\in B}w_r$, $\bar y_B=W_B^{-1}\sum_{r\in B}w_ry_r$, $Q_B=\sum_{r\in B}w_r(y_r-\bar y_B)^2$ and
+\begin{align*}
+\kappa_B&=\kappa_0+W_B, & \nu_B&=\frac{\kappa_0\nu+W_B\bar y_B}{\kappa_B},\\
+a_B&=a_0+\frac{N_B}{2}, & b_B&=b_0+\frac12\Bigl\{Q_B+\frac{\kappa_0W_B}{\kappa_B}(\bar y_B-\nu)^2\Bigr\}.
+\end{align*}
+Then $\sigma^2\mid y_B\sim\mathrm{IG}(a_B,b_B)$, $\mu\mid\sigma^2,y_B\sim\mathcal N(\nu_B,\sigma^2/\kappa_B)$, and
+\begin{equation}
+\begin{split}
+\log A^{(0)}_B={}&-\frac{N_B}{2}\log(2\pi)+\frac12\sum_{r\in B}\log w_r+\frac12\log\frac{\kappa_0}{\kappa_B}\\
+&+a_0\log b_0-a_B\log b_B+\log\Gamma(a_B)-\log\Gamma(a_0).
+\end{split}
+\label{eq:nig-evidence}
+\end{equation}
+With $m_\star(\mu)=\mu$ the first signal moment is $\nu_B$, and for $a_B>1$ the second is $\nu_B^2+b_B/\{(a_B-1)\kappa_B\}$.
+\end{proposition}
+\begin{proof}
+\textbf{Step 1 (condition on the variance).}
+For fixed $\sigma^2$, the identity $\sum_{r\in B}w_r(y_r-\mu)^2=Q_B+W_B(\mu-\bar y_B)^2$ and completion of the square in $\mu$ against the prior $\mathcal N(\nu,\sigma^2/\kappa_0)$ give posterior precision $\kappa_B/\sigma^2$, posterior mean $\nu_B$ and
+\[
+p(y_B\mid\sigma^2)=(2\pi\sigma^2)^{-N_B/2}\Bigl(\prod_{r\in B}w_r^{1/2}\Bigr)\Bigl(\frac{\kappa_0}{\kappa_B}\Bigr)^{1/2}\exp\Bigl\{-\frac{b_B-b_0}{\sigma^2}\Bigr\},
+\]
+because $\kappa_0(\mu-\nu)^2+W_B(\mu-\bar y_B)^2=\kappa_B(\mu-\nu_B)^2+\kappa_0W_B(\bar y_B-\nu)^2/\kappa_B$.
+\textbf{Step 2 (integrate the variance).}
+Multiplying by the inverse-gamma density $b_0^{a_0}\Gamma(a_0)^{-1}(\sigma^2)^{-a_0-1}e^{-b_0/\sigma^2}$ leaves the kernel $(\sigma^2)^{-a_B-1}e^{-b_B/\sigma^2}$, whose integral is $\Gamma(a_B)b_B^{-a_B}$. This gives Equation~\eqref{eq:nig-evidence} and the posterior $\mathrm{IG}(a_B,b_B)$ for $\sigma^2$.
+\textbf{Step 3 (moments).}
+$E(\mu\mid y_B)=\nu_B$, and $\mathrm{var}(\mu\mid y_B)=E(\sigma^2\mid y_B)/\kappa_B=b_B/\{(a_B-1)\kappa_B\}$ when $a_B>1$.
+\end{proof}
+As $a_0\to\infty$ with $b_0/a_0=\sigma^2$ fixed, the inverse-gamma prior concentrates at $\sigma^2$ and Equation~\eqref{eq:nig-evidence} tends to the evidence of the Gaussian model with known variance $\sigma^2$ and prior variance $\rho^2=\sigma^2/\kappa_0$. The posterior predictive of a new observation with precision $w_\ast$ in segment $B$ is Student-$t$ with $2a_B$ degrees of freedom, location $\nu_B$ and squared scale $(b_B/a_B)(1/w_\ast+1/\kappa_B)$.

@@ -1,0 +1,18 @@
+{
+  "figure": "fig_gaussian_example",
+  "data_file": "docs/manuscripts/bayesbreak-paper/shared/figures/data/fig_gaussian_example.json",
+  "data_sha256": "622411ebb2d017489e02c30f8d927ba24e88825f16cd460d26985d9659b3df1c",
+  "provenance": {
+    "artifacts": [
+      "results/supplemental/EX-1/7866f8a2d443b35f"
+    ],
+    "files": {
+      "results/supplemental/EX-1/7866f8a2d443b35f/example.json": "d6285a64bc71c66e656a040cfb2098d583ef5023649449657d627a74e45a5005"
+    },
+    "generator": "scripts/figures/extract.py"
+  },
+  "renderer": "scripts/figures/render.py",
+  "outputs": {
+    "fig_gaussian_example.pdf": "f7d2c6e960d6429c21be49ef98232516c257ccbe2b69a70c66bb8222d6d38884"
+  }
+}
