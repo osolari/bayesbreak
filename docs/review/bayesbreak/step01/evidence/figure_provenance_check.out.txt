@@ -1,0 +1,36 @@
+fig1_synthetic_gaussian_data.json {}
+fig2_family_showcase_data.json {}
+fig3_boundary_calibration_data.json {'n': 120}
+fig4_latent_groups_data.json {'n': 80}
+fig6_welllog.json {'dataset': 'welllog', 'source': 'simulated', 'status': 'PLANNED', 'n': 507, 'k_map': 11}
+fig6_welllog_panel_data.json {'source': 'simulated', 'n': 507, 'k_map': 11}
+fig7_cgh.json {'dataset': 'cgh', 'source': 'simulated', 'status': 'PLANNED', 'n': 1100, 'k_map': 7}
+fig7_cgh_panel_data.json {'source': 'simulated', 'n': 1100, 'k_map': 7}
+fig8_spx.json {'dataset': 'spx', 'source': 'simulated', 'status': 'PLANNED', 'n': 375, 'k_map': 6}
+fig9_methylation.json {'dataset': 'methylation', 'source': 'simulated', 'status': 'PLANNED', 'n': 600, 'k_map': 5}
+fig9_methylation_panel_data.json {'source': 'simulated', 'n': 600, 'k_map': 5}
+fig1_synthetic_gaussian.json  {'type': 'script_output', 'script': 'scripts/figures/fig1_synthetic_gaussian.py', 'parameters': {'seed': 0, 'n1': 50, 'n2': 50, 'n3': 50, 'sigma': 0.25}}
+fig2_family_showcase.json  {'type': 'script_output', 'script': 'scripts/figures/fig2_family_showcase.py', 'parameters': {'seed': 0}}
+fig3_boundary_calibration.json  {'type': 'script_output', 'script': 'scripts/figures/fig3_boundary_calibration.py', 'parameters': {'seed': 0, 'n': 120, 'n_seq': 80, 'k_max': 15, 'sigma': 0.35, 'n_bins': 10}}
+fig4_latent_groups.json  {'type': 'script_output', 'script': 'scripts/figures/fig4_latent_groups.py', 'parameters': {'seed': 0, 'n': 80, 'n_seq': 24}}
+fig5_runtime_scaling.json  {'type': 'script_output', 'script': 'scripts/figures/fig5_runtime_scaling.py'}
+fig6_welllog.json  {'type': 'script_output', 'script': 'scripts/figures/fig6_welllog.py', 'dataset': 'welllog'}
+fig7_cgh.json  {'type': 'script_output', 'script': 'scripts/figures/fig7_cgh.py', 'dataset': 'cgh'}
+fig8_spx.json UNVERIFIED 
+fig9_methylation.json  {'type': 'script_output', 'script': 'scripts/figures/fig9_methylation.py', 'dataset': 'methylation'}
+fig_E01_calibration.json  {'sha': '1e84a2673bc5b214', 'experiment': 'E01'}
+fig_E01_recovery.json  {'sha': '1e84a2673bc5b214', 'experiment': 'E01'}
+fig_E02_recovery.json  {'sha': 'a64d0fde6f74fd39', 'experiment': 'E02'}
+fig_E03_gap_false.json  {'sha': 'e0d11782dcbd95ff', 'experiment': 'E03'}
+fig_E03_gap_true.json  {'sha': 'e0d11782dcbd95ff', 'experiment': 'E03'}
+fig_E04_pooled.json  {'sha': '0d135a601bdf32b1', 'experiment': 'E04'}
+fig_E05_templates.json  {'sha': 'd33f1c5e067d38ff', 'experiment': 'E05'}
+fig_E06_global_error.json  {'sha': '9739f69c790aae6f', 'experiment': 'E06'}
+fig_E06_local_error.json  {'sha': '9739f69c790aae6f', 'experiment': 'E06'}
+fig_E07_robustness.json  {'sha': 'a038ac8e7e4a17b9', 'experiment': 'E07'}
+fig_E08_data.json  {'sha': 'cc26eda02dc82357', 'experiment': 'E08'}
+fig_E10_scaling.json  {'sha': 'bece422c9d90093f', 'experiment': 'E10'}
+fig_E10_stage_breakdown.json  {'sha': 'bece422c9d90093f', 'experiment': 'E10'}
+fig_cgh_probe_agreement.json UNVERIFIED 
+fig_latent_template_stress.json  {'sha': 'd33f1c5e067d38ff', 'experiment': 'E05'}
+fig_methylation_heldout.json UNVERIFIED 
