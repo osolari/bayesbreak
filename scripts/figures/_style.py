@@ -1,310 +1,193 @@
-"""Publication-quality matplotlib + seaborn styling for BayesBreak figures.
+"""House figure style for the BayesBreak paper and book (decision D4, Option B).
 
-Every figure script calls :func:`setup_style` once at the top. This module
-enforces consistent typography, colour palette, line weights, and figure sizes
-across all figures shipped with the manuscript.
+* Full box: all four spines black, 0.5 pt; ticks inward on all four sides
+  (major 3.0 pt at 0.5 pt, minor 1.6 pt at 0.4 pt); black tick labels; no grid.
+* Colour: an ordered variable takes a light-to-dark steelblue ramp
+  (:func:`ramp`); unordered categories take steelblue, forestgreen, black,
+  crimson and goldenrod (:data:`CAT`). Crimson marks truth.
+* Series are named by direct labels in the series colour (:func:`direct_labels`);
+  a frameless legend only where labels would collide.
+* Summary series: 1.1 pt lines with open markers (white fill, coloured edge).
+  Reference guides (diagonal, zero, ``n^2``): grey 0.55, 0.6 pt, dashed,
+  labelled inline in grey (:func:`guide`).
+* Type: Computer Modern (cmr10, mathtext cm); 8 pt labels, 7 pt ticks and
+  annotations at final size; bold lower-case panel letters outside the
+  top-left corner (:func:`panel_label`).
+* Sizes: ``FULL_W`` and ``HALF_W`` are the paper text width and half of it, in
+  inches; figures are drawn at final size and saved as vector PDF.
 
-Aesthetic conventions:
-- Two spines (bottom and left) on all axes; top and right are hidden.
-- Body text 9 pt, tick labels 8 pt, panel labels 11 pt.
-- Muted, colour-blind-safe palette (Paul Tol's "muted" set).
-- No embedded figure titles; all descriptions go in LaTeX captions.
-- constrained_layout used globally; never call tight_layout().
+This module imports only matplotlib and numpy.
 """
 
 from __future__ import annotations
 
-import logging
-import warnings
+from collections.abc import Sequence
 from pathlib import Path
 
-warnings.filterwarnings("ignore", category=UserWarning, module="fontTools")
-warnings.filterwarnings("ignore", message=".*timestamp.*")
-warnings.filterwarnings("ignore", message=".*extra bytes.*")
-logging.getLogger("fontTools").setLevel(logging.ERROR)
+import matplotlib
 
-import matplotlib as mpl  # noqa: E402
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-import seaborn as sns  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap, to_rgb  # noqa: E402
 
-# Column widths (inches) following a ~170 mm text width.
-SINGLE_COL_WIDTH = 3.5
-DOUBLE_COL_WIDTH = 7.0
-FULL_PAGE_WIDTH = 7.0
+# Paper text width in inches: letter paper less 2 x 31 mm margins (saim-paper.cls, one column).
+FULL_W = 6.05
+HALF_W = 2.95
 
-DPI_SCREEN = 150
-DPI_PRINT = 300
-
-
-# Paul Tol's "muted" palette — colour-blind safe and visually softer than
-# "bright". Order tuned for the figures in the report (blue, rose, teal, ...).
-_MUTED_PALETTE = [
-    "#4477AA",  # blue
-    "#CC6677",  # rose
-    "#44AA99",  # teal
-    "#DDCC77",  # sand
-    "#88CCEE",  # cyan
-    "#AA4499",  # purple
-    "#117733",  # green
-    "#999933",  # olive
-    "#882255",  # wine
-]
-
-COLORS = {
-    "blue":      _MUTED_PALETTE[0],
-    "red":       _MUTED_PALETTE[1],
-    "green":     _MUTED_PALETTE[2],
-    "yellow":    _MUTED_PALETTE[3],
-    "cyan":      _MUTED_PALETTE[4],
-    "purple":    _MUTED_PALETTE[5],
-    "grey":      "#888888",
-    "black":     "#222222",
-    "lightgrey": "#DDDDDD",
-    "orange":    "#EE7733",
-    "saim":        "#32127A",
-    "saim_accent": "#5B36B7",
-    "saim_soft":   "#D6CFE4",
+CAT = {
+    "steelblue": "#4682B4",
+    "forestgreen": "#228B22",
+    "black": "#000000",
+    "crimson": "#DC143C",
+    "goldenrod": "#DAA520",
 }
+TRUTH = CAT["crimson"]
+GUIDE = "0.55"
+GUIDE_TEXT = "0.35"
+RAMP_STOPS = ("#9DC3E6", "#4A86C5", "#1F3F66")
+_RAMP = LinearSegmentedColormap.from_list("bb_ramp", RAMP_STOPS)
+SEQ_CMAP = LinearSegmentedColormap.from_list("bb_seq", ("#FFFFFF", "#DCE9F5", "#9DC3E6", "#4A86C5", "#1F3F66"))
 
-# Semantic palette — stable identities for recurring scientific concepts.
-# These names must match the LaTeX definitions in colors.tex.
-METHOD_COLORS: dict[str, str] = {
-    "quadrature": _MUTED_PALETTE[0],   # blue   — reference method
-    "laplace":    _MUTED_PALETTE[2],   # teal   — analytic approximation
-    "jj":         _MUTED_PALETTE[3],   # sand   — variational lower bound
-    "pg_vb":      _MUTED_PALETTE[3],   # sand   — aliases jj
-    "ep":         _MUTED_PALETTE[1],   # rose   — expectation propagation
-    "exact":      _MUTED_PALETTE[0],   # blue   — exact inference
-    "approx":     _MUTED_PALETTE[3],   # sand   — approximation
-}
-
-FAMILY_COLORS: dict[str, str] = {
-    "gaussian":  _MUTED_PALETTE[0],   # blue
-    "poisson":   _MUTED_PALETTE[2],   # teal
-    "binomial":  _MUTED_PALETTE[3],   # sand
-    "negbin":    "#EE7733",           # orange
-    "beta":      _MUTED_PALETTE[5],   # purple
-    "beta_obs":  _MUTED_PALETTE[5],   # purple
-}
-
-PRIOR_COLORS: dict[str, str] = {
-    "uniform":          "#888888",
-    "geometric":        _MUTED_PALETTE[0],
-    "gap_hazard":       _MUTED_PALETTE[2],
-    "length_cohesion":  "#EE7733",
-    "combined":         _MUTED_PALETTE[1],
-}
-
-SPEC_COLORS: dict[str, str] = {
-    "correct":      _MUTED_PALETTE[0],
-    "misspecified": _MUTED_PALETTE[1],
-}
-
-POOL_COLORS: dict[str, str] = {
-    "pooled":      _MUTED_PALETTE[0],
-    "independent": _MUTED_PALETTE[1],
-}
-
-METHOD_MARKERS: dict[str, str] = {
-    "quadrature": "o",
-    "laplace":    "s",
-    "jj":         "D",
-    "pg_vb":      "D",
-    "ep":         "^",
-    "exact":      "o",
-    "approx":     "s",
-}
-
-METHOD_LINESTYLES: dict[str, str] = {
-    "quadrature": "-",
-    "laplace":    "--",
-    "jj":         "-.",
-    "pg_vb":      "-.",
-    "ep":         ":",
-    "exact":      "-",
-    "approx":     "--",
-}
-
-COLOR_CYCLE = _MUTED_PALETTE[:7]
+LINE_W = 1.1
+MARK_S = 3.2
 
 
-def setup_style(
-    *,
-    font_scale: float = 1.0,
-    use_tex: bool = False,
-    context: str = "paper",
-) -> None:
-    """Set matplotlib + seaborn defaults for publication figures.
-
-    Parameters
-    ----------
-    font_scale : float
-        Multiplier applied to all font sizes (1.0 → 9 pt body at paper scale).
-    use_tex : bool
-        If True, render text via LaTeX (slower, crisper math).
-    context : str
-        Seaborn context ("paper", "notebook", "talk", "poster").
-    """
-
-    sns.set_theme(
-        style="ticks",
-        context=context,
-        palette=_MUTED_PALETTE,
-        font_scale=font_scale,
-        rc={
-            "font.family": "sans-serif",
-            "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
-        },
-    )
-
-    base = 9.0 * font_scale
-    params: dict = {
-        "figure.dpi": DPI_SCREEN,
-        "figure.facecolor": "white",
-        "figure.constrained_layout.use": True,
-        "font.size": base,
-        "axes.labelsize": base + 0.5,
-        "axes.titlesize": base + 1.5,
-        "axes.titleweight": "medium",
-        "axes.titlepad": 6.0,
-        "axes.labelweight": "regular",
-        "axes.linewidth": 0.8,
-        "axes.edgecolor": "#333333",
-        # Two-spine style: bottom and left only.
-        "axes.spines.top":    False,
-        "axes.spines.right":  False,
-        "axes.spines.left":   True,
-        "axes.spines.bottom": True,
+def apply_style() -> None:
+    plt.rcParams.update({
+        "font.family": "serif",
+        "font.serif": ["cmr10", "Computer Modern Roman", "DejaVu Serif"],
+        "mathtext.fontset": "cm",
+        "axes.formatter.use_mathtext": True,
+        "axes.unicode_minus": False,
+        "font.size": 8,
+        "axes.labelsize": 8,
+        "axes.titlesize": 8,
+        "legend.fontsize": 7,
+        "xtick.labelsize": 7,
+        "ytick.labelsize": 7,
+        "axes.linewidth": 0.5,
+        "axes.edgecolor": "black",
+        "axes.labelcolor": "black",
+        "axes.spines.top": True,
+        "axes.spines.right": True,
         "axes.grid": False,
-        "axes.prop_cycle": mpl.cycler(color=COLOR_CYCLE),
-        "xtick.labelsize": base - 1.0,
-        "ytick.labelsize": base - 1.0,
-        "xtick.direction": "out",
-        "ytick.direction": "out",
-        "xtick.major.width": 0.8,
-        "ytick.major.width": 0.8,
-        "xtick.major.size":  3.5,
-        "ytick.major.size":  3.5,
-        "xtick.minor.width": 0.6,
-        "ytick.minor.width": 0.6,
-        "xtick.minor.size":  2.0,
-        "ytick.minor.size":  2.0,
-        "lines.linewidth":   1.5,
-        "lines.markersize":  4.0,
-        "legend.fontsize":   base - 1.0,
-        "legend.frameon":    False,
-        "legend.borderaxespad": 0.3,
-        "legend.handlelength": 1.5,
-        "savefig.dpi":        DPI_PRINT,
-        "savefig.bbox":       "tight",
-        "savefig.pad_inches": 0.04,
-        "savefig.transparent": False,
+        "axes.prop_cycle": matplotlib.cycler(color=list(CAT.values())),
+        "xtick.direction": "in",
+        "ytick.direction": "in",
+        "xtick.top": True,
+        "ytick.right": True,
+        "xtick.major.size": 3.0,
+        "ytick.major.size": 3.0,
+        "xtick.major.width": 0.5,
+        "ytick.major.width": 0.5,
+        "xtick.minor.size": 1.6,
+        "ytick.minor.size": 1.6,
+        "xtick.minor.width": 0.4,
+        "ytick.minor.width": 0.4,
+        "xtick.color": "black",
+        "ytick.color": "black",
+        "lines.linewidth": LINE_W,
+        "lines.markersize": MARK_S,
+        "legend.frameon": False,
+        "legend.handlelength": 1.6,
+        "savefig.dpi": 400,
+        "savefig.bbox": "tight",
+        "savefig.pad_inches": 0.02,
         "pdf.fonttype": 42,
-        "ps.fonttype":  42,
-        "pdf.compression": 9,
-    }
-    if use_tex:
-        params["text.usetex"] = True
-        params["text.latex.preamble"] = r"\usepackage{amsmath}\usepackage{amssymb}"
-        params["font.family"] = "serif"
-
-    mpl.rcParams.update(params)
+        "ps.fonttype": 42,
+        "figure.dpi": 150,
+    })
 
 
-def get_figsize(
-    width: str | float = "single",
-    aspect: float = 0.62,
-    nrows: int = 1,
-    ncols: int = 1,
-) -> tuple[float, float]:
-    """Compute (width, height) in inches for a grid of subplots."""
+def ramp(n_levels: int) -> list:
+    """``n_levels`` colours from light to dark steelblue."""
+    if n_levels == 1:
+        return [RAMP_STOPS[1]]
+    return [_RAMP(v) for v in np.linspace(0.0, 1.0, n_levels)]
 
-    if isinstance(width, str):
-        w = {"single": SINGLE_COL_WIDTH, "double": DOUBLE_COL_WIDTH,
-             "full": FULL_PAGE_WIDTH}[width]
+
+def label_colour(colour) -> tuple:
+    """Darker shade of a pale series colour for text (contrast on white)."""
+    r, g, b = to_rgb(colour)
+    lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    if lum > 0.55:
+        f = 0.55 / lum
+        return (r * f, g * f, b * f)
+    return (r, g, b)
+
+
+def summary_line(ax, x, y, colour, *, marker="o", label=None, zorder=3, ls="-"):
+    ax.plot(x, y, ls, color=colour, lw=LINE_W, zorder=zorder, label=label)
+    if marker:
+        ax.plot(x, y, marker, ms=MARK_S, mfc="white", mec=colour, mew=0.9, zorder=zorder + 1, ls="none")
+
+
+def direct_labels(ax, xs: Sequence, ys: Sequence, labels: Sequence[str], colours: Sequence,
+                  *, dx: float = 4.0, min_sep_pt: float = 7.5, fontsize: float = 7) -> None:
+    """Label series at their right ends, nudging labels apart vertically."""
+    pts = []
+    for x, y, lab, c in zip(xs, ys, labels, colours):
+        disp = ax.transData.transform((x, y))
+        pts.append([disp[1], x, y, lab, c])
+    pts.sort(key=lambda p: p[0])
+    fig_dpi = ax.figure.dpi
+    sep = min_sep_pt * fig_dpi / 72.0
+    for i in range(1, len(pts)):
+        if pts[i][0] - pts[i - 1][0] < sep:
+            pts[i][0] = pts[i - 1][0] + sep
+    for ydisp, x, y, lab, c in pts:
+        orig = ax.transData.transform((x, y))[1]
+        ax.annotate(lab, (x, y), xytext=(dx, (ydisp - orig) * 72.0 / fig_dpi), textcoords="offset points",
+                    va="center", ha="left", fontsize=fontsize, color=label_colour(c), annotation_clip=False)
+
+
+def guide(ax, x, y, *, text: str | None = None, at: int | None = None, offset=(-3, 3), ha="right") -> None:
+    ax.plot(x, y, color=GUIDE, lw=0.6, ls=(0, (4, 2)), zorder=1)
+    if text is not None:
+        i = len(x) // 2 if at is None else at
+        ax.annotate(text, (x[i], y[i]), xytext=offset, textcoords="offset points", ha=ha,
+                    fontsize=7, color=GUIDE_TEXT)
+
+
+def hline_guide(ax, y: float, **kw) -> None:
+    ax.axhline(y, color=GUIDE, lw=0.6, ls=(0, (4, 2)), zorder=1, **kw)
+
+
+def vline_guide(ax, x: float, **kw) -> None:
+    ax.axvline(x, color=GUIDE, lw=0.6, ls=(0, (4, 2)), zorder=1, **kw)
+
+
+def panel_label(ax, letter: str, *, dx: float = -0.13, dy: float = 1.02) -> None:
+    ax.text(dx, dy, rf"$\mathbf{{{letter}}}$", transform=ax.transAxes, fontsize=9, ha="left", va="bottom")
+
+
+def rug(ax, positions, *, y0=0.0, height=0.04, colour="black", lw=0.5) -> None:
+    trans = ax.get_xaxis_transform()
+    for p in positions:
+        ax.plot([p, p], [y0, y0 + height], color=colour, lw=lw, transform=trans, clip_on=False)
+
+
+def band(ax, x, lo, hi, colour, alpha=0.2, step=False) -> None:
+    if step:
+        ax.fill_between(x, lo, hi, color=colour, alpha=alpha, lw=0, step="mid")
     else:
-        w = float(width)
-    h = w * aspect * (nrows / ncols)
-    return (w, h)
+        ax.fill_between(x, lo, hi, color=colour, alpha=alpha, lw=0)
 
 
-def add_panel_label(
-    ax,
-    label: str,
-    title: str | None = None,
-    *,
-    fontsize: float | None = None,
-    offset: tuple[float, float] = (-0.14, 1.04),
-) -> None:
-    """Add a bold panel label outside the top-left of the axes frame.
-
-    Parameters
-    ----------
-    ax : Axes
-        Target axes.
-    label : str
-        Label text — use lowercase with parentheses, e.g. ``"(a)"``.
-    title : str | None
-        Deprecated and ignored. Titles belong in LaTeX captions.
-    fontsize : float | None
-        Override font size. Default: axes.titlesize + 2.
-    offset : tuple[float, float]
-        Position in axes-fraction coordinates (x, y).
-    """
-
-    fs = fontsize if fontsize is not None else mpl.rcParams["axes.titlesize"] + 2
-    ax.text(
-        offset[0],
-        offset[1],
-        label,
-        transform=ax.transAxes,
-        fontsize=fs,
-        fontweight="bold",
-        va="baseline",
-        ha="left",
-    )
-
-
-def save_figure(
-    fig,
-    path,
-    *,
-    formats: tuple[str, ...] = ("png", "pdf"),
-    dpi: int | None = None,
-) -> None:
-    """Save a figure in multiple formats. PDF is vector; PNG is 300 dpi by default."""
-
-    path = Path(path)
-    base = path.parent / path.stem
-    for fmt in formats:
-        out = base.with_suffix(f".{fmt}")
-        fig.savefig(out, format=fmt, dpi=(dpi or DPI_PRINT))
+def save(fig, out_dir: Path, name: str) -> list[Path]:
+    """Save ``name.pdf`` (manuscript) and ``name.png`` (website preview)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for ext in ("pdf", "png"):
+        p = out_dir / f"{name}.{ext}"
+        meta = {"CreationDate": None, "ModDate": None} if ext == "pdf" else None
+        fig.savefig(p, metadata=meta) if meta else fig.savefig(p, dpi=200)
+        paths.append(p)
     plt.close(fig)
+    return paths
 
 
-def apply_paper_style(**kwargs) -> None:
-    """Alias for setup_style() used in older scripts."""
-    setup_style(**kwargs)
-
-
-__all__ = [
-    "COLORS",
-    "COLOR_CYCLE",
-    "DPI_PRINT",
-    "DPI_SCREEN",
-    "DOUBLE_COL_WIDTH",
-    "FAMILY_COLORS",
-    "FULL_PAGE_WIDTH",
-    "METHOD_COLORS",
-    "METHOD_LINESTYLES",
-    "METHOD_MARKERS",
-    "POOL_COLORS",
-    "PRIOR_COLORS",
-    "SINGLE_COL_WIDTH",
-    "SPEC_COLORS",
-    "add_panel_label",
-    "apply_paper_style",
-    "get_figsize",
-    "save_figure",
-    "setup_style",
-]
+# Backward-compatible aliases used by older scripts.
+setup_style = apply_style
+add_panel_label = panel_label
