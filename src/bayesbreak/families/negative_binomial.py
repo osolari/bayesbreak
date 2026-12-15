@@ -180,6 +180,7 @@ class BayesBreakNegBin(BayesBreakSegmenter):
 
         lA0 = np.full((n + 1, n + 1), -np.inf, dtype=float)
         A1 = np.zeros((n + 1, n + 1), dtype=float)
+        A2 = np.zeros((n + 1, n + 1), dtype=float)
         log_B_prior = math.lgamma(alpha) + math.lgamma(beta) - math.lgamma(alpha + beta)
 
         for i in range(n):
@@ -199,7 +200,7 @@ class BayesBreakNegBin(BayesBreakSegmenter):
             # r_t). E[m_*] = r_* · b_post / (a_post - 1) when a_post > 1.
             # E[m_*] diverges when a_post <= 1 (reported as nan).
             # The second moment E[m_*^2] = r_*^2 · b_post(b_post+1)/((a_post-1)(a_post-2))
-            # requires a_post > 2 and is not currently computed or stored.
+            # requires a_post > 2 (nan otherwise).
             if self.r_predict is not None:
                 r_star = np.full(j.shape, float(self.r_predict), dtype=float)
             else:
@@ -209,8 +210,16 @@ class BayesBreakNegBin(BayesBreakSegmenter):
             # Report nan when a_post <= 1 rather than a silent 0 sentinel.
             E_m = np.where(valid, r_star * b_post / np.where(valid, a_post - 1.0, 1.0), np.nan)
             A1[i, j] = E_m
+            valid2 = a_post > 2.0
+            A2[i, j] = np.where(
+                valid2,
+                r_star * r_star * b_post * (b_post + 1.0)
+                / np.where(valid2, (a_post - 1.0) * (a_post - 2.0), 1.0),
+                np.nan,
+            )
 
         np.fill_diagonal(lA0, -np.inf)
+        self._block_second_moment_ = A2
         return lA0, A1
 
     def _segment_posterior_mean(

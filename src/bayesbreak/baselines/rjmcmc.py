@@ -45,6 +45,13 @@ _MCP_HINT = (
 )
 
 
+def _r_package_version(robjects, name: str) -> str:
+    try:
+        return str(robjects.r(f'as.character(packageVersion("{name}"))')[0])
+    except Exception:  # pragma: no cover - env-specific
+        return "unknown"
+
+
 def _load_rpy2():
     try:
         rpy2 = importlib.import_module("rpy2")
@@ -109,8 +116,8 @@ def run_rjmcmc(
         raise ImportError(_MCP_HINT) from exc
     base = packages.importr("base")
 
-    numpy2ri.activate()
-    try:
+    # Inputs are passed as explicit R vectors and results stay R objects (no numpy conversion).
+    with robjects.default_converter.context():
         base.set_seed(int(seed))
 
         # Build a list of intercept-only formulas, one per segment.
@@ -123,7 +130,7 @@ def run_rjmcmc(
             "list(" + ", ".join(["y ~ 1"] + ["~ 1"] * max(0, int(n_segments) - 1)) + ")"
         )
         # Build the dataframe.
-        df = robjects.r["data.frame"](x=np.arange(n, dtype=float), y=arr)
+        df = robjects.r["data.frame"](x=robjects.FloatVector(np.arange(n, dtype=float)), y=robjects.FloatVector(arr))
 
         fit = mcp.mcp(
             model=formula_list,
@@ -146,15 +153,11 @@ def run_rjmcmc(
                 if 0 < b < n:
                     boundaries.append(b)
         boundaries = sorted(set(boundaries))
-    finally:
-        numpy2ri.deactivate()
 
     return BaselineResult(
         algorithm="rjmcmc",
         package="mcp",
-        package_version=str(packages.utils_package_version("mcp"))
-        if hasattr(packages, "utils_package_version")
-        else "unknown",
+        package_version=_r_package_version(robjects, "mcp"),
         n=n,
         boundaries=np.asarray(boundaries, dtype=np.intp),
         tuning={

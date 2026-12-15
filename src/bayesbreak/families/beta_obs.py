@@ -214,6 +214,7 @@ class BayesBreakBetaObs(BayesBreakSegmenter):
 
         lA0 = np.full((n + 1, n + 1), -np.inf, dtype=float)
         A1 = np.zeros((n + 1, n + 1), dtype=float)
+        A2 = np.zeros((n + 1, n + 1), dtype=float)
 
         # The "once_term" added to every block at every grid node.
         once_term = log_prior + log_w_grid  # shape (G,)
@@ -255,8 +256,10 @@ class BayesBreakBetaObs(BayesBreakSegmenter):
             w_norm = np.exp(log_integrand - log_A0_ij[None, :])  # (G, J)
             mu_mean = (w_norm * mu_col).sum(axis=0)  # (J,)
             A1[i, j_arr] = mu_mean
+            A2[i, j_arr] = (w_norm * mu_col * mu_col).sum(axis=0)
 
         np.fill_diagonal(lA0, -np.inf)
+        self._block_second_moment_ = A2
         return lA0, A1
 
     def _segment_posterior_mean(

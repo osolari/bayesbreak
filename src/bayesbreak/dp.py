@@ -129,7 +129,13 @@ def compute_log_C_k(log_g_table: FloatArray | None, n: int, k_max: int) -> Float
 
 
 def _resolve_log_p_k(log_p_k: FloatArray | None, k_max: int) -> FloatArray:
-    """Default to a uniform ``p(k)`` over ``k = 1, ..., k_max``."""
+    """Resolve the segment-count prior for the low-level recursions.
+
+    ``None`` means a uniform ``p(k)`` on ``k = 1, ..., k_max``. This is a
+    property of the prior-free :mod:`bayesbreak.dp` layer only: the
+    estimators always pass an explicit ``log_p_k`` resolved from their
+    ``prior_k`` argument, whose default is ``"geometric_0.5"``.
+    """
 
     if log_p_k is None:
         return np.full(k_max + 1, -math.log(float(k_max)), dtype=float)
@@ -149,12 +155,33 @@ def _resolve_log_p_k(log_p_k: FloatArray | None, k_max: int) -> FloatArray:
 # -----------------------------------------------------------------------------
 
 
+def _mask_upper(score: FloatArray) -> FloatArray:
+    """Return a copy with everything outside the strict upper triangle at -inf."""
+
+    out = np.array(score, dtype=float, copy=True)
+    out[np.tril_indices(out.shape[0])] = -np.inf
+    return out
+
+
+def _lse(a: FloatArray, axis: int) -> FloatArray:
+    """``log(sum(exp(a)))`` along ``axis`` with all-``-inf`` slices -> ``-inf``."""
+
+    with np.errstate(invalid="ignore", divide="ignore", over="ignore"):
+        m = np.max(a, axis=axis, keepdims=True)
+        finite = np.isfinite(m)
+        ms = np.where(finite, m, 0.0)
+        s = np.sum(np.exp(a - ms), axis=axis, keepdims=True)
+        out = np.where(finite, ms + np.log(s), -np.inf)
+    return np.squeeze(out, axis=axis)
+
+
 def forward_backward(
     log_block_evidence: FloatArray,
     n: int,
     k_max: int,
     *,
     log_g_table: FloatArray | None = None,
+    reference: bool = False,
 ) -> tuple[FloatArray, FloatArray]:
     r"""Forward (prefix) and backward (suffix) sum-product tables.
 
@@ -166,7 +193,10 @@ def forward_backward(
 
     The recursions are exact for whatever admissible matrix is supplied here.
     Inadmissible blocks are signaled by ``log A^{(0)}_{ij} = -inf``; the
-    same admissibility mask must be used by :func:`compute_log_C_k`. With
+    same admissibility mask must be used by :func:`compute_log_C_k`.
+    ``reference=True`` runs the original element-wise loops (kept for tests;
+    the default broadcasts one ``(n+1) x (n+1)`` reduction per ``k``, the same
+    ``Theta(k_max n^2)`` arithmetic without the ``O(k_max n)`` Python loop). With
     non-conjugate surrogate scores the recursions return exact summaries of
     the surrogate model; approximation error propagates to global posterior
     odds per Proposition ``prop:stability`` under
@@ -181,20 +211,29 @@ def forward_backward(
     log_g = _resolve_log_g(log_g_table, n)
     score = np.asarray(log_block_evidence, dtype=float) + log_g
 
-    for k in range(0, k_max):
-        for j in range(k + 1, n + 1):
-            h = np.arange(k, j)
-            terms = L[k, h] + score[h, j]
-            L[k + 1, j] = float(logsumexp(terms)) if terms.size else -np.inf
+    if reference:
+        for k in range(0, k_max):
+            for j in range(k + 1, n + 1):
+                h = np.arange(k, j)
+                terms = L[k, h] + score[h, j]
+                L[k + 1, j] = float(logsumexp(terms)) if terms.size else -np.inf
 
-    for k in range(0, k_max):
-        for i in range(0, n):
-            if i > n - 1 - k:
-                continue
-            h = np.arange(i + 1, n - k + 1)
-            terms = score[i, h] + R[k, h]
-            R[k + 1, i] = float(logsumexp(terms)) if terms.size else -np.inf
+        for k in range(0, k_max):
+            for i in range(0, n):
+                if i > n - 1 - k:
+                    continue
+                h = np.arange(i + 1, n - k + 1)
+                terms = score[i, h] + R[k, h]
+                R[k + 1, i] = float(logsumexp(terms)) if terms.size else -np.inf
+        return L, R
 
+    # Vectorised: one (n+1) x (n+1) reduction per k. The strict lower
+    # triangle and diagonal of ``score`` are -inf, so the reductions over all
+    # h automatically restrict to h < j (forward) and h > i (backward).
+    score = _mask_upper(score)
+    for k in range(0, k_max):
+        L[k + 1] = _lse(L[k][:, None] + score, axis=0)
+        R[k + 1] = _lse(score + R[k][None, :], axis=1)
     return L, R
 
 
@@ -359,21 +398,15 @@ def max_sum_segmentation(
     back = np.full((k + 1, n + 1), -1, dtype=int)
     M[0, 0] = 0.0
 
-    for q in range(1, k + 1):
-        for j in range(q, n + 1):
-            lower = q - 1
-            upper = j - 1
-            if upper < lower:
-                continue
-            h_range = np.arange(lower, upper + 1)
-            candidate = M[q - 1, h_range] + score[h_range, j]
-            if candidate.size == 0:
-                continue
-            best_idx = int(np.argmax(candidate))
-            best_val = float(candidate[best_idx])
-            if np.isfinite(best_val):
-                M[q, j] = best_val
-                back[q, j] = int(h_range[best_idx])
+    masked = _mask_upper(score)
+    with np.errstate(invalid="ignore"):
+        for q in range(1, k + 1):
+            cand = M[q - 1][:, None] + masked
+            arg = np.argmax(cand, axis=0)
+            best = cand[arg, np.arange(n + 1)]
+            ok = np.isfinite(best)
+            M[q, ok] = best[ok]
+            back[q, ok] = arg[ok]
 
     log_joint = float(M[k, n])
     if not np.isfinite(log_joint):
@@ -412,6 +445,32 @@ def marginal_boundary_modes(d1: FloatArray, k_hat: int, n: int) -> list[int]:
 
 
 def bayes_regression_curve_fixed_k(
+    log_left: FloatArray,
+    log_right: FloatArray,
+    log_block_evidence: FloatArray,
+    block_first_moment: FloatArray,
+    n: int,
+    k: int,
+    *,
+    log_g_table: FloatArray | None = None,
+) -> FloatArray:
+    r"""Posterior-expected latent signal conditional on ``k`` segments (eq. ``segmom``).
+
+    ``E[mu_t | y, k] = sum_{i <= t < j} P(block (i, j) | y, k) A1_ij`` with the
+    segment probabilities of :func:`segment_probabilities_fixed_k` (which carry
+    the length factor ``g``); ``A1`` is the raw block posterior mean (``g``
+    cancels segment-wise).
+    """
+
+    if not np.isfinite(log_left[k, n]):
+        return np.full(n, np.nan, dtype=float)
+    seg = segment_probabilities_fixed_k(
+        log_left, log_right, log_block_evidence, n, k, log_g_table=log_g_table
+    )
+    return curve_from_segments(seg, block_first_moment, n)
+
+
+def _bayes_regression_curve_fixed_k_reference(
     log_left: FloatArray,
     log_right: FloatArray,
     log_block_evidence: FloatArray,
@@ -477,18 +536,171 @@ def bayes_regression_curve_mixed_k(
 ) -> FloatArray:
     """``Σ_k P(k|y) · E[μ_t | y, k]`` (eq. discussed after ``segmom``)."""
 
-    out = np.zeros(n, dtype=float)
+    seg = segment_probabilities_mixed_k(
+        log_left, log_right, log_block_evidence, n, k_max, posterior_k, log_g_table=log_g_table
+    )
+    return curve_from_segments(seg, block_first_moment, n)
+
+
+# -----------------------------------------------------------------------------
+# Segment (block-cover) probabilities and their uses
+# -----------------------------------------------------------------------------
+
+
+def _segment_probabilities_weighted(
+    log_left: FloatArray,
+    log_right: FloatArray,
+    log_block_evidence: FloatArray,
+    n: int,
+    log_c: FloatArray,
+    log_g_table: FloatArray | None,
+) -> FloatArray:
+    r"""``sum_k c_k sum_{p=1}^{k} L[p-1, i] A~_ij R[k-p, j]`` for all blocks.
+
+    ``log_c`` has shape ``(k_max + 1,)`` (index 0 unused). With
+    ``a = p - 1`` and ``b = k - p`` the double sum factorises as
+    ``sum_a L[a, i] Rt[a, j]`` where ``Rt[a, j] = sum_b c_{a+b+1} R[b, j]``,
+    so the whole table costs ``O(k_max n^2)`` for any weights ``c``.
+    """
+
+    k_max = log_c.shape[0] - 1
+    score = _mask_upper(np.asarray(log_block_evidence, dtype=float) + _resolve_log_g(log_g_table, n))
+    Rt = np.full((k_max, n + 1), -np.inf, dtype=float)
+    for a in range(k_max):
+        b = np.arange(0, k_max - a)
+        Rt[a] = _lse(log_c[a + b + 1][:, None] + log_right[b, :], axis=0)
+    acc = np.full((n + 1, n + 1), -np.inf, dtype=float)
+    with np.errstate(invalid="ignore"):
+        for a in range(k_max):
+            if not (np.any(np.isfinite(log_left[a])) and np.any(np.isfinite(Rt[a]))):
+                continue
+            acc = np.logaddexp(acc, log_left[a][:, None] + Rt[a][None, :])
+        logp = acc + score
+    out = np.zeros((n + 1, n + 1), dtype=float)
+    fin = np.isfinite(logp)
+    out[fin] = np.exp(np.minimum(logp[fin], 0.0))
+    return out
+
+
+def segment_probabilities_fixed_k(
+    log_left: FloatArray,
+    log_right: FloatArray,
+    log_block_evidence: FloatArray,
+    n: int,
+    k: int,
+    *,
+    log_g_table: FloatArray | None = None,
+) -> FloatArray:
+    r"""``P(block (i, j) is a segment | y, k)`` for all ``0 <= i < j <= n``.
+
+    .. math::
+        P_{ij}^{(k)} = \frac{\sum_{p=1}^{k} \tilde L[p-1, i]\, \tilde A_{ij}\,
+        \tilde R[k-p, j]}{\tilde L[k, n]}.
+
+    Every posterior functional that is additive over segments (curve
+    moments, window events, segment-length distributions) is a linear
+    functional of this table.
+    """
+
+    denom = float(log_left[k, n])
+    if not np.isfinite(denom):
+        return np.zeros((n + 1, n + 1), dtype=float)
+    log_c = np.full(k + 1, -np.inf, dtype=float)
+    log_c[k] = -denom
+    return _segment_probabilities_weighted(
+        log_left, log_right, log_block_evidence, n, log_c, log_g_table
+    )
+
+
+def segment_probabilities_mixed_k(
+    log_left: FloatArray,
+    log_right: FloatArray,
+    log_block_evidence: FloatArray,
+    n: int,
+    k_max: int,
+    posterior_k: FloatArray,
+    *,
+    log_g_table: FloatArray | None = None,
+) -> FloatArray:
+    """``Σ_k P(k|y) P(block (i, j) is a segment | y, k)`` in ``O(k_max n^2)``."""
+
+    log_c = np.full(k_max + 1, -np.inf, dtype=float)
     for k in range(1, k_max + 1):
         w = float(posterior_k[k - 1])
-        if w == 0.0 or not np.isfinite(log_left[k, n]):
-            continue
-        out += w * bayes_regression_curve_fixed_k(
-            log_left,
-            log_right,
-            log_block_evidence,
-            block_first_moment,
-            n,
-            k,
-            log_g_table=log_g_table,
-        )
-    return out
+        if w > 0.0 and np.isfinite(log_left[k, n]):
+            log_c[k] = math.log(w) - float(log_left[k, n])
+    return _segment_probabilities_weighted(
+        log_left, log_right, log_block_evidence, n, log_c, log_g_table
+    )
+
+
+def curve_from_segments(seg_prob: FloatArray, block_moment: FloatArray, n: int) -> FloatArray:
+    r"""``E[f(\mu_t) | y] = \sum_{i \le t < j} P_{ij} M_{ij}`` for ``t = 0..n-1``.
+
+    ``block_moment[i, j]`` is ``E[f(\mu) | y_{i:j}]`` for the block, e.g. the
+    posterior mean (first moment) or the posterior second moment.
+    """
+
+    W = np.where(seg_prob > 0.0, seg_prob * np.nan_to_num(block_moment), 0.0)
+    diff = W.sum(axis=1) - W.sum(axis=0)
+    return np.cumsum(diff)[:n]
+
+
+def window_event_probabilities(seg_prob: FloatArray, n: int, tau: int) -> FloatArray:
+    r"""``P(at least one boundary at a cut in [h - tau, h + tau] | y)``.
+
+    Cuts are indexed ``h = 1, ..., n-1`` (cut ``h`` separates observations
+    ``h-1`` and ``h``). The window contains no boundary exactly when a single
+    segment ``[i, j)`` with ``i <= a - 1`` and ``j >= b + 1`` covers it,
+    where ``[a, b]`` is the window clipped to ``[1, n-1]``; the probability
+    is therefore one minus a corner sum of the segment-probability table.
+    This is exact; summing boundary marginals over the window is not.
+    """
+
+    if tau < 0:
+        raise ValueError("tau must be nonnegative")
+    # Q[i0, j0] = sum_{i <= i0, j >= j0} P[i, j]
+    Q = np.cumsum(seg_prob, axis=0)
+    Q = np.cumsum(Q[:, ::-1], axis=1)[:, ::-1]
+    out = np.zeros(n - 1, dtype=float)
+    for h in range(1, n):
+        a = max(1, h - tau)
+        b = min(n - 1, h + tau)
+        out[h - 1] = 1.0 - float(Q[a - 1, b + 1])
+    return np.clip(out, 0.0, 1.0)
+
+
+def max_path_error(
+    eps_table: FloatArray,
+    k_max: int,
+    *,
+    finite_mask: FloatArray | None = None,
+) -> FloatArray:
+    r"""Data-dependent error certificate ``E_k`` for approximate block scores.
+
+    ``E_k = max_t \sum_{q=1}^{k} \varepsilon_{t_{q-1} t_q}`` over admissible
+    ``k``-segment partitions, computed by a max-sum recursion on the table of
+    per-block absolute score errors ``eps_table[i, j] >= |\hat\ell_{ij} -
+    \ell_{ij}|``. Then for every partition ``t`` with ``k`` segments the
+    approximate log score differs from the exact one by at most ``E_k``,
+    so ``|\log \hat Z_k - \log Z_k| <= E_k`` and the approximate and exact
+    count posteriors satisfy ``|\log(\hat p(k|y)/\hat p(k'|y)) -
+    \log(p(k|y)/p(k'|y))| <= E_k + E_{k'}``. Returns ``E`` of shape
+    ``(k_max + 1,)`` with ``E[0] = 0`` and ``-inf`` where no admissible
+    partition exists. ``finite_mask`` (boolean) restricts to admissible
+    blocks; by default all ``j > i`` are admissible.
+    """
+
+    eps = np.asarray(eps_table, dtype=float)
+    n = eps.shape[0] - 1
+    if np.any(eps[np.triu_indices(n + 1, k=1)] < 0):
+        raise ValueError("eps_table must be nonnegative")
+    adm = np.triu(np.ones((n + 1, n + 1), dtype=bool), k=1)
+    if finite_mask is not None:
+        adm &= np.asarray(finite_mask, dtype=bool)
+    score = np.where(adm, eps, -np.inf)
+    V = np.full((k_max + 1, n + 1), -np.inf, dtype=float)
+    V[0, 0] = 0.0
+    for k in range(1, k_max + 1):
+        V[k] = np.max(V[k - 1][:, None] + score, axis=0)
+    return V[:, n]

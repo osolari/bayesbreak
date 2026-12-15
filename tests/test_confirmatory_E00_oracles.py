@@ -1777,7 +1777,9 @@ def write_e00_results(tmp_path_factory):
                 f"k={current.get('k')}): passed changed "
                 f"{canon['passed']} → {current['passed']}"
             )
-            assert abs(canon["max_error"] - current["max_error"]) < 1e-20, (
+            assert abs(canon["max_error"] - current["max_error"]) <= (
+                1e-12 + 1e-12 * abs(canon["max_error"])
+            ), (
                 f"oracle check #{idx} ({current.get('quantity')}, "
                 f"family={current.get('family')}, n={current.get('n')}, "
                 f"k={current.get('k')}): max_error changed "

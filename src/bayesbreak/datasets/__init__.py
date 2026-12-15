@@ -8,14 +8,16 @@ Every loader returns a :class:`DatasetBundle` with a consistent schema:
 - ``true_boundaries`` : list of ints when ground truth is available (always for
   simulated fallbacks; often unknown for real data).
 - ``name``        : short identifier (``"welllog"``, ``"cgh"``, …).
-- ``source``      : ``"downloaded"`` or ``"simulated"``.
+- ``source``      : ``"vendored"``, ``"cached"`` or ``"downloaded"`` for real
+  data (all SHA-256 verified), ``"simulated"`` for the simulated analogs.
 - ``description`` : human-readable one-liner.
 
-Loaders prefer a real, cached download (via ``pooch`` in the
-``bayesbreak[datasets]`` extra) and automatically fall back to the deterministic
-simulated analog in :mod:`bayesbreak.datasets._simulate` when the download is
-not possible (missing dep, offline, hash mismatch, …) or when the caller passes
-``simulated=True``.
+Real-data loaders read a SHA-256-verified copy of the raw file (the
+repository's ``data/raw``, ``$BAYESBREAK_RAW_DIR``, the cache, or a download)
+and raise :class:`RealDataUnavailable` when none is available. They never
+substitute simulated data silently: the deterministic analogs in
+:mod:`bayesbreak.datasets._simulate` are returned only with
+``simulated=True`` or, as an explicit opt-in fallback, ``allow_simulated=True``.
 """
 
 from __future__ import annotations
@@ -26,7 +28,7 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from ._cache import banner, cache_dir, describe_fallback
+from ._cache import RealDataUnavailable, banner, cache_dir, describe_fallback
 
 FloatArray = NDArray[np.floating]
 
@@ -99,6 +101,7 @@ from .welllog import load_welllog  # noqa: E402
 __all__ = [
     "DatasetBundle",
     "DatasetCard",
+    "RealDataUnavailable",
     "ExternalAnnotation",
     "banner",
     "cache_dir",

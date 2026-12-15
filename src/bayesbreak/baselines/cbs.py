@@ -41,6 +41,18 @@ _RPY2_HINT = (
 )
 
 
+def _r_package_version(robjects, name: str) -> str:
+    try:
+        return str(robjects.r(f'as.character(packageVersion("{name}"))')[0])
+    except Exception:  # pragma: no cover - env-specific
+        return "unknown"
+
+
+def _column(frame, name: str):
+    """A column of an R data frame, whether rpy2 returned it as an R object or a record array."""
+    return frame.rx2(name) if hasattr(frame, "rx2") else frame[name]
+
+
 def _load_rpy2():
     try:
         rpy2 = importlib.import_module("rpy2")
@@ -104,13 +116,13 @@ def run_cbs(
         raise ImportError(_RPY2_HINT) from exc
     base = packages.importr("base")
 
-    numpy2ri.activate()
-    try:
+    # Inputs are passed as explicit R vectors and results stay R objects (no numpy conversion).
+    with robjects.default_converter.context():
         base.set_seed(int(seed))
         cna = dnacopy.CNA(
-            arr,
-            chrom,
-            pos,
+            robjects.FloatVector(arr),
+            robjects.IntVector(np.asarray(chrom, dtype=int)),
+            robjects.FloatVector(np.asarray(pos, dtype=float)),
             **{"data.type": "logratio", "sampleid": sample_id},
         )
         if smooth:
@@ -122,9 +134,7 @@ def run_cbs(
             **{"undo.splits": undo_splits, "verbose": 0},
         )
         output = robjects.r["as.data.frame"](segres.rx2("output"))
-        end_col = np.asarray(output.rx2("loc.end")).astype(int)
-    finally:
-        numpy2ri.deactivate()
+        end_col = np.asarray(_column(output, "loc.end")).astype(int)
 
     # ``loc.end`` is the **position** of the last probe in each segment.
     # Map back to indices and drop the final endpoint to get interior
@@ -142,9 +152,7 @@ def run_cbs(
     return BaselineResult(
         algorithm="cbs",
         package="DNAcopy",
-        package_version=str(packages.utils_package_version("DNAcopy"))
-        if hasattr(packages, "utils_package_version")
-        else "unknown",
+        package_version=_r_package_version(robjects, "DNAcopy"),
         n=n,
         boundaries=boundaries,
         tuning={

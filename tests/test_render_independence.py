@@ -25,8 +25,8 @@ import pytest
 
 _ROOT = Path(__file__).resolve().parents[1]
 _RENDER_PY = _ROOT / "scripts" / "figures" / "render.py"
-_DATA_DIR = _ROOT / "docs" / "manuscripts" / "shared" / "figures" / "data"
-_RESULTS_DIR = _ROOT / "docs" / "manuscripts" / "shared" / "figures" / "results"
+_DATA_DIR = _ROOT / "docs" / "manuscripts" / "bayesbreak-paper" / "shared" / "figures" / "data"
+_RESULTS_DIR = _ROOT / "docs" / "manuscripts" / "bayesbreak-paper" / "shared" / "figures" / "results"
 
 
 # ---------------------------------------------------------------------------
@@ -150,37 +150,16 @@ def test_missing_table_csv_raises_file_not_found(tmp_path: Path) -> None:
 # 3. Render succeeds when experiment result directories are inaccessible
 # ---------------------------------------------------------------------------
 
-def test_render_fig1_independent_of_results_dir(tmp_path: Path) -> None:
-    """render_fig1 reads only shared/figures/data/ and writes to out_dir.
-
-    Rendering must succeed even if results/ and all other experiment dirs are
-    absent (simulated by patching Path.exists to return False for those paths).
-    """
+def test_render_independent_of_results_dir(tmp_path: Path) -> None:
+    """Rendering reads only extracted figure data and writes to the given directory."""
     render = _import_render()
-
-    # Verify the input CSV exists (we're not testing missing data here)
-    csv_path = _DATA_DIR / "fig1_synthetic_gaussian.csv"
-    if not csv_path.exists():
-        pytest.skip("fig1_synthetic_gaussian.csv not present; run prepare_data.py first")
-
-    # Render to a fresh temp directory -- no results/ dir in scope
-    render.render_fig1(tmp_path)
-
-    pdf = tmp_path / "fig1_synthetic_gaussian.pdf"
-    png = tmp_path / "fig1_synthetic_gaussian.png"
-    assert pdf.exists(), "PDF not produced by render_fig1"
-    assert png.exists(), "PNG not produced by render_fig1"
-
-
-def test_render_e07_robustness_independent_of_results_dir(tmp_path: Path) -> None:
-    """render_e07_robustness reads only shared/figures/data/ CSVs."""
-    render = _import_render()
-
-    csv_path = _DATA_DIR / "fig_E07_robustness.csv"
-    if not csv_path.exists():
-        pytest.skip("fig_E07_robustness.csv not present; run prepare_data.py first")
-
-    render.render_e07_robustness(tmp_path)
-
-    assert (tmp_path / "fig_E07_robustness.pdf").exists()
-    assert (tmp_path / "fig_E07_robustness.png").exists()
+    render.S.apply_style()
+    for name in ("fig_E10_scaling", "fig_E07_robustness"):
+        data = _DATA_DIR / f"{name}.json"
+        if not data.exists():
+            pytest.skip(f"{data.name} not present; run scripts/figures/extract.py first")
+        render.RENDERERS[name](tmp_path)
+        assert (tmp_path / f"{name}.pdf").exists()
+        assert (tmp_path / f"{name}.png").exists()
+        side = (tmp_path / f"{name}.json").read_text()
+        assert "provenance" in side

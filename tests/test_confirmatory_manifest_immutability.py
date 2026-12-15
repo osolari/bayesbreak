@@ -40,7 +40,7 @@ def test_stage_b_does_not_modify_confirmatory_manifests(tmp_path) -> None:
     assert hashes_before, "No confirmatory manifests found — check CONFIRMATORY_ROOT."
 
     # Use --outdir so render.py writes figures to a temp directory rather than
-    # mutating docs/manuscripts/paper/figures/ in the working tree.
+    # mutating docs/manuscripts/bayesbreak-paper/shared/figures/results/ in the working tree.
     result = subprocess.run(
         [
             sys.executable,
@@ -48,6 +48,7 @@ def test_stage_b_does_not_modify_confirmatory_manifests(tmp_path) -> None:
             "--all",
             "--outdir",
             str(tmp_path),
+            "--no-sync",
         ],
         capture_output=True,
         text=True,

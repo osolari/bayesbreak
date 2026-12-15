@@ -12,7 +12,7 @@ from numpy.typing import ArrayLike
 from ...base import BayesBreakSegmenter
 from ...priors import PartitionPriorConfig
 from ._ep import ep_i_sweep, ep_single_block
-from ._gh import gh_moments_block
+from ._gh import agh_moments_block, gh_moments_block
 from ._jj import jj_analytic_remainder, jj_block
 from ._laplace import laplace_analytic_remainder, laplace_block
 from ._util import mackay_logistic_normal_mean
@@ -182,8 +182,15 @@ class BayesBreakLogisticNormal(BayesBreakSegmenter):
                 ep_converged[i, j] = conv
                 opt_residual[i, j] = ep_step
             elif self.approx in ("gh", "quadrature"):
-                n_gh = self.gh_points if self.approx == "gh" else max(self.gh_points, 80)
-                logA0, m, v, p_mean = gh_moments_block(S, N, nu=nu, rho2=rho2, n_gh=n_gh)
+                if self.approx == "gh":
+                    logA0, m, v, p_mean = gh_moments_block(
+                        S, N, nu=nu, rho2=rho2, n_gh=self.gh_points
+                    )
+                else:
+                    # Reference route: adaptive (mode-centred) Gauss--Hermite.
+                    logA0, m, v, p_mean = agh_moments_block(
+                        S, N, nu=nu, rho2=rho2, n_gh=max(self.gh_points, 80)
+                    )
             else:
                 raise ValueError(
                     "approx must be one of "
@@ -282,8 +289,9 @@ class BayesBreakLogisticNormal(BayesBreakSegmenter):
             )
             return float(p_mean)
         if self.approx in ("gh", "quadrature"):
+            rule = gh_moments_block if self.approx == "gh" else agh_moments_block
             n_gh = self.gh_points if self.approx == "gh" else max(self.gh_points, 80)
-            _, m, v, p_mean = gh_moments_block(
+            _, m, v, p_mean = rule(
                 np.array([S]), np.array([N]), nu=nu, rho2=rho2, n_gh=n_gh
             )
             return float(p_mean[0])

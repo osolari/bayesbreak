@@ -86,6 +86,7 @@ class BayesBreakBernoulli(BayesBreakSegmenter):
 
         lA0 = np.full((n + 1, n + 1), -np.inf, dtype=float)
         A1 = np.zeros((n + 1, n + 1), dtype=float)
+        A2 = np.zeros((n + 1, n + 1), dtype=float)
 
         logB_ab = math.lgamma(alpha) + math.lgamma(beta) - math.lgamma(alpha + beta)
 
@@ -100,8 +101,12 @@ class BayesBreakBernoulli(BayesBreakSegmenter):
             lA0[i, j] = lA0_ij
 
             A1[i, j] = (alpha + Ssum) / (alpha + beta + Wsum)
+            A2[i, j] = (alpha + Ssum) * (alpha + Ssum + 1.0) / (
+                (alpha + beta + Wsum) * (alpha + beta + Wsum + 1.0)
+            )
 
         np.fill_diagonal(lA0, -np.inf)
+        self._block_second_moment_ = A2
         return lA0, A1
 
     def _segment_posterior_mean(

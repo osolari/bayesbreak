@@ -45,8 +45,8 @@ FloatArray = NDArray[np.floating]
 class _SubjectState:
     est: BayesBreakSegmenter
     hyper: dict[str, float]
-    lA0: FloatArray
-    A1: FloatArray
+    lA0: FloatArray | None
+    A1: FloatArray | None
     weights: FloatArray
     y: FloatArray
 
@@ -240,7 +240,11 @@ class SharedBoundaryReplicatesSegmenter(BaseEstimator, RegressorMixin):
         k_max = min(max(1, n), k_cap)
 
         # Per-subject hyperparameter estimation + block evidence tables.
+        # The subject A^(1) tables are only needed through their sum, so they
+        # are accumulated here and not stored: S full tables of both kinds do
+        # not fit in memory for long sequences with many subjects.
         states: list[_SubjectState] = []
+        stacked = np.zeros((n + 1, n + 1), dtype=float)
         for s in range(S):
             est_s = clone(self.base_estimator)
             # Wrappers do not support likelihood_power; set unit powers explicitly
@@ -248,8 +252,13 @@ class SharedBoundaryReplicatesSegmenter(BaseEstimator, RegressorMixin):
             est_s.likelihood_power_ = np.ones(n, dtype=float)
             hyper_s = est_s._estimate_hyperparameters(ys[s], ws[s])
             lA0_s, A1_s = est_s._compute_block_evidence(ys[s], hyper_s, ws[s])
+            # Per-subject second moments are not used by the pooled model.
+            est_s._block_second_moment_ = None
+            fin_s = np.isfinite(lA0_s)
+            stacked[fin_s] += A1_s[fin_s]
+            del A1_s
             states.append(
-                _SubjectState(est=est_s, hyper=hyper_s, lA0=lA0_s, A1=A1_s, weights=ws[s], y=ys[s])
+                _SubjectState(est=est_s, hyper=hyper_s, lA0=lA0_s, A1=None, weights=ws[s], y=ys[s])
             )
 
         u = self._build_boundary_coordinates(self.x_design_)
@@ -264,26 +273,20 @@ class SharedBoundaryReplicatesSegmenter(BaseEstimator, RegressorMixin):
         # A shared-boundary model has subject-specific segment parameters, not
         # one pooled A^(1). Expose the arithmetic mean of subject posterior
         # means as a bounded diagnostic without exponentiating block evidence.
+        # Each subject's A1 table holds its block posterior means (the same
+        # quantity as _segment_posterior_mean), so the average is one array sum.
+        finite = np.isfinite(lA0_pool)
         block_mean = np.zeros((n + 1, n + 1), dtype=float)
-        for start, stop in zip(*np.nonzero(np.isfinite(lA0_pool)), strict=True):
-            subject_means = [
-                state.est._segment_posterior_mean(
-                    int(start),
-                    int(stop),
-                    state.y,
-                    state.hyper,
-                    state.weights,
-                )
-                for state in states
-            ]
-            if not all(math.isfinite(mean) for mean in subject_means):
-                raise FloatingPointError(
-                    f"Nonfinite subject posterior mean at block ({start}, {stop})"
-                )
-            block_mean[start, stop] = math.fsum(subject_means) / S
+        block_mean[finite] = stacked[finite] / S
+        del stacked
+        # The subject tables have been pooled; drop them from the fitted state.
+        for state in states:
+            state.lA0 = None
+        if not np.all(np.isfinite(block_mean[finite])):
+            raise FloatingPointError("Nonfinite subject posterior mean in a finite block")
 
         # Length prior + p(k).
-        log_g = self._build_log_g_table(u, n)
+        log_g = self._build_log_g_table(u, n, self.x_design_)
         self.log_g_table_ = log_g
         log_C_k = _dp.compute_log_C_k(log_g, n, k_max)
         self.log_C_k_ = log_C_k
@@ -391,7 +394,9 @@ class SharedBoundaryReplicatesSegmenter(BaseEstimator, RegressorMixin):
         un = float(x[-1] + 0.5 * last_gap)
         return np.concatenate(([u0], mids, [un])).astype(float)
 
-    def _build_log_g_table(self, u: FloatArray, n: int) -> FloatArray | None:
+    def _build_log_g_table(
+        self, u: FloatArray, n: int, x_design: FloatArray | None = None
+    ) -> FloatArray | None:
         if self.length_prior is None:
             return None
         log_g = np.full((n + 1, n + 1), -np.inf, dtype=float)

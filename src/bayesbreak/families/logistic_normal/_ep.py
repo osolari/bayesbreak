@@ -61,14 +61,65 @@ def _pass_parallel(
     new_a = np.where(valid, new_a, a)
     new_r = np.where(valid, new_r, r)
 
+    # Site normaliser for the moment-matched (undamped) site: the product of
+    # the normalised cavity N(m_cav, v_cav) and the unnormalised site
+    # exp(-a theta^2/2 + r theta) integrates to
+    # sqrt(v_tilt/v_cav) exp(m_tilt^2/(2 v_tilt) - m_cav^2/(2 v_cav)), so
+    # log c_i = log Zhat_i + (log v_cav - log v_tilt)/2
+    #           + (m_cav^2/v_cav - m_tilt^2/v_tilt)/2.
+    # With damping the returned sites differ from the moment-matched ones;
+    # run_ep therefore recomputes all normalisers once from the final sites
+    # (see _site_log_normalisers) before forming the evidence.
     new_log_c = np.where(
         valid,
-        logZ_cav + 0.5 * (np.log(v_cav) - np.log(v_tilt)),
+        logZ_cav
+        + 0.5 * (np.log(v_cav) - np.log(v_tilt))
+        + 0.5 * (m_cav * m_cav / v_cav - m_tilt * m_tilt / v_tilt),
         log_c,
     )
 
     step = float(np.max(np.abs(new_a - a)) + np.max(np.abs(new_r - r)))
     return new_a, new_r, new_log_c, step
+
+
+def _site_log_normalisers(
+    y: np.ndarray,
+    w: np.ndarray,
+    a: np.ndarray,
+    r: np.ndarray,
+    prior_prec: float,
+    prior_mean: float,
+    gh_x: np.ndarray,
+    log_gh_w: np.ndarray,
+    log_c_fallback: np.ndarray,
+) -> tuple[np.ndarray, bool]:
+    """Site normalisers consistent with the returned site parameters.
+
+    For each site the cavity is the current approximation with that site
+    removed; ``log c_i`` makes ``cavity_i * site_i`` integrate to the tilted
+    normaliser ``Zhat_i = E_cav[f_i]``. Returns ``(log_c, all_valid)``.
+    """
+
+    post_prec = prior_prec + float(a.sum())
+    post_r = prior_mean * prior_prec + float(r.sum())
+    cav_prec = post_prec - a
+    cav_r = post_r - r
+    valid = cav_prec > 1e-12
+    v_cav = np.where(valid, 1.0 / np.maximum(cav_prec, 1e-30), 1.0)
+    m_cav = np.where(valid, cav_r * v_cav, 0.0)
+    theta = m_cav[:, None] + np.sqrt(2.0 * v_cav)[:, None] * gh_x[None, :]
+    log_lik = w[:, None] * (y[:, None] * theta - np.logaddexp(0.0, theta))
+    logZ_cav = np.asarray(logsumexp(log_gh_w[None, :] + log_lik, axis=1))
+    v_post = 1.0 / post_prec
+    m_post = post_r * v_post
+    log_c = np.where(
+        valid,
+        logZ_cav
+        + 0.5 * (np.log(v_cav) - math.log(v_post))
+        + 0.5 * (m_cav * m_cav / v_cav - m_post * m_post / v_post),
+        log_c_fallback,
+    )
+    return log_c, bool(np.all(valid))
 
 
 def run_ep(
@@ -133,6 +184,14 @@ def run_ep(
         if step < tol_kl:
             converged = True
             break
+
+    if a.size:
+        # Normalisers consistent with the (possibly damped) final sites; the
+        # per-pass values above are only used for warm starts.
+        log_c, all_valid = _site_log_normalisers(
+            y, w, a, r, prior_prec, prior_mean, gh_x, log_gh_w, log_c
+        )
+        converged = converged and all_valid
 
     post_prec = prior_prec + float(a.sum())
     if post_prec <= 1e-12:

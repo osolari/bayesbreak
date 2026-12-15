@@ -55,15 +55,13 @@ def test_cgh_sample_weight_present():
     assert np.all(b.sample_weight > 0)
 
 
-def test_methylation_returns_valid_bundle_when_csv_missing(tmp_path):
-    """A missing csv_path does not crash: the loader falls through to the real
-    methylKit mirror and, if that is also unreachable, to the simulated analog."""
+def test_methylation_missing_csv_raises(tmp_path):
+    """A missing user csv_path is an error, not a silent substitution."""
 
-    b = load_methylation(csv_path=tmp_path / "does_not_exist.csv")
-    assert isinstance(b, DatasetBundle)
-    assert b.y.ndim == 1
-    assert np.all((b.y > 0.0) & (b.y < 1.0))
-    assert b.source in {"downloaded", "simulated"}
+    from bayesbreak.datasets import RealDataUnavailable
+
+    with pytest.raises(RealDataUnavailable):
+        load_methylation(csv_path=tmp_path / "does_not_exist.csv")
 
 
 @pytest.mark.parametrize(

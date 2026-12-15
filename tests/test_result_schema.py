@@ -17,7 +17,7 @@ from bayesbreak.provenance import (
 )
 
 ROOT = Path(__file__).parents[1]
-FIGURE_RESULTS = ROOT / "docs" / "manuscripts" / "shared" / "figures" / "results"
+FIGURE_RESULTS = ROOT / "docs" / "manuscripts" / "bayesbreak-paper" / "shared" / "figures" / "results"
 SHA256 = "a" * 64
 
 
@@ -99,8 +99,7 @@ def test_write_and_read_current_sidecar(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize(
     "filename",
-    ["fig6_welllog.json", "fig7_cgh.json", "fig8_spx.json",
-     "fig9_methylation.json", "realdata_metrics.json"],
+    sorted(p.name for p in FIGURE_RESULTS.glob("*.json")),
 )
 def test_current_figure_metrics_are_portable(filename: str) -> None:
     """Completed figure inputs have no machine-specific paths."""
@@ -110,7 +109,7 @@ def test_current_figure_metrics_are_portable(filename: str) -> None:
     loaded = read_sidecar(path)
     assert isinstance(loaded, dict)
     if "figure_path" in loaded:
-        assert loaded["figure_path"].startswith("docs/manuscripts/shared/figures/results/")
+        assert loaded["figure_path"].startswith("docs/manuscripts/bayesbreak-paper/shared/figures/results/")
         assert not Path(loaded["figure_path"]).is_absolute()
     assert path.read_bytes() == before
 

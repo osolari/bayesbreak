@@ -86,10 +86,13 @@ class BayesBreakSegmenter(BaseEstimator, RegressorMixin, TransformerMixin, ABC):
         For interval data the ``u_i`` are the observed interval endpoints.
         Point observations without meaningful physical interval endpoints
         should use the index-uniform prior or supply an external ``u_0``.
-    prior_k : callable or None, default=None
-        Optional prior on the segment count, ``p(k) -> float`` for
-        ``k = 1, ..., k_max``. Returned values are normalized internally.
-        ``None`` means a uniform ``p(k)``.
+    prior_k : callable, str or None, default=None
+        Prior on the segment count, ``p(k) -> float`` for ``k = 1, ..., k_max``
+        (normalised internally), or a name from
+        ``{"geometric_0.5", "geometric_0.25", "geometric_0.1", "uniform"}``.
+        ``None`` means the shipped default ``"geometric_0.5"``,
+        ``p(k) propto 2^{-(k-1)}``. The E00 to E10 experiments use
+        ``"geometric_0.25"``, ``p(k) propto 4^{-(k-1)}``.
     partition_prior : PartitionPriorConfig or None, default=None
         Explicit segment-cohesion and interior-boundary-hazard configuration.
         When ``length_prior`` is also supplied, its value is multiplied as an
@@ -224,7 +227,9 @@ class BayesBreakSegmenter(BaseEstimator, RegressorMixin, TransformerMixin, ABC):
                 u[i] = u[i - 1] + eps
         return np.ascontiguousarray(u)
 
-    def _build_log_g_table(self, u: FloatArray, n: int) -> FloatArray | None:
+    def _build_log_g_table(
+        self, u: FloatArray, n: int, x_design: FloatArray | None = None
+    ) -> FloatArray | None:
         """Materialise all local cohesion and interior-hazard factors.
 
         Returns ``None`` (the index-uniform shortcut) when neither prior is set.
@@ -248,7 +253,12 @@ class BayesBreakSegmenter(BaseEstimator, RegressorMixin, TransformerMixin, ABC):
         if self.partition_prior is not None:
             if not isinstance(self.partition_prior, PartitionPriorConfig):
                 raise TypeError("partition_prior must be a PartitionPriorConfig or None")
-            explicit = build_log_prior_table(n, u, self.partition_prior)
+            explicit = build_log_prior_table(
+                n,
+                u,
+                self.partition_prior,
+                observation_coordinates=None if x_design is None else np.asarray(x_design),
+            )
 
         if legacy is None:
             return explicit
@@ -394,7 +404,7 @@ class BayesBreakSegmenter(BaseEstimator, RegressorMixin, TransformerMixin, ABC):
         # ---- 4. Length-prior + p(k) plumbing ------------------------------------
         u = self._build_boundary_coordinates(x_design)
         self.boundary_coordinates_ = u
-        log_g = self._build_log_g_table(u, n)
+        log_g = self._build_log_g_table(u, n, x_design)
         self.log_g_table_ = log_g
         self.log_prior_table_ = log_g
         log_C_k = _dp.compute_log_C_k(log_g, n, k_max)
@@ -426,6 +436,20 @@ class BayesBreakSegmenter(BaseEstimator, RegressorMixin, TransformerMixin, ABC):
         self.boundary_location_posterior_ = _dp.boundary_location_posterior(
             log_left, log_right, n, k_map
         )
+        # Marginalised over the segment count with p(k | y).
+        self.boundary_marginals_mixed_ = _dp.boundary_event_marginals_marginalised(
+            log_left, log_right, log_post_k, n, k_max
+        )
+        # Kept for window-event probabilities and curve moments.
+        self._dp_cache_ = {
+            "log_left": log_left,
+            "log_right": log_right,
+            "log_block_evidence": lA0,
+            "log_g": log_g,
+            "n": n,
+            "k_max": k_max,
+            "posterior_k": post_k,
+        }
 
         # ---- 7. Joint MAP segmentation (max-sum DP + backtracking) -------------
         map_boundaries, log_joint = _dp.max_sum_segmentation(lA0, k_map, log_g_table=log_g)
@@ -453,6 +477,7 @@ class BayesBreakSegmenter(BaseEstimator, RegressorMixin, TransformerMixin, ABC):
 
         # ---- 8. Optional Bayesian regression curve -----------------------------
         self.bayes_curve_mean_ = None
+        self.bayes_curve_sd_ = None
         if self.regression_curve == "fixed_k":
             self.bayes_curve_mean_ = _dp.bayes_regression_curve_fixed_k(
                 log_left, log_right, lA0, A1, n, k_map, log_g_table=log_g
@@ -461,8 +486,45 @@ class BayesBreakSegmenter(BaseEstimator, RegressorMixin, TransformerMixin, ABC):
             self.bayes_curve_mean_ = _dp.bayes_regression_curve_mixed_k(
                 log_left, log_right, lA0, A1, n, k_max, post_k, log_g_table=log_g
             )
+        A2 = getattr(self, "_block_second_moment_", None)
+        if self.regression_curve in ("fixed_k", "mix_k") and A2 is not None:
+            seg = self.segment_probabilities(
+                mixed=(self.regression_curve == "mix_k")
+            )
+            m1 = _dp.curve_from_segments(seg, A1, n)
+            m2 = _dp.curve_from_segments(seg, A2, n)
+            self.bayes_curve_sd_ = np.sqrt(np.maximum(m2 - m1 * m1, 0.0))
 
         return self
+
+    def segment_probabilities(self, *, mixed: bool = True) -> FloatArray:
+        """Posterior probability that ``[i, j)`` is a segment, all blocks.
+
+        ``mixed=True`` marginalises over ``k`` with ``p(k | y)``; otherwise the
+        table is conditional on ``k_map_``.
+        """
+
+        require_fitted(self, ["_dp_cache_"])
+        c = self._dp_cache_
+        if mixed:
+            return _dp.segment_probabilities_mixed_k(
+                c["log_left"], c["log_right"], c["log_block_evidence"], c["n"],
+                c["k_max"], c["posterior_k"], log_g_table=c["log_g"],
+            )
+        return _dp.segment_probabilities_fixed_k(
+            c["log_left"], c["log_right"], c["log_block_evidence"], c["n"],
+            self.k_map_, log_g_table=c["log_g"],
+        )
+
+    def window_event_probabilities(self, tau: int, *, mixed: bool = True) -> FloatArray:
+        """``P(at least one boundary within tau cuts of h | y)`` for each cut ``h``.
+
+        Exact (computed from segment probabilities), unlike a sum of boundary
+        marginals over the window, which can exceed one.
+        """
+
+        seg = self.segment_probabilities(mixed=mixed)
+        return _dp.window_event_probabilities(seg, self._dp_cache_["n"], int(tau))
 
     def predict(
         self,

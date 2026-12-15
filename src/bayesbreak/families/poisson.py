@@ -158,6 +158,10 @@ class BayesBreakPoisson(BayesBreakSegmenter):
 
         A1 = np.zeros((n + 1, n + 1), dtype=float)
         A1[upper] = rate_num[upper] / rate_den[upper]
+        # Gamma(a, b) posterior: E[lambda^2] = a (a + 1) / b^2.
+        A2 = np.zeros((n + 1, n + 1), dtype=float)
+        A2[upper] = rate_num[upper] * (rate_num[upper] + 1.0) / rate_den[upper] ** 2
+        self._block_second_moment_ = A2
         return lA0, A1
 
     def _segment_posterior_mean(

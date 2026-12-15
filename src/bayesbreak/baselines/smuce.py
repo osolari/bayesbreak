@@ -42,6 +42,18 @@ _STEPR_HINT = (
 )
 
 
+def _r_package_version(robjects, name: str) -> str:
+    try:
+        return str(robjects.r(f'as.character(packageVersion("{name}"))')[0])
+    except Exception:  # pragma: no cover - env-specific
+        return "unknown"
+
+
+def _column(frame, name: str):
+    """A column of an R data frame, whether rpy2 returned it as an R object or a record array."""
+    return frame.rx2(name) if hasattr(frame, "rx2") else frame[name]
+
+
 def _load_rpy2():
     try:
         rpy2 = importlib.import_module("rpy2")
@@ -93,8 +105,8 @@ def run_smuce(
         raise ImportError(_STEPR_HINT) from exc
     base = packages.importr("base")
 
-    numpy2ri.activate()
-    try:
+    # Inputs are passed as explicit R vectors and results stay R objects (no numpy conversion).
+    with robjects.default_converter.context():
         base.set_seed(int(seed))
 
         # ``stepR`` exposes ``stepFit`` in modern releases and ``smuceR`` in
@@ -103,19 +115,17 @@ def run_smuce(
             kwargs: dict[str, Any] = {"alpha": float(alpha), "family": family}
             if sd is not None and family == "gauss":
                 kwargs["sd"] = float(sd)
-            fit = stepr.stepFit(arr, **kwargs)
+            fit = stepr.stepFit(robjects.FloatVector(arr), **kwargs)
             engine = "stepFit"
         else:  # pragma: no cover - exercised only on older stepR releases
-            fit = stepr.smuceR(arr, alpha=float(alpha))
+            fit = stepr.smuceR(robjects.FloatVector(arr), alpha=float(alpha))
             engine = "smuceR"
 
         # ``stepFit`` returns an ``stepfit`` object; ``$rightIndex`` lists
         # the rightmost index of each detected segment in 1-based R indexing.
         as_df = robjects.r["as.data.frame"]
         df = as_df(fit)
-        right_index = np.asarray(df.rx2("rightIndex")).astype(int)
-    finally:
-        numpy2ri.deactivate()
+        right_index = np.asarray(_column(df, "rightIndex")).astype(int)
 
     # Convert R's 1-based right-index endpoints to 0-based interior
     # boundaries on the Python index axis. Drop the final segment terminator
@@ -126,9 +136,7 @@ def run_smuce(
     return BaselineResult(
         algorithm="smuce",
         package="stepR",
-        package_version=str(packages.utils_package_version("stepR"))
-        if hasattr(packages, "utils_package_version")
-        else "unknown",
+        package_version=_r_package_version(robjects, "stepR"),
         n=n,
         boundaries=boundaries,
         tuning={

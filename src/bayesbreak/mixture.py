@@ -203,7 +203,24 @@ _template_log_score = template_log_score
 
 
 class BayesBreakMixtureClassifier(BaseEstimator, ClassifierMixin):
-    """Latent-group BayesBreak via the template-mixture EM (Algorithm ``multi-em``).
+    """Finite-template score clustering of sequences (Algorithm ``multi-em``).
+
+    Each sequence ``s`` is scored against ``G`` deterministic segmentation
+    templates by ``S_s(tau) = w(tau) M_s(tau)``, where ``w(tau)`` is the prior
+    probability of the template and ``M_s(tau)`` the integrated likelihood of the
+    sequence under it, and the criterion
+    ``F(pi, tau) = sum_s log sum_g pi_g S_s(tau_g)`` is ascended by
+    minorize-maximize (MM) updates: responsibilities make a Jensen minorizer
+    tight, group weights are updated in closed form and every template is
+    re-optimized exactly by max-sum on responsibility-weighted block scores, so
+    ``F`` never decreases. ``F`` is not a posterior over templates: it equals the
+    log likelihood of a finite mixture with weights ``pi'_g propto pi_g w(tau_g)``
+    minus ``S log sum_g pi'_g / w(tau_g)``, a template-prior term counted once per
+    sequence (manuscript Proposition ``prop:score-mixture``). The term favours
+    coarse and duplicated templates when the sequences do not separate the
+    groups; labels are not identified and restarts should be compared by the
+    final value of ``F``. The historical name "template-mixture EM" refers to
+    this MM scheme.
 
     Parameters
     ----------
@@ -740,3 +757,8 @@ class BayesBreakMixtureClassifier(BaseEstimator, ClassifierMixin):
 
         L, R = _dp.forward_backward(B, n, gs.k_g)
         return _dp.boundary_event_marginals_fixed_k(L, R, n, gs.k_g)
+
+
+#: Descriptive alias: the estimator ascends the finite-template score-clustering
+#: criterion (it is not a normalized mixture model). Same class, no deprecation.
+BayesBreakTemplateClustering = BayesBreakMixtureClassifier

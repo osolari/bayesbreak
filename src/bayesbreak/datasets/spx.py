@@ -3,7 +3,8 @@
 Real path: ``yfinance`` (opt-in ``bayesbreak[datasets-live]`` extra). We fetch
 daily ``^GSPC`` closes over a fixed window, build log-squared returns, and
 return them as the response. When ``yfinance`` is missing or the download
-fails, we fall back to the deterministic simulated GARCH-like regime analog.
+fails, :class:`RealDataUnavailable` is raised unless ``allow_simulated=True``
+(then the deterministic simulated GARCH-like regime analog is returned).
 """
 
 from __future__ import annotations
@@ -11,7 +12,7 @@ from __future__ import annotations
 import numpy as np
 
 from . import DatasetBundle
-from ._cache import describe_fallback
+from ._cache import RealDataUnavailable, describe_fallback
 from ._simulate import simulate_spx
 
 
@@ -44,6 +45,7 @@ def load_spx(
     simulated: bool = False,
     start: str = "2015-01-01",
     end: str = "2023-12-31",
+    allow_simulated: bool = False,
 ) -> DatasetBundle:
     """Load S&P-500 volatility-regime observations.
 
@@ -65,6 +67,8 @@ def load_spx(
 
     close = _yfinance_fetch(start=start, end=end)
     if close is None:
+        if not allow_simulated:
+            raise RealDataUnavailable("spx: yfinance unavailable or download failed")
         describe_fallback("spx", "yfinance unavailable")
         return DatasetBundle.from_dict(simulate_spx())
 

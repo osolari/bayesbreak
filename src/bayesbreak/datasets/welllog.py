@@ -1,11 +1,11 @@
 """Load the classical 4050-observation well-log NMR signal via TCPD.
 
-Uses the TCPD ``well_log.txt`` representation when available and its JSON
-subset otherwise. For comparison with R implementations, the well-log NMR
-series is ``changepoint.influence::welldata`` (the unrelated
-``changepoint::Lai2005fig4`` object is an array-CGH example).
-The loader may produce simulated data if external access is unavailable;
-confirm that ``bundle.source`` identifies real data before scientific use.
+Uses the TCPD ``well_log.txt`` file (the TCPD JSON is a 675-point subset and
+is not used). For comparison with R implementations, the well-log NMR series
+is ``changepoint.influence::welldata`` (the unrelated
+``changepoint::Lai2005fig4`` object is an array-CGH example). The raw file is
+verified by SHA-256; without a verified copy the loader raises
+:class:`RealDataUnavailable` unless simulated data are requested explicitly.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ import json
 import numpy as np
 
 from . import DatasetBundle
-from ._cache import describe_fallback, try_fetch
+from ._cache import RealDataUnavailable, describe_fallback, raw_file_metadata, resolve_raw_file
 from ._simulate import simulate_welllog
 
 _WELLLOG_TXT = (
@@ -47,43 +47,39 @@ def _parse_json(path) -> np.ndarray:
     return y[np.isfinite(y)]
 
 
-def load_welllog(*, simulated: bool = False) -> DatasetBundle:
+def load_welllog(*, simulated: bool = False, allow_simulated: bool = False) -> DatasetBundle:
     """Load the well-log change-point dataset (Ó Ruanaidh & Fitzgerald 1996,
-    as bundled with the R package ``changepoint``).
+    n = 4050, as distributed by the Turing Change Point Dataset).
 
     Parameters
     ----------
     simulated : bool, default False
-        Force the deterministic simulated analog regardless of whether the
-        real download is available.
+        Return the deterministic simulated analog (``source="simulated"``).
+    allow_simulated : bool, default False
+        Fall back to the simulated analog when no verified copy of the raw
+        file can be found. By default a :class:`RealDataUnavailable` error is
+        raised instead, so no real-data analysis can run on simulated data.
     """
 
     if simulated:
         return DatasetBundle.from_dict(simulate_welllog())
-
-    for url, fname, parser in (
-        (_WELLLOG_TXT, "well_log.txt", _parse_txt),
-        (_WELLLOG_JSON, "well_log.json", _parse_json),
-    ):
-        path = try_fetch(url=url, known_hash=None, fname=fname)
-        if path is None:
-            continue
-        try:
-            y = parser(path)
-            if y.size < 50:
-                continue
-        except Exception:
-            continue
-        return DatasetBundle(
-            X=np.arange(y.size, dtype=float).reshape(-1, 1),
-            y=y,
-            sample_weight=None,
-            true_boundaries=[],
-            name="welllog",
-            source="downloaded",
-            description=f"Ó Ruanaidh well-log NMR tool response (n={y.size}) via TCPD.",
-            metadata={"url": url},
-        )
-
-    describe_fallback("welllog", "download unavailable")
-    return DatasetBundle.from_dict(simulate_welllog())
+    try:
+        path, source = resolve_raw_file("well_log.txt")
+        y = _parse_txt(path)
+        if y.size != 4050:
+            raise RealDataUnavailable(f"well_log.txt parsed to {y.size} values, expected 4050")
+    except RealDataUnavailable as exc:
+        if not allow_simulated:
+            raise
+        describe_fallback("welllog", str(exc))
+        return DatasetBundle.from_dict(simulate_welllog())
+    return DatasetBundle(
+        X=np.arange(y.size, dtype=float).reshape(-1, 1),
+        y=y,
+        sample_weight=None,
+        true_boundaries=[],
+        name="welllog",
+        source=source,
+        description=f"Ó Ruanaidh well-log NMR tool response (n={y.size}) via TCPD.",
+        metadata=raw_file_metadata(path, source, "well_log.txt"),
+    )

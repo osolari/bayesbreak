@@ -265,10 +265,47 @@ class TestRealEP:
         X = np.arange(n).reshape(-1, 1)
         ep = BayesBreakLogisticNormal(k_max=3, approx="ep", max_iter=20).fit(X, y)
         ref = BayesBreakLogisticNormal(k_max=3, approx="quadrature", gh_points=120).fit(X, y)
-        # The two routines need not agree exactly, but on this clean
-        # 2-segment signal the gap should be well within a few nats.
         gap = abs(float(ep.log_block_evidence_[0, n]) - float(ref.log_block_evidence_[0, n]))
-        assert gap < 5.0
+        assert gap < 0.05
+
+    @pytest.mark.parametrize("p", [0.05, 0.2, 0.5, 0.8, 0.95])
+    @pytest.mark.parametrize("B", [1, 2, 8, 32, 128])
+    @pytest.mark.parametrize("rho2", [1.0, 4.0])
+    def test_ep_block_evidence_matches_dense_quadrature(self, p, B, rho2):
+        """EP block evidence within 0.05 nats of a dense-grid reference.
+
+        Regression test for the site normaliser: the earlier implementation
+        omitted the mean terms and was off by up to ~30 nats at p=0.05/0.95.
+        """
+        import math
+
+        from bayesbreak.families.logistic_normal._ep import run_ep
+
+        rng = np.random.default_rng(int(1000 * p) + 7 * B + int(rho2))
+        y = (rng.random(B) < p).astype(float)
+        s = float(y.sum())
+        t = np.linspace(-40.0, 40.0, 400001)
+        f = (s * t - B * np.logaddexp(0.0, t) - t * t / (2.0 * rho2)
+             - 0.5 * math.log(2.0 * math.pi * rho2))
+        m = f.max()
+        ref = m + math.log(np.trapezoid(np.exp(f - m), t))
+        out = run_ep(y, np.ones(B), 0.0, rho2, None, None, None, max_iter=500,
+                     tol_kl=1e-10, damping=0.7, n_gh=60)
+        assert abs(out[0] - ref) <= 0.05
+
+    def test_ep_warm_start_sweep_equals_cold_start(self):
+        from bayesbreak.families.logistic_normal._ep import ep_i_sweep, run_ep
+
+        rng = np.random.default_rng(3)
+        y = (rng.random(40) < 0.3).astype(float)
+        w = np.ones_like(y)
+        js = np.arange(1, 41)
+        la, *_ = ep_i_sweep(y, w, 0, js, 0.0, 4.0, max_iter=500, tol_kl=1e-12,
+                            damping=0.7, n_gh=40, warm_start_iter=500)
+        for b, j in enumerate(js):
+            cold = run_ep(y[:j], w[:j], 0.0, 4.0, None, None, None, max_iter=500,
+                          tol_kl=1e-12, damping=0.7, n_gh=40)[0]
+            assert abs(la[b] - cold) <= 1e-6
 
     def test_gh_alias_routes_to_low_node_quadrature(self):
         rng = np.random.default_rng(2)

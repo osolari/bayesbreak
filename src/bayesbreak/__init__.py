@@ -31,15 +31,17 @@ from .diagnostics import (
 from .families import (
     BayesBreakBernoulli,
     BayesBreakBeta,
+    BayesBreakBetaBinomialMean,
     BayesBreakBetaObs,
     BayesBreakBinomial,
     BayesBreakGaussian,
+    BayesBreakGaussianNIG,
     BayesBreakLogisticNormal,
     BayesBreakNegBin,
     BayesBreakPoisson,
 )
 from .groups import BayesBreakGroupedClassifier
-from .mixture import BayesBreakMixtureClassifier
+from .mixture import BayesBreakMixtureClassifier, BayesBreakTemplateClustering
 from .multivariate import (
     IndependentMultivariateSegmenter,
     SharedBoundaryMultivariateSegmenter,
@@ -93,6 +95,8 @@ def make_bayesbreak(family: str, **kwargs: Any) -> BayesBreakSegmenter:
 __all__ = [
     "BayesBreakSegmenter",
     "BayesBreakGaussian",
+    "BayesBreakGaussianNIG",
+    "BayesBreakBetaBinomialMean",
     "BayesBreakPoisson",
     "BayesBreakBinomial",
     "BayesBreakBeta",
@@ -106,6 +110,7 @@ __all__ = [
     "SlidingWindowSegmenter",
     "BayesBreakGroupedClassifier",
     "BayesBreakMixtureClassifier",
+    "BayesBreakTemplateClustering",
     "DiagnosticCheck",
     "DiagnosticReport",
     "PartitionPriorConfig",

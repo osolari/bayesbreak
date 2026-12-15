@@ -195,6 +195,13 @@ class BayesBreakGaussian(BayesBreakSegmenter):
         A1 = np.zeros((n + 1, n + 1), dtype=float)
         A1[upper] = mu_hat[upper]
 
+        # Posterior second moment of the segment mean: mu_hat^2 + v_hat with
+        # v_hat = (sum a_r w_r / sigma2 + 1 / rho2)^{-1}.
+        v_hat = 1.0 / (SAWij_safe / sigma2 + 1.0 / rho2)
+        A2 = np.zeros((n + 1, n + 1), dtype=float)
+        A2[upper] = (mu_hat * mu_hat + v_hat)[upper]
+        self._block_second_moment_ = A2
+
         return lA0, A1
 
     def _segment_posterior_mean(

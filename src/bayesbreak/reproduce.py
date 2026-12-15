@@ -1,17 +1,23 @@
-"""Exploratory figure and table-generation orchestration.
+"""Regenerate the manuscript figures, tables and number macros from archived artifacts.
 
-``bayesbreak.reproduce.reproduce(target)`` runs the scripts under
-``scripts/figures/`` and ``scripts/tables/`` to regenerate the figures and
-illustrative tables and figures. These are not validated E00-E10 runs.
-Output lands under ``results/``; manuscript figures are never overwritten.
+``bayesbreak.reproduce.reproduce()`` runs, in a source checkout, the same
+steps as ``scripts/generate_all_figures.py``: extract figure data from the
+artifacts under ``results/``, render the figures, build the tables and the
+number macros, and draw the claim-to-evidence map. No model is fitted; the
+experiments themselves are run by the registered runners ``scripts/run_*.py``.
 """
 
 from __future__ import annotations
 
-import os
 import pathlib
-import runpy
+import subprocess
 import sys
+
+STEPS = {
+    "figures": (("scripts", "figures", "extract.py"), ("scripts", "figures", "render.py")),
+    "tables": (("scripts", "tables", "build_tables.py"),),
+    "schematics": (("scripts", "figures", "schematic_claim_map.py"),),
+}
 
 
 def _project_root() -> pathlib.Path:
@@ -19,30 +25,8 @@ def _project_root() -> pathlib.Path:
     return pathlib.Path(__file__).resolve().parents[2]
 
 
-def _iter_scripts(subdir: str) -> list[pathlib.Path]:
-    root = _project_root() / "scripts" / subdir
-    if not root.exists():
-        return []
-    return sorted(p for p in root.iterdir() if p.suffix == ".py" and not p.name.startswith("_"))
-
-
-def _run(path: pathlib.Path) -> None:
-    print(f"[exploratory only] {path.relative_to(_project_root())}", flush=True)
-    # Make project root importable so scripts can `from scripts.figures._style import ...`
-    if str(_project_root()) not in sys.path:
-        sys.path.insert(0, str(_project_root()))
-    # Each script parses its own argparse on sys.argv; swap it out so the
-    # outer CLI's arguments do not leak into the child script.
-    saved_argv = sys.argv
-    sys.argv = [str(path)]
-    try:
-        runpy.run_path(str(path), run_name="__main__")
-    finally:
-        sys.argv = saved_argv
-
-
-def reproduce(target: str) -> None:
-    """Regenerate figures and/or tables.
+def reproduce(target: str = "all") -> None:
+    """Regenerate figures, tables or both.
 
     Parameters
     ----------
@@ -50,17 +34,15 @@ def reproduce(target: str) -> None:
     """
 
     root = _project_root()
-    (root / "results").mkdir(parents=True, exist_ok=True)
-    # Chdir into project root so scripts that write relative paths land in
-    # ``results/`` consistently.
-    cwd = os.getcwd()
-    try:
-        os.chdir(root)
-        if target in {"figures", "all"}:
-            for p in _iter_scripts("figures"):
-                _run(p)
-        if target in {"tables", "all"}:
-            for p in _iter_scripts("tables"):
-                _run(p)
-    finally:
-        os.chdir(cwd)
+    if not (root / "scripts" / "figures" / "extract.py").exists():
+        raise FileNotFoundError(
+            "reproduce() needs a source checkout of the repository (scripts/ and results/)"
+        )
+    names = {"figures": ["figures"], "tables": ["tables"], "all": ["figures", "tables", "schematics"]}[target]
+    for name in names:
+        for parts in STEPS[name]:
+            cmd = [sys.executable, str(root.joinpath(*parts))]
+            if parts[-1] in ("extract.py", "render.py"):
+                cmd.append("--all")
+            print("[reproduce]", " ".join(parts), flush=True)
+            subprocess.run(cmd, check=True, cwd=root)

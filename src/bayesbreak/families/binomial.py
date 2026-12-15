@@ -185,6 +185,12 @@ class BayesBreakBinomial(BayesBreakSegmenter):
         # This always exists (both posterior parameters are positive).
         A1 = np.zeros((n + 1, n + 1), dtype=float)
         A1[upper] = (alpha + S_up) / (alpha + beta + N_up)
+        # Beta(a', b') posterior: E[p^2] = a'(a'+1) / ((a'+b')(a'+b'+1)).
+        a_post = alpha + S_up
+        ab_post = alpha + beta + N_up
+        A2 = np.zeros((n + 1, n + 1), dtype=float)
+        A2[upper] = a_post * (a_post + 1.0) / (ab_post * (ab_post + 1.0))
+        self._block_second_moment_ = A2
         return lA0, A1
 
     def _segment_posterior_mean(

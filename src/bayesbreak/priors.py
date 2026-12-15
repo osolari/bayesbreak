@@ -37,6 +37,7 @@ def _uniform_p_k(k: int) -> float:  # noqa: ARG001 - callable signature contract
 _NAMED_PRIOR_K: dict[str, Callable[[int], float]] = {
     "uniform": _uniform_p_k,
     "geometric_0.5": _geometric_p_k(0.5),
+    "geometric_0.25": _geometric_p_k(0.25),
     "geometric_0.1": _geometric_p_k(0.1),
 }
 
@@ -129,8 +130,14 @@ def partition_log_prior(
     boundaries: Sequence[int],
     x: Sequence[float] | None,
     config: PartitionPriorConfig,
+    *,
+    observation_coordinates: Sequence[float] | None = None,
 ) -> float:
-    """Return the unnormalized log prior of an ordered partition."""
+    """Return the unnormalized log prior of an ordered partition.
+
+    ``observation_coordinates`` is needed by the gap-based Poisson hazard
+    (see :func:`bayesbreak.design_prior.log_boundary_hazard`).
+    """
 
     from .design_prior import log_boundary_hazard
 
@@ -148,6 +155,8 @@ def partition_log_prior(
     hazard_coordinates: Sequence[float] = (
         coordinates if coordinates is not None else tuple(float(i) for i in range(points[-1] + 1))
     )
+    if observation_coordinates is None and coordinates is None:
+        observation_coordinates = tuple(float(i) for i in range(points[-1]))
 
     total = 0.0
     for index, (start, stop) in enumerate(pairwise(points)):
@@ -156,7 +165,12 @@ def partition_log_prior(
             return -math.inf
         total += cohesion
         if index < len(points) - 2:
-            hazard = log_boundary_hazard(stop, hazard_coordinates, config)
+            hazard = log_boundary_hazard(
+                stop,
+                hazard_coordinates,
+                config,
+                observation_coordinates=observation_coordinates,
+            )
             if not math.isfinite(hazard):
                 return -math.inf
             total += hazard

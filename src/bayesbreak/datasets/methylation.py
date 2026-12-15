@@ -6,8 +6,8 @@ per-CpG coverages used as working Beta-response precision descriptors.
 The scientific suitability of coverage as a precision parameter must be
 validated for the applied experiment. This loader is not the Loyfer cell-type
 methylation atlas; the two datasets must not be conflated. Failure to obtain
-real source data can lead to a deterministic simulated example. Experiments
-claiming a real dataset must check ``bundle.source`` and fail on simulation.
+the verified raw file raises :class:`RealDataUnavailable`; simulated data
+are returned only on request (``simulated=True`` or ``allow_simulated=True``).
 """
 
 from __future__ import annotations
@@ -18,10 +18,16 @@ import pathlib
 import numpy as np
 
 from . import DatasetBundle
-from ._cache import banner, cache_dir, describe_fallback
+from ._cache import (
+    RealDataUnavailable,
+    banner,
+    describe_fallback,
+    raw_file_metadata,
+    resolve_raw_file,
+)
 from ._simulate import simulate_methylation
 
-_METHYLKIT_URL = "https://github.com/al2na/methylKit/raw/master/inst/extdata/test1.myCpG.txt"
+_METHYLKIT_URL = "https://raw.githubusercontent.com/al2na/methylKit/master/inst/extdata/test1.myCpG.txt"
 
 
 def _parse_methylkit_table(text: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -66,39 +72,86 @@ def _parse_methylkit_table(text: str) -> tuple[np.ndarray, np.ndarray, np.ndarra
     return pos, y, cov
 
 
-def _load_methylkit_real() -> DatasetBundle | None:
-    try:
-        import requests  # type: ignore[import-untyped]
-    except ImportError:
-        return None
-    cache = cache_dir() / "methylkit_test1.myCpG.txt"
-    try:
-        if cache.exists():
-            text = cache.read_text(encoding="utf-8")
-        else:
-            r = requests.get(_METHYLKIT_URL, timeout=30)
-            if r.status_code != 200 or len(r.content) < 1000:
-                return None
-            text = r.text
-            cache.write_text(text, encoding="utf-8")
-        positions, y, cov = _parse_methylkit_table(text)
-    except Exception:  # pragma: no cover - network / parse edge cases
-        return None
-    if y.size < 50:
-        return None
-    banner(f"methylation: loaded n_CpGs={y.size} (chr21, methylKit test1.myCpG).")
+def _parse_methylkit_counts(text: str) -> dict[str, np.ndarray]:
+    """Parse the methylKit table into position-sorted arrays.
+
+    Returns positions, unclipped fractions ``freqC/100``, coverage, the
+    methylated-read counts ``numCs = round(coverage * freqC / 100)``,
+    strand and chromosome labels.
+    """
+
+    rows = []
+    lines = text.splitlines()
+    for raw in lines[1:]:
+        parts = raw.rstrip("\n").split("\t")
+        if len(parts) < 7:
+            continue
+        try:
+            base = int(parts[2])
+            coverage = float(parts[4])
+            freqC = float(parts[5])
+        except ValueError:
+            continue
+        if not (np.isfinite(coverage) and coverage > 0 and np.isfinite(freqC)):
+            continue
+        rows.append((base, freqC / 100.0, coverage, parts[3], parts[1]))
+    if not rows:
+        raise ValueError("No parseable rows found in methylKit table.")
+    rows.sort(key=lambda r: r[0])
+    cov = np.array([r[2] for r in rows], dtype=float)
+    frac = np.array([r[1] for r in rows], dtype=float)
+    return {
+        "position": np.array([r[0] for r in rows], dtype=float),
+        "fraction": frac,
+        "coverage": cov,
+        "num_c": np.rint(cov * frac),
+        "strand": np.array([r[3] for r in rows]),
+        "chromosome": np.array([r[4] for r in rows]),
+    }
+
+
+def _load_methylkit_real(*, counts: bool) -> DatasetBundle:
+    path, source = resolve_raw_file("test1.myCpG.txt")
+    parsed = _parse_methylkit_counts(path.read_text(encoding="utf-8"))
+    n = parsed["position"].size
+    if n != 1904:
+        raise RealDataUnavailable(f"test1.myCpG.txt parsed to {n} CpGs, expected 1904")
+    banner(f"methylation: loaded n_CpGs={n} (chr21, methylKit test1.myCpG, {source}).")
+    meta = raw_file_metadata(path, source, "test1.myCpG.txt")
+    meta.update(
+        {
+            "num_c": parsed["num_c"],
+            "coverage": parsed["coverage"],
+            "fraction_unclipped": parsed["fraction"],
+            "strand": parsed["strand"],
+            "chromosome": parsed["chromosome"],
+            "response": "counts" if counts else "fraction",
+        }
+    )
+    if counts:
+        y = parsed["num_c"].astype(float)
+        weight = None
+        desc = (
+            f"methylKit chr21 CpG methylated-read counts (n={n}); "
+            "metadata['coverage'] holds the Binomial trials."
+        )
+    else:
+        # Beta-response model: fractions clipped away from {0, 1}.
+        y = np.clip(parsed["fraction"], 1e-3, 1.0 - 1e-3)
+        weight = parsed["coverage"]
+        desc = (
+            f"methylKit chr21 CpG methylation fractions (n={n}, clipped to "
+            "[0.001, 0.999]); sample_weight is per-CpG read coverage."
+        )
     return DatasetBundle(
-        X=positions.reshape(-1, 1),
+        X=parsed["position"].reshape(-1, 1),
         y=y,
-        sample_weight=cov,  # per-CpG read coverage ⇒ φ_t
+        sample_weight=weight,
         true_boundaries=[],
         name="methylation",
-        source="downloaded",
-        description=(
-            f"methylKit chr21 CpG methylation fractions (n={y.size}); "
-            "sample_weight is per-CpG read coverage."
-        ),
-        metadata={"url": _METHYLKIT_URL},
+        source=source,
+        description=desc,
+        metadata=meta,
     )
 
 
@@ -131,7 +184,7 @@ def _load_methylkit_csv(path: pathlib.Path) -> DatasetBundle | None:
             sample_weight=cov,
             true_boundaries=[],
             name="methylation",
-            source="downloaded",
+            source="user-file",
             description=f"User-provided methylKit-style table (n={y.size}) from {path}.",
             metadata={"csv_path": str(path)},
         )
@@ -154,7 +207,7 @@ def _load_methylkit_csv(path: pathlib.Path) -> DatasetBundle | None:
         sample_weight=None,
         true_boundaries=[],
         name="methylation",
-        source="downloaded",
+        source="user-file",
         description=f"User-provided methylation fractions (n={y.size}) from {path}.",
         metadata={"csv_path": str(path)},
     )
@@ -164,23 +217,30 @@ def load_methylation(
     *,
     simulated: bool = False,
     csv_path: str | pathlib.Path | None = None,
+    allow_simulated: bool = False,
+    counts: bool = False,
 ) -> DatasetBundle:
-    """Load a CpG methylation sequence ``y_i ∈ (0, 1)`` with per-CpG coverage.
+    """Load the methylKit chr21 CpG example (1904 CpGs) with per-CpG coverage.
 
     Parameters
     ----------
     simulated : bool, default False
-        Force the deterministic simulated analog and ignore ``csv_path``.
+        Return the deterministic simulated analog and ignore ``csv_path``.
     csv_path : str or Path or None
-        Optional path to a methylKit-style table or a single-column CSV of
-        methylation fractions.
+        Optional path to a user methylKit-style table or a single-column CSV
+        of methylation fractions (used instead of the bundled example).
+    allow_simulated : bool, default False
+        Fall back to the simulated analog when no verified raw file is
+        available; by default :class:`RealDataUnavailable` is raised.
+    counts : bool, default False
+        Return methylated-read counts ``numCs`` as ``y`` (with the coverage
+        as Binomial trials in ``metadata["coverage"]``) instead of clipped
+        fractions with coverage as ``sample_weight``.
 
     Returns
     -------
     DatasetBundle
-        ``y`` is the methylation fraction in ``(0, 1)``;
-        ``sample_weight`` is the per-CpG read coverage when available
-        (used as ``φ_t`` in :class:`~bayesbreak.BayesBreakBetaObs`).
+        Positions are genomic coordinates (bp) sorted increasingly.
     """
 
     if simulated:
@@ -188,16 +248,15 @@ def load_methylation(
 
     if csv_path is not None:
         path = pathlib.Path(csv_path).expanduser()
-        if not path.exists():
-            describe_fallback("methylation", f"{path} not found")
-        else:
-            bundle = _load_methylkit_csv(path)
-            if bundle is not None:
-                return bundle
-
-    bundle = _load_methylkit_real()
-    if bundle is not None:
+        bundle = _load_methylkit_csv(path) if path.exists() else None
+        if bundle is None:
+            raise RealDataUnavailable(f"methylation: could not read {path}")
         return bundle
 
-    describe_fallback("methylation", "real download unavailable")
-    return DatasetBundle.from_dict(simulate_methylation())
+    try:
+        return _load_methylkit_real(counts=counts)
+    except RealDataUnavailable as exc:
+        if not allow_simulated:
+            raise
+        describe_fallback("methylation", str(exc))
+        return DatasetBundle.from_dict(simulate_methylation())
