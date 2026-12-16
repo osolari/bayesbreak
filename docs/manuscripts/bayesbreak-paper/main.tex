@@ -86,7 +86,11 @@
 \input{sections/00-abstract.tex}
 
 \begin{document}
-\begingroup\renewcommand{\thefootnote}{}\footnotetext{Code and data: \href{\ProjectGitHub}{\texttt{github.com/osolari/bayesbreak}}, release \ProjectRelease{} (\href{\ProjectDOIURL}{doi:\ProjectDOI}).}\endgroup
+\begingroup
+\makeatletter
+\renewcommand\@makefntext[1]{\noindent#1}
+\makeatother
+\renewcommand{\thefootnote}{}\footnotetext{Code and data: \href{\ProjectGitHub}{\texttt{github.com/osolari/bayesbreak}}, release \ProjectRelease{} (\href{\ProjectDOIURL}{doi:\ProjectDOI}).\newline Documentation: \href{\ProjectDocs}{\nolinkurl{solari.stat.berkeley.edu/bayesbreak}}.}\endgroup
 \maketitle
 \input{sections/01-introduction.tex}
 \input{sections/02-related-work.tex}

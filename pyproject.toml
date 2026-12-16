@@ -97,7 +97,7 @@ notebooks = [
 
 [project.urls]
 Homepage = "https://github.com/osolari/bayesbreak"
-Documentation = "https://osolari.github.io/bayesbreak"
+Documentation = "https://solari.stat.berkeley.edu/bayesbreak"
 Repository = "https://github.com/osolari/bayesbreak"
 Issues = "https://github.com/osolari/bayesbreak/issues"
 Paper = "https://arxiv.org/abs/2603.14681"

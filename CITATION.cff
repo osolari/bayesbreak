@@ -21,7 +21,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-7805-6026"
 doi: "10.5281/zenodo.23711343"
 repository-code: "https://github.com/osolari/bayesbreak"
-url: "https://osolari.github.io/bayesbreak"
+url: "https://solari.stat.berkeley.edu/bayesbreak"
 keywords:
   - bayesian-segmentation
   - changepoint-detection

@@ -49,5 +49,5 @@ about:
     scikit-learn compatible fit / predict / score / transform methods plus
     classifier wrappers for known-group and latent-group settings.
 
-  doc_url: https://osolari.github.io/bayesbreak
+  doc_url: https://solari.stat.berkeley.edu/bayesbreak
   dev_url: https://github.com/osolari/bayesbreak
