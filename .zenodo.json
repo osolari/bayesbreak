@@ -1,8 +1,8 @@
 {
   "doi": "10.5281/zenodo.23711344",
   "title": "BayesBreak: Generalized Hierarchical Bayesian Segmentation",
-  "description": "BayesBreak is a Python library for offline Bayesian segmentation. It supports irregular designs, multi-sequence shared-boundary pooling, grouped and latent-group templates, exact conjugate inference, and explicitly approximate nonconjugate block calculations with certified perturbation bounds. All E00–E10 confirmatory experiments pass their execution gates.",
-  "version": "2.1.0",
+  "description": "BayesBreak is a Python library for offline Bayesian segmentation. It supports irregular designs, multi-sequence shared-boundary pooling, grouped and latent-group templates, exact conjugate inference, and explicitly approximate nonconjugate block calculations with certified perturbation bounds.",
+  "version": "2.2.0",
   "upload_type": "software",
   "license": "mit-license",
   "creators": [
@@ -33,5 +33,5 @@
     "python"
   ],
   "access_right": "open",
-  "notes": "This software release corresponds to arXiv preprint arXiv:2603.14681. E09 (real-data analysis) passed its execution gate but 25 of 31 protocol cells are truncated at their declared k_max; the unrestricted MAP segment counts for those cells are unknown."
+  "notes": "This software release corresponds to the revised arXiv preprint arXiv:2603.14681. results/REPRODUCTION.md records the re-execution of every stored output with this release."
 }

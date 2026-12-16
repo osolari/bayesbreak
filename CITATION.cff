@@ -10,8 +10,8 @@ abstract: >-
   templates, exact conjugate inference, and explicitly approximate
   nonconjugate block calculations with certified perturbation bounds.
 type: software
-version: 2.1.0
-date-released: "2026-10-26"
+version: 2.2.0
+date-released: "2026-12-16"
 license: MIT
 authors:
   - family-names: Shams Solari
