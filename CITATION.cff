@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: >-
   If BayesBreak is useful to your research, please cite both the software
   and the companion paper using the entries below.
-title: "BayesBreak: Generalized Hierarchical Bayesian Segmentation"
+title: "BayesBreak: Exact Bayesian segmentation with exponential-family segment models, irregular designs and shared changepoints"
 abstract: >-
   BayesBreak is a Python library for offline Bayesian segmentation of
   univariate and multivariate sequences. It supports irregular designs,
@@ -19,7 +19,7 @@ authors:
     email: omid.solari@saimai.com
     affiliation: "sAIm Labs"
     orcid: "https://orcid.org/0000-0002-7805-6026"
-doi: "10.5281/zenodo.23711344"
+doi: "10.5281/zenodo.23711343"
 repository-code: "https://github.com/osolari/bayesbreak"
 url: "https://osolari.github.io/bayesbreak"
 keywords:

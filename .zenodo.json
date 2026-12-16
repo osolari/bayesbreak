@@ -1,6 +1,5 @@
 {
-  "doi": "10.5281/zenodo.23711344",
-  "title": "BayesBreak: Generalized Hierarchical Bayesian Segmentation",
+  "title": "BayesBreak: Exact Bayesian segmentation with exponential-family segment models, irregular designs and shared changepoints",
   "description": "BayesBreak is a Python library for offline Bayesian segmentation. It supports irregular designs, multi-sequence shared-boundary pooling, grouped and latent-group templates, exact conjugate inference, and explicitly approximate nonconjugate block calculations with certified perturbation bounds.",
   "version": "2.2.0",
   "upload_type": "software",
