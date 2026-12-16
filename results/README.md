@@ -35,6 +35,9 @@ environment, seed scheme, source hashes, registry reason), the metrics files
 named in the registry and, where applicable, compressed per-replicate arrays.
 Outputs are never edited; a changed configuration writes a new directory.
 
+`REPRODUCTION.md` records that every output was executed again with the
+release code and reproduced (2026-12-16).
+
 ## Reruns of superseded first runs
 
 Several studies are reported from a rerun (`-R`, `-P`, `-V`) of a first run

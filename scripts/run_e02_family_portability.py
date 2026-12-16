@@ -772,7 +772,13 @@ def _make_recovery_figure(
     out_path: Path,
 ) -> None:
     """Figure E02: F1@3 and P(k=3|y) by family and effect size with 95% CIs."""
-    from _style import COLORS, COLOR_CYCLE, save_figure, setup_style
+    try:
+        from _style import COLORS, COLOR_CYCLE, save_figure, setup_style
+    except ImportError:
+        # The figure style module was rewritten in release 2.2.0; the manuscript
+        # figure is drawn by scripts/figures/render.py from metrics.json.
+        logger.warning("legacy figure style not available; runner figure skipped")
+        return
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt

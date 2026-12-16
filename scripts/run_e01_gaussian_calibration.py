@@ -757,7 +757,12 @@ def _make_calibration_figure(
     zoomed to the data range with a 20% margin so calibration structure is
     visible.  Eight strata are arranged in a 2×4 grid.
     """
-    from _style import COLORS, get_figsize, save_figure, setup_style
+    try:
+        from _style import COLORS, get_figsize, save_figure, setup_style
+    except ImportError:
+        # Release 2.2.0 style module; manuscript figures come from scripts/figures/render.py.
+        logger.warning("legacy figure style not available; runner figure skipped")
+        return
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -814,7 +819,12 @@ def _make_recovery_figure(
     out_path: Path,
 ) -> None:
     """Figure E01(b): F1@3 vs jump size (Δ/σ) per n and k_true with 95% CIs."""
-    from _style import COLORS, COLOR_CYCLE, get_figsize, save_figure, setup_style
+    try:
+        from _style import COLORS, COLOR_CYCLE, get_figsize, save_figure, setup_style
+    except ImportError:
+        # Release 2.2.0 style module; manuscript figures come from scripts/figures/render.py.
+        logger.warning("legacy figure style not available; runner figure skipped")
+        return
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
