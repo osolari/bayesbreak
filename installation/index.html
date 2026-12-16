@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Generalized hierarchical Bayesian segmentation with irregular designs, multi-sequence hierarchies, grouped and latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
+        <meta name="description" content="Generalised hierarchical Bayesian segmentation with multi-sequence hierarchies, and irregular and grouped/latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
       
       
         <meta name="author" content="Omid Shams Solari">
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -611,13 +611,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#r-side-dependencies" class="md-nav__link">
+  <a href="#complete-environment-with-r-recommended-for-the-experiments" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R-side dependencies
+        Complete environment with R (recommended for the experiments)
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Complete environment with R (recommended for the experiments)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#r-packages-in-an-existing-r-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R packages in an existing R installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1787,13 +1804,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#r-side-dependencies" class="md-nav__link">
+  <a href="#complete-environment-with-r-recommended-for-the-experiments" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R-side dependencies
+        Complete environment with R (recommended for the experiments)
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Complete environment with R (recommended for the experiments)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#r-packages-in-an-existing-r-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R packages in an existing R installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1840,7 +1874,7 @@
 
 
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
-<p>BayesBreak runs on Python ≥ 3.10 (3.10, 3.11, 3.12 are tested).</p>
+<p>BayesBreak runs on Python ≥ 3.10. The release outputs were produced with Python 3.13 in the environment of <code>environment.yml</code>.</p>
 <h2 id="minimal-install">Minimal install<a class="headerlink" href="#minimal-install" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>bayesbreak
 </span></code></pre></div>
@@ -1902,36 +1936,48 @@ combine them, e.g. <code>pip install bayesbreak[plots,datasets,baselines]</code>
 </tr>
 </tbody>
 </table>
-<h2 id="r-side-dependencies">R-side dependencies<a class="headerlink" href="#r-side-dependencies" title="Permanent link">&para;</a></h2>
-<p>The <code>[baselines-r]</code> extra installs the Python <code>rpy2</code> bridge, but the R
-packages themselves are not installed by pip. After <code>pip install
-bayesbreak[baselines-r]</code>:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># CBS via DNAcopy (Bioconductor):</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nf">requireNamespace</span><span class="p">(</span><span class="s">&quot;BiocManager&quot;</span><span class="p">))</span><span class="w"> </span><span class="nf">install.packages</span><span class="p">(</span><span class="s">&quot;BiocManager&quot;</span><span class="p">)</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">BiocManager</span><span class="o">::</span><span class="nf">install</span><span class="p">(</span><span class="s">&quot;DNAcopy&quot;</span><span class="p">)</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># SMUCE via stepR (CRAN):</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nf">install.packages</span><span class="p">(</span><span class="s">&quot;stepR&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">repos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;https://cloud.r-project.org&quot;</span><span class="p">)</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># RJMCMC-style MCMC via mcp (CRAN; requires JAGS):</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nf">install.packages</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;mcp&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;rjags&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">repos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;https://cloud.r-project.org&quot;</span><span class="p">)</span>
+<h2 id="complete-environment-with-r-recommended-for-the-experiments">Complete environment with R (recommended for the experiments)<a class="headerlink" href="#complete-environment-with-r-recommended-for-the-experiments" title="Permanent link">&para;</a></h2>
+<p>The comparison with circular binary segmentation (Bioconductor <code>DNAcopy</code>) and
+SMUCE (<code>stepR</code>) needs R. <code>environment.yml</code> describes one conda environment with
+Python 3.13, R 4.5, <code>rpy2</code>, <code>DNAcopy</code>, the compilers and everything the
+experiment runners and tests need:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>micromamba<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml<span class="w">          </span><span class="c1"># or: conda env create -f environment.yml</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>micromamba<span class="w"> </span>activate<span class="w"> </span>bayesbreak
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-deps<span class="w"> </span>--no-build-isolation<span class="w"> </span>-e<span class="w"> </span>.
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>bash<span class="w"> </span>scripts/setup_r_packages.sh<span class="w">               </span><span class="c1"># stepR 2.1-11 and lowpassFilter 1.0-2</span>
 </span></code></pre></div>
-<p>You also need the JAGS binary for <code>mcp</code>: <code>brew install jags</code> on macOS,
-<code>apt install jags</code> on Debian/Ubuntu.</p>
+<p>or, in one step, <code>bash setup_env.sh --full</code>. conda-forge has no <code>stepR</code> build
+for R 4.5, so <code>scripts/setup_r_packages.sh</code> installs the pinned versions from
+source: from CRAN (current or archive), or, where CRAN is unreachable, from the
+read-only CRAN mirror on GitHub. It does nothing when the pinned versions are
+already installed.</p>
+<p>The same environment is available as a container: <code>docker/Dockerfile</code>, with
+examples in <code>docker/README.md</code>.</p>
+<h3 id="r-packages-in-an-existing-r-installation">R packages in an existing R installation<a class="headerlink" href="#r-packages-in-an-existing-r-installation" title="Permanent link">&para;</a></h3>
+<p>With your own R installation, <code>pip install "bayesbreak[baselines-r]"</code> installs
+<code>rpy2</code>; install the R packages in R:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nf">requireNamespace</span><span class="p">(</span><span class="s">"BiocManager"</span><span class="p">))</span><span class="w"> </span><span class="nf">install.packages</span><span class="p">(</span><span class="s">"BiocManager"</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">BiocManager</span><span class="o">::</span><span class="nf">install</span><span class="p">(</span><span class="s">"DNAcopy"</span><span class="p">)</span><span class="w">                                   </span><span class="c1"># CBS</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nf">install.packages</span><span class="p">(</span><span class="s">"stepR"</span><span class="p">,</span><span class="w"> </span><span class="n">repos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://cloud.r-project.org"</span><span class="p">)</span><span class="w">  </span><span class="c1"># SMUCE</span>
+</span></code></pre></div>
+<p>The optional RJMCMC-style wrapper needs <code>mcp</code> and JAGS
+(<code>install.packages(c("mcp", "rjags"))</code> and <code>brew install jags</code> or
+<code>apt install jags</code>); it is not part of <code>environment.yml</code> and not used by the
+experiments.</p>
 <h2 id="development-install">Development install<a class="headerlink" href="#development-install" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/osolari/bayesbreak.git
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>bayesbreak
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev,plots,datasets,docs,notebooks]&quot;</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>pre-commit<span class="w"> </span>install
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>pytest
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/osolari/bayesbreak.git
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>bayesbreak
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev,plots,datasets,docs,notebooks]"</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>pre-commit<span class="w"> </span>install
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>pytest
 </span></code></pre></div>
 <p>The <code>pre-commit</code> hooks run <code>ruff</code>, <code>ruff-format</code>, <code>codespell</code>, <code>nbstripout</code>,
 and a few other safety checks. They run automatically on <code>git commit</code>.</p>
 <h2 id="verifying-the-install">Verifying the install<a class="headerlink" href="#verifying-the-install" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">bayesbreak</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">bb</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">bb</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">bb</span><span class="o">.</span><span class="n">__all__</span><span class="p">))</span>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">bayesbreak</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">bb</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">bb</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">bb</span><span class="o">.</span><span class="n">__all__</span><span class="p">))</span>
 </span></code></pre></div>
 <p>You should see a version string and a list of public surfaces including
 <code>BayesBreakGaussian</code>, <code>BayesBreakMixtureClassifier</code>,
@@ -2003,10 +2049,10 @@ and a few other safety checks. They run automatically on <code>git commit</code>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
       

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Generalized hierarchical Bayesian segmentation with irregular designs, multi-sequence hierarchies, grouped and latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
+        <meta name="description" content="Generalised hierarchical Bayesian segmentation with multi-sequence hierarchies, and irregular and grouped/latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
       
       
         <meta name="author" content="Omid Shams Solari">
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2013,7 +2013,7 @@
 called through a uniform Python API. <strong>We do not re-implement any of these
 algorithms</strong> — each wrapper drives the canonical upstream package and
 normalises its output into a <code>BaselineResult</code>.</p>
-<p>This is the §6 planned-external-comparator suite of the manuscript.</p>
+<p>The comparison with other methods on the real data (run E09-C, <code>scripts/run_e09c_comparators.py</code>) uses <code>pelt</code>, <code>optimal_partitioning</code>, <code>binary_segmentation</code>, <code>cbs</code> and <code>smuce</code> and is reported in the real-data section of the paper.</p>
 <h2 id="available-algorithms">Available algorithms<a class="headerlink" href="#available-algorithms" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2078,10 +2078,10 @@ normalises its output into a <code>BaselineResult</code>.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">bayesbreak.baselines</span><span class="w"> </span><span class="kn">import</span> <span class="n">segment_with</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">result</span> <span class="o">=</span> <span class="n">segment_with</span><span class="p">(</span><span class="s2">&quot;pelt&quot;</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">penalty</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">result</span> <span class="o">=</span> <span class="n">segment_with</span><span class="p">(</span><span class="s2">"pelt"</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">penalty</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">result</span><span class="o">.</span><span class="n">boundaries</span>           <span class="c1"># interior changepoint indices</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">result</span><span class="o">.</span><span class="n">k</span>                    <span class="c1"># number of segments</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">result</span><span class="o">.</span><span class="n">package</span>              <span class="c1"># &quot;ruptures&quot;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">result</span><span class="o">.</span><span class="n">package</span>              <span class="c1"># "ruptures"</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">result</span><span class="o">.</span><span class="n">package_version</span>      <span class="c1"># the installed ruptures version</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">result</span><span class="o">.</span><span class="n">tuning</span>               <span class="c1"># full tuning dict — reproducible</span>
 </span></code></pre></div>
@@ -2111,7 +2111,11 @@ normalises its output into a <code>BaselineResult</code>.</p>
 </tr>
 <tr>
 <td><code>pip install bayesbreak[baselines-r]</code></td>
-<td><code>rpy2</code>. You also need an R install with <code>DNAcopy</code>, <code>stepR</code>, <code>mcp</code>, <code>rjags</code> — and the JAGS binary for <code>mcp</code>.</td>
+<td><code>rpy2</code>. You also need an R install with <code>DNAcopy</code> and <code>stepR</code> (and <code>mcp</code>, <code>rjags</code> and the JAGS binary for <code>rjmcmc</code>).</td>
+</tr>
+<tr>
+<td><code>environment.yml</code> + <code>scripts/setup_r_packages.sh</code> (or <code>bash setup_env.sh --full</code>, or <code>docker/Dockerfile</code>)</td>
+<td>Python 3.13, R 4.5, <code>rpy2</code>, <code>DNAcopy</code> 1.86, <code>stepR</code> 2.1-11: everything except <code>rjmcmc</code>. See <code>installation.md</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -2241,10 +2245,10 @@ pruned-DP code referenced in <code>rigaill2010pruned</code>.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
       

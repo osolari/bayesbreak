@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Generalized hierarchical Bayesian segmentation with irregular designs, multi-sequence hierarchies, grouped and latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
+        <meta name="description" content="Generalised hierarchical Bayesian segmentation with multi-sequence hierarchies, and irregular and grouped/latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
       
       
         <meta name="author" content="Omid Shams Solari">
@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1804,7 +1804,7 @@ your manuscript folder, not to the folder itself.</p>
 <p><strong>Recognise it.</strong> A large only-local count <em>and</em> a large only-Overleaf count, with almost
 nothing in "content differs". The two trees are not the same tree.</p>
 <p><strong>Fix.</strong>
-<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ls<span class="w"> </span>.overleaf/&lt;name&gt;/<span class="w">          </span><span class="c1"># Overleaf&#39;s root</span>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ls<span class="w"> </span>.overleaf/&lt;name&gt;/<span class="w">          </span><span class="c1"># Overleaf's root</span>
 </span></code></pre></div>
 Find the local directory whose contents match that listing, and put its path in the third
 column of the registry.</p>
@@ -1835,8 +1835,8 @@ and only if anything irreplaceable has been copied outside the repo first.</p>
 <p><strong>Cause.</strong> A repo pre-commit hook that trims trailing whitespace or fixes end-of-file
 newlines. The hook rewrites the file after it lands, so it no longer matches Overleaf.</p>
 <p><strong>Fix.</strong> Harmless. Push once and it clears. Verify it really is whitespace:
-<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>diff<span class="w"> </span>&lt;<span class="o">(</span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s1">&#39;s/[[:space:]]*$//&#39;</span><span class="w"> </span>.overleaf/&lt;name&gt;/&lt;file&gt;<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">     </span>&lt;<span class="o">(</span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s1">&#39;s/[[:space:]]*$//&#39;</span><span class="w"> </span>&lt;source-root&gt;/&lt;file&gt;<span class="o">)</span>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>diff<span class="w"> </span>&lt;<span class="o">(</span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s1">'s/[[:space:]]*$//'</span><span class="w"> </span>.overleaf/&lt;name&gt;/&lt;file&gt;<span class="o">)</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">     </span>&lt;<span class="o">(</span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s1">'s/[[:space:]]*$//'</span><span class="w"> </span>&lt;source-root&gt;/&lt;file&gt;<span class="o">)</span>
 </span></code></pre></div>
 Empty output means whitespace only.</p>
 <hr />
@@ -1981,10 +1981,10 @@ normative schema, which uses <code>name</code> and <code>candidate_reads</code>.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
       

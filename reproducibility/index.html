@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Generalized hierarchical Bayesian segmentation with irregular designs, multi-sequence hierarchies, grouped and latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
+        <meta name="description" content="Generalised hierarchical Bayesian segmentation with multi-sequence hierarchies, and irregular and grouped/latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
       
       
         <meta name="author" content="Omid Shams Solari">
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1034,10 +1034,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#experiment-execution-status" class="md-nav__link">
+  <a href="#experiments" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Experiment execution status
+        Experiments
       
     </span>
   </a>
@@ -1045,10 +1045,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#adding-new-results" class="md-nav__link">
+  <a href="#environment" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Adding new results
+        Environment
       
     </span>
   </a>
@@ -1056,10 +1056,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#figure-and-table-pipeline" class="md-nav__link">
+  <a href="#real-data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Figure and table pipeline
+        Real data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#figures-tables-and-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figures, tables and numbers
       
     </span>
   </a>
@@ -1746,10 +1757,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#experiment-execution-status" class="md-nav__link">
+  <a href="#experiments" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Experiment execution status
+        Experiments
       
     </span>
   </a>
@@ -1757,10 +1768,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#adding-new-results" class="md-nav__link">
+  <a href="#environment" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Adding new results
+        Environment
       
     </span>
   </a>
@@ -1768,10 +1779,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#figure-and-table-pipeline" class="md-nav__link">
+  <a href="#real-data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Figure and table pipeline
+        Real data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#figures-tables-and-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figures, tables and numbers
       
     </span>
   </a>
@@ -1799,26 +1821,24 @@
 
 
 <h1 id="reproducibility-and-experiments">Reproducibility and experiments<a class="headerlink" href="#reproducibility-and-experiments" title="Permanent link">&para;</a></h1>
-<p>The single-column paper source is <code>docs/manuscripts/paper/main.tex</code> and the companion technical book is <code>docs/manuscripts/book/main.tex</code>. Build commands:</p>
+<p>The single-column paper source is <code>docs/manuscripts/bayesbreak-paper/main.tex</code> and the companion technical book is <code>docs/manuscripts/bayesbreak-book/book/main.tex</code>. Build commands:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>make<span class="w"> </span>-C<span class="w"> </span>docs/manuscripts<span class="w"> </span>paper
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>make<span class="w"> </span>-C<span class="w"> </span>docs/manuscripts<span class="w"> </span>book
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python<span class="w"> </span>scripts/package_manuscripts.py<span class="w">   </span><span class="c1"># Overleaf and arXiv zips, each compiled in isolation</span>
 </span></code></pre></div>
-<h2 id="experiment-execution-status">Experiment execution status<a class="headerlink" href="#experiment-execution-status" title="Permanent link">&para;</a></h2>
-<p>All E00-E10 experiments have been executed and passed their execution gate (gate_pass=True). E00-E08 and E10 are scientifically complete. E09 passed its execution gate but has incomplete scientific evaluation: CGH pooled and methylation posteriors are truncated at the tested k_max, R baselines are unavailable, and SPX was excluded from the authentic real-data experiment. Artifact hashes and scientific-completeness notes are in <code>.claude/CURRENT_WORK.md</code>; acceptance decisions per result are in <code>.claude/RESULT_POLICY.md</code>.</p>
-<p>The experiment protocols were written prospectively in <code>.claude/skills/bayesbreak-release-audit/protocols/experiments.json</code> and <code>references/experiment_protocols.md</code>. Those files define exact design and integrity requirements; they must not be changed after a run begins. Run the validators before any new execution:</p>
+<h2 id="experiments">Experiments<a class="headerlink" href="#experiments" title="Permanent link">&para;</a></h2>
+<p>The protocols of the studies were written before execution in <code>.claude/skills/bayesbreak-release-audit/protocols/experiments.json</code> and <code>references/experiment_protocols.md</code>. <code>results/</code> holds only the outputs that the manuscripts report: first runs that a registered rerun superseded were removed in release 2.2.0. Reruns and additions (replay, corrective or new) carry a reason and an acceptance criterion, are registered before they run and are written to <code>results/supplemental/&lt;ID&gt;/&lt;config_sha16&gt;/</code> by <code>scripts/_supplemental.py</code>. <code>results/README.md</code> lists every output with its runner, and <code>results/registry.json</code> (from <code>scripts/build_registry.py</code>) maps every manuscript asset to its output.</p>
+<h2 id="environment">Environment<a class="headerlink" href="#environment" title="Permanent link">&para;</a></h2>
+<p><code>environment.yml</code> (Python 3.13, R 4.5, rpy2, DNAcopy) with <code>scripts/setup_r_packages.sh</code> (stepR, lowpassFilter) is the environment of the release runs; <code>bash setup_env.sh --full</code> creates it, and <code>docker/Dockerfile</code> builds it as a container (examples in <code>docker/README.md</code>). Each output's <code>manifest.json</code> records the environment it ran in.</p>
+<p>Run the validators before and after any change:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>.claude/skills/bayesbreak-release-audit/scripts/check_active_repository.py
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>.claude/skills/bayesbreak-release-audit/scripts/validate_protocols.py
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>pytest<span class="w"> </span>-q
 </span></code></pre></div>
-<h2 id="adding-new-results">Adding new results<a class="headerlink" href="#adding-new-results" title="Permanent link">&para;</a></h2>
-<p>New outputs belong under <code>results/confirmatory/&lt;experiment_id&gt;/&lt;config_sha256&gt;/</code> with <code>manifest.json</code>, per-replicate metrics, failure logs, figure data, and LaTeX fragments. Every manifest must record model family, descriptor semantics, dataset and split hashes, coordinate axis, priors, tuning policy, software version, seeds, numerical method, convergence states, and output hashes.</p>
-<p>For real-data evaluation, disable simulated fallbacks and confirm source provenance. Missing validation remains explicitly outstanding and must not be labeled complete.</p>
-<h2 id="figure-and-table-pipeline">Figure and table pipeline<a class="headerlink" href="#figure-and-table-pipeline" title="Permanent link">&para;</a></h2>
-<p>Publication figures reside in <code>docs/manuscripts/paper/figures/</code>. Regenerate them from cached CSV data with:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>scripts/figures/render.py<span class="w"> </span>--all
-</span></code></pre></div>
-<p>This runs in approximately 10 seconds and performs no scientific computation. See <code>docs/manuscripts/shared/FIGURES.md</code> for the full figure-cache architecture.</p>
-<p>Accepted results and regeneration rules are in <code>.claude/RESULT_POLICY.md</code>. Do not modify a reported number manually; rerun with corrected code and verified data.</p>
+<h2 id="real-data">Real data<a class="headerlink" href="#real-data" title="Permanent link">&para;</a></h2>
+<p>The well-log, array CGH and methylation files are vendored in <code>data/raw/</code> with their sources, licences and SHA-256 checksums; the loaders verify the checksum and return simulated data only when called with <code>allow_simulated=True</code>. The S&amp;P 500 loader needs network access and is not used by the manuscripts.</p>
+<h2 id="figures-tables-and-numbers">Figures, tables and numbers<a class="headerlink" href="#figures-tables-and-numbers" title="Permanent link">&para;</a></h2>
+<p><code>python scripts/generate_all_figures.py</code> regenerates every figure, table and number macro from the artifacts in a few seconds; it fits no model. See <code>docs/manuscripts/bayesbreak-paper/shared/FIGURES.md</code> for the pipeline and the plot style, and <code>.claude/RESULT_POLICY.md</code> for the rules on reported numbers. Never edit a reported number by hand.</p>
 
 
 
@@ -1884,10 +1904,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
       

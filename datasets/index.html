@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Generalized hierarchical Bayesian segmentation with irregular designs, multi-sequence hierarchies, grouped and latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
+        <meta name="description" content="Generalised hierarchical Bayesian segmentation with multi-sequence hierarchies, and irregular and grouped/latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
       
       
         <meta name="author" content="Omid Shams Solari">
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -776,17 +776,6 @@
     <span class="md-ellipsis">
       
         Caching and offline policy
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#headline-numbers-from-the-real-data-fits" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Headline numbers from the real-data fits
       
     </span>
   </a>
@@ -1789,17 +1778,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#headline-numbers-from-the-real-data-fits" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Headline numbers from the real-data fits
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1828,15 +1806,11 @@ descriptor, records source kind/date/URI, stride, coordinate semantics, family,
 and sequence count, and keeps external annotations separate from model-derived
 MAP markers. See the <a href="../data_cards/">data cards</a> for the four application
 sources and their unresolved provenance limitations.</p>
-<p><code>bayesbreak.datasets</code> ships four loaders, one per real-data case study
-in §6 of the manuscript. Every loader returns a <code>DatasetBundle</code> with a
-common schema and falls back to a deterministic simulated analog when
-the upstream download is unavailable — the test suite and CI stay
-reproducible offline.</p>
+<p><code>bayesbreak.datasets</code> ships four loaders. The three used by the manuscripts read raw files vendored in <code>data/raw/</code> (source URL, licence and SHA-256 in <code>data/raw/SOURCES.json</code>), verify the checksum before parsing, and raise <code>RealDataUnavailable</code> when no verified copy is found. Simulated data are returned only when requested with <code>simulated=True</code> (or <code>allow_simulated=True</code>), and such bundles have <code>source == "simulated"</code>.</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">bayesbreak</span><span class="w"> </span><span class="kn">import</span> <span class="n">BayesBreakGaussian</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">bayesbreak.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_welllog</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">bundle</span> <span class="o">=</span> <span class="n">load_welllog</span><span class="p">()</span>                    <span class="c1"># tries real download; falls back to sim</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">bundle</span> <span class="o">=</span> <span class="n">load_welllog</span><span class="p">()</span>                    <span class="c1"># verified raw file; raises RealDataUnavailable if missing</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">est</span> <span class="o">=</span> <span class="n">BayesBreakGaussian</span><span class="p">(</span><span class="n">k_max</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">bundle</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="n">bundle</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">sample_weight</span><span class="o">=</span><span class="n">bundle</span><span class="o">.</span><span class="n">sample_weight</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span>
@@ -1847,50 +1821,38 @@ reproducible offline.</p>
 <thead>
 <tr>
 <th>Loader</th>
-<th>Upstream</th>
-<th>Block model</th>
-<th>§6 case study</th>
+<th>Source</th>
+<th>Size</th>
+<th>Used in</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>load_welllog()</code></td>
-<td>Ó Ruanaidh well-log NMR series (4050 points; bundled by R <code>changepoint.influence::welldata</code>)</td>
-<td>Gaussian with known variance</td>
-<td>Well-log geology</td>
+<td>Ó Ruanaidh and Fitzgerald well-log NMR series, as distributed by the Turing Change Point Dataset</td>
+<td>n = 4050</td>
+<td>E09</td>
 </tr>
 <tr>
 <td><code>load_cgh()</code></td>
-<td>Coriell array-CGH cell-line panel (Snijders et al. 2001; via <code>DNAcopy</code> or a CRAN <code>ecp</code> mirror)</td>
-<td>Heteroscedastic Gaussian, multi-subject pooled</td>
-<td>Array-CGH copy number</td>
-</tr>
-<tr>
-<td><code>load_spx()</code></td>
-<td>S&amp;P 500 daily closes via <code>yfinance</code> → <span class="arithmatex">\(\log r_t^2\)</span></td>
-<td>Gaussian with known variance</td>
-<td>Equity-return volatility regimes</td>
+<td>array-CGH data of Bleakley and Vert (2011), as distributed in the R package <code>ecp</code></td>
+<td>2215 probes, 43 subjects</td>
+<td>E09</td>
 </tr>
 <tr>
 <td><code>load_methylation()</code></td>
-<td>methylKit <code>test1.myCpG</code> chromosome-21 CpG data; not the Loyfer cell-type atlas</td>
-<td>Beta-response with per-CpG precision <span class="arithmatex">\(\phi_t\)</span></td>
-<td>methylKit CpG methylation</td>
+<td><code>methylKit</code> example CpG table (chromosome 21); <code>counts=True</code> returns methylated and total reads</td>
+<td>n = 1904</td>
+<td>E09, E08-M</td>
+</tr>
+<tr>
+<td><code>load_spx()</code></td>
+<td>S&amp;P 500 daily closes via <code>yfinance</code> (network)</td>
+<td></td>
+<td>not used</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition note">
-<p class="admonition-title">Author-verification caveat</p>
-<p>Two loader docstrings carry verified-fact notes (May 2026): (i) the
-well-log <code>welldata</code> object lives in R <code>changepoint.influence</code>, <strong>not</strong>
-in the <code>Lai2005fig4</code> slot of the older <code>changepoint</code> package
-(<code>Lai2005fig4</code> is an unrelated array-CGH dataset); (ii) the Loyfer
-2023 methylation atlas is at <code>nloyfer/wgbs_tools</code> +
-<code>nloyfer/UXM_deconv</code>, <strong>not</strong> the older <code>nloyfer/meth_atlas</code>
-(which implements the Moss 2018 array deconvolution).
-See the relevant <code>datasets/welllog.py</code> and <code>datasets/methylation.py</code>
-docstrings.</p>
-</div>
 <h2 id="datasetbundle-fields"><code>DatasetBundle</code> fields<a class="headerlink" href="#datasetbundle-fields" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nd">@dataclass</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">DatasetBundle</span><span class="p">:</span>
@@ -1898,8 +1860,8 @@ docstrings.</p>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>                     <span class="c1"># (n,)  response or (n, S) for multi-subject CGH</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">sample_weight</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span>  <span class="c1"># optional per-observation weight</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">true_boundaries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>        <span class="c1"># ground truth (populated only for simulated bundles)</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>                         <span class="c1"># &quot;welllog&quot;, &quot;cgh&quot;, &quot;spx&quot;, &quot;methylation&quot;</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span>                       <span class="c1"># &quot;downloaded&quot; or &quot;simulated&quot;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>                         <span class="c1"># "welllog", "cgh", "spx", "methylation"</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span>                       <span class="c1"># "downloaded" or "simulated"</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span>
 </span></code></pre></div>
@@ -1907,54 +1869,10 @@ docstrings.</p>
 check before rendering provenance badges.</p>
 <h2 id="caching-and-offline-policy">Caching and offline policy<a class="headerlink" href="#caching-and-offline-policy" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Cache directory defaults to <code>~/.cache/bayesbreak</code>; override via
-  <code>$BAYESBREAK_DATA</code>.</li>
-<li>Real downloads require <code>pip install "bayesbreak[datasets]"</code>
-  (adds <code>pooch</code>, <code>pandas</code>). Live S&amp;P prices require
-  <code>pip install "bayesbreak[datasets-live]"</code> (adds <code>yfinance</code>).</li>
-<li>When the dependency is missing, the download fails, or parsing fails,
-  the loader prints a one-line banner
-  <code>[bayesbreak.datasets] &lt;name&gt;: falling back to simulated analog (...)</code>
-  and returns the deterministic simulated bundle. The simulated bundles
-  have known <code>true_boundaries</code>, which is what the test suite checks.</li>
-<li>Pass <code>simulated=True</code> to force the fallback path (used by tests and
-  CI to keep figure regressions hermetic).</li>
+<li>Raw files are looked up in <code>$BAYESBREAK_RAW_DIR</code>, then in the vendored <code>data/raw/</code>, then in the download cache (<code>~/.cache/bayesbreak</code>, override with <code>$BAYESBREAK_DATA</code>), then the network; every copy is checked against its SHA-256.</li>
+<li>Downloads require <code>pip install "bayesbreak[datasets]"</code>; live S&amp;P prices require <code>pip install "bayesbreak[datasets-live]"</code>.</li>
+<li>Without a verified copy the loader raises <code>RealDataUnavailable</code>. Pass <code>simulated=True</code> for the deterministic simulated bundles used in tests and tutorials; they carry known <code>true_boundaries</code>.</li>
 </ul>
-<h2 id="headline-numbers-from-the-real-data-fits">Headline numbers from the real-data fits<a class="headerlink" href="#headline-numbers-from-the-real-data-fits" title="Permanent link">&para;</a></h2>
-<p>The existing measured values are in <code>docs/manuscripts/shared/figures/results/realdata_metrics.json</code>; see
-<a href="../results/">Results</a> for interpretation and exclusions.</p>
-<table>
-<thead>
-<tr>
-<th>Case study</th>
-<th>Fit</th>
-<th>Outcome</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Well-log NMR (stride-8, <span class="arithmatex">\(n=507\)</span>)</td>
-<td><code>BayesBreakGaussian(k_max=40)</code></td>
-<td><span class="arithmatex">\(\widehat k = 23\)</span>, <span class="arithmatex">\(\log p(y) = -4989.28\)</span></td>
-</tr>
-<tr>
-<td>Coriell array-CGH (43 subjects, <span class="arithmatex">\(n_{\mathrm{probes}}=2215\)</span>)</td>
-<td><code>SharedBoundaryReplicatesSegmenter(BayesBreakGaussian(k_max=15))</code></td>
-<td><span class="arithmatex">\(\widehat k = 15\)</span>, pooled <span class="arithmatex">\(\log p(y) = 76\,359.8\)</span></td>
-</tr>
-<tr>
-<td>S&amp;P 500 (stride-4, <span class="arithmatex">\(n=566\)</span>)</td>
-<td><code>BayesBreakGaussian(k_max=50)</code></td>
-<td><span class="arithmatex">\(\widehat k = 29\)</span>, <span class="arithmatex">\(\log p(y) = -1296.65\)</span></td>
-</tr>
-<tr>
-<td>Methylation (chr21 region, <span class="arithmatex">\(n=1904\)</span>)</td>
-<td><code>BayesBreakBetaObs(k_max=15, phi=coverage)</code></td>
-<td><span class="arithmatex">\(\widehat k = 15\)</span>; invalid predictive score excluded</td>
-</tr>
-</tbody>
-</table>
-<p>The methylation segmentation remains a completed descriptive analysis. An earlier held-out score is excluded from posterior-predictive conclusions because the calculation did not use the fitted Beta observation family and had an invalid endpoint rule. Use the current in-support family-correct scoring procedure, subject to its declared split limitations.</p>
 
 
 
@@ -2020,10 +1938,10 @@ check before rendering provenance badges.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
       

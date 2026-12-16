@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Generalized hierarchical Bayesian segmentation with irregular designs, multi-sequence hierarchies, grouped and latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
+        <meta name="description" content="Generalised hierarchical Bayesian segmentation with multi-sequence hierarchies, and irregular and grouped/latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
       
       
         <meta name="author" content="Omid Shams Solari">
@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1710,10 +1710,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#regenerating-figures" class="md-nav__link">
+  <a href="#regenerating-figures-tables-and-numbers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Regenerating figures
+        Regenerating figures, tables and numbers
       
     </span>
   </a>
@@ -1725,6 +1725,17 @@
     <span class="md-ellipsis">
       
         Updating the manuscript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#experiment-runners-and-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experiment runners and diagnostics
       
     </span>
   </a>
@@ -1851,10 +1862,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#regenerating-figures" class="md-nav__link">
+  <a href="#regenerating-figures-tables-and-numbers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Regenerating figures
+        Regenerating figures, tables and numbers
       
     </span>
   </a>
@@ -1866,6 +1877,17 @@
     <span class="md-ellipsis">
       
         Updating the manuscript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#experiment-runners-and-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experiment runners and diagnostics
       
     </span>
   </a>
@@ -1929,16 +1951,16 @@
 <h2 id="environment-setup">Environment setup<a class="headerlink" href="#environment-setup" title="Permanent link">&para;</a></h2>
 <p>The recommended development environment is the <code>bayesbreak</code> conda environment
 (Python 3.11):</p>
-<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>bash<span class="w"> </span>setup_env.sh<span class="w">          </span><span class="c1"># creates conda env &quot;bayesbreak&quot;</span>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>bash<span class="w"> </span>setup_env.sh<span class="w">          </span><span class="c1"># creates conda env "bayesbreak"</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>bash<span class="w"> </span>setup_env.sh<span class="w"> </span>--venv<span class="w">   </span><span class="c1"># or a plain venv</span>
 </span></code></pre></div>
 <p>Install in editable mode with all dev dependencies:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
 </span></code></pre></div>
 <h2 id="running-the-test-suite">Running the test suite<a class="headerlink" href="#running-the-test-suite" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pytest<span class="w"> </span>tests/<span class="w">              </span><span class="c1"># full suite with coverage</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-x<span class="w"> </span>-q<span class="w">        </span><span class="c1"># fast, stop on first failure</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;not slow&quot;</span><span class="w">  </span><span class="c1"># skip long-running tests</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not slow"</span><span class="w">  </span><span class="c1"># skip long-running tests</span>
 </span></code></pre></div>
 <p>The suite includes conceptual-correctness tests (brute-force DP comparisons,
 closed-form predictive checks, length-prior plumbing, EM monotonicity), numerical
@@ -1958,27 +1980,101 @@ immutability checks.</p>
 resolve. Tutorial notebooks in <code>docs/tutorials/</code> are executed on demand by
 <code>mkdocs-jupyter</code>; set <code>execute: false</code> in <code>mkdocs.yml</code> to skip execution
 during builds.</p>
-<h2 id="regenerating-figures">Regenerating figures<a class="headerlink" href="#regenerating-figures" title="Permanent link">&para;</a></h2>
-<p>Publication figures use a two-stage pipeline:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Stage B (fast, ~10 s): render from cached CSV/JSON</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python<span class="w"> </span>scripts/figures/render.py<span class="w"> </span>--all
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Render a specific figure</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>python<span class="w"> </span>scripts/figures/render.py<span class="w"> </span>--only<span class="w"> </span>fig1
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Stage A (slow): rebuild CSV caches from experiment artifacts</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>python<span class="w"> </span>scripts/figures/prepare_data.py<span class="w"> </span>--all
+<h2 id="regenerating-figures-tables-and-numbers">Regenerating figures, tables and numbers<a class="headerlink" href="#regenerating-figures-tables-and-numbers" title="Permanent link">&para;</a></h2>
+<p>Every figure, table and number in the manuscripts is generated from an archived
+artifact in two stages:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Stage A: read artifacts, write figure data (JSON with source hashes)</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python<span class="w"> </span>scripts/figures/extract.py<span class="w"> </span>--all
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Stage B: render figures (PDF + PNG + sidecar) from the figure data only</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>python<span class="w"> </span>scripts/figures/render.py<span class="w"> </span>--all
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># Tables and number macros (shared/generated/results_macros.tex)</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>python<span class="w"> </span>scripts/tables/build_tables.py
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># Generated schematic: claim-to-evidence map from the experiment registry</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>python<span class="w"> </span>scripts/figures/schematic_claim_map.py
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c1"># All of the above</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>python<span class="w"> </span>scripts/generate_all_figures.py
 </span></code></pre></div>
-<p>Stage B reads from <code>docs/manuscripts/shared/figures/data/</code> and writes to
-<code>docs/manuscripts/paper/figures/</code>. It performs no inference and never modifies
-<code>results/confirmatory/</code>.</p>
+<p>Outputs are written to <code>docs/manuscripts/bayesbreak-paper/shared/</code> and mirrored
+into the book (<code>scripts/_paths.py::sync_shared</code>; check with
+<code>python scripts/check_manuscript_sync.py</code>). <code>python scripts/figures/validate_inventory.py</code>
+fails when a figure's sidecar does not name an artifact, or when a real-data figure
+was drawn from anything other than the verified raw files. Generators never
+modify <code>results/</code>.</p>
 <h2 id="updating-the-manuscript">Updating the manuscript<a class="headerlink" href="#updating-the-manuscript" title="Permanent link">&para;</a></h2>
-<p>The paper is in <code>docs/manuscripts/bayesbreak-paper/paper/</code> (symlinked as
-<code>docs/manuscripts/paper/</code>). It is maintained in Overleaf and mirrored here.
-Always run <code>overleaf_sync.sh compare bayesbreak-paper</code> before pushing. See
-<code>docs/guides/overleaf_runbook.md</code>.</p>
-<p>Any numerical update must come from a verified run record following the frozen
-E00–E10 protocols. Do not adjust reported numbers manually.</p>
+<p>The paper is <code>docs/manuscripts/bayesbreak-paper/main.tex</code> and the book
+<code>docs/manuscripts/bayesbreak-book/book/main.tex</code>; build both with
+<code>make -C docs/manuscripts paper book</code>. Shared statements (<code>shared/theory/</code>),
+results text (<code>shared/results/</code>) and figure and table definitions are written
+once in the paper package and mirrored into the book. Each package is an Overleaf
+project; always run <code>scripts/overleaf_sync.sh compare &lt;name&gt;</code> before <code>push</code>.
+<code>python scripts/package_manuscripts.py</code> writes Overleaf-ready zips and checks
+that each compiles in isolation.</p>
+<p>Results text quotes numbers only through the macros of
+<code>shared/generated/results_macros.tex</code>; <code>python scripts/tables/check_manuscript_numbers.py</code>
+lists numeric literals in the results text that are not macros. Do not adjust
+reported numbers manually.</p>
+<h2 id="experiment-runners-and-diagnostics">Experiment runners and diagnostics<a class="headerlink" href="#experiment-runners-and-diagnostics" title="Permanent link">&para;</a></h2>
+<p><code>results/</code> keeps only the outputs that the manuscripts report (<code>results/README.md</code>).
+First-run runners (<code>scripts/run_e01..e10_*.py</code>) remain for the studies whose
+outputs are reported directly (E02, E05, E07, E08) and to regenerate a
+superseded first run when a rerun's reproduction check is to be repeated. A
+registered run (replay, corrective or new design) is entered in
+<code>.claude/skills/bayesbreak-release-audit/protocols/experiments.json</code> before it
+runs and writes to <code>results/supplemental/&lt;ID&gt;/&lt;sha16&gt;/</code> through
+<code>scripts/_supplemental.py</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_e01r_replay.py</code></td>
+<td>E01-R: Gaussian calibration with per-cut boundary and window probabilities</td>
+</tr>
+<tr>
+<td><code>run_e03p_paired.py</code></td>
+<td>E03-P: design-aware priors on common simulated datasets</td>
+</tr>
+<tr>
+<td><code>run_e04r_replay.py</code></td>
+<td>E04-R: shared changepoints with own-truth, union and known-group metrics</td>
+</tr>
+<tr>
+<td><code>run_e06_nonconjugate.py --supplemental E06-R</code></td>
+<td>E06-R: corrected expectation propagation and the error certificate</td>
+</tr>
+<tr>
+<td><code>run_e09r_real_data.py</code></td>
+<td>E09-R: real data from verified raw files, extended <code>k_max</code> ladders</td>
+</tr>
+<tr>
+<td><code>run_e09x_e08m.py --supplemental E09-X</code> / <code>E08-M</code></td>
+<td>declared real-data model sets; held-out prediction on the real data</td>
+</tr>
+<tr>
+<td><code>run_e09c_comparators.py</code></td>
+<td>E09-C: ruptures, CBS and SMUCE against the E09-R MAP (needs the R environment of <code>environment.yml</code>)</td>
+</tr>
+<tr>
+<td><code>run_e10v_vectorized.py</code></td>
+<td>E10-V: timing grid with the loop and vectorised recursions</td>
+</tr>
+<tr>
+<td><code>run_toy_s3_decision_rules.py</code>, <code>run_worked_example.py</code></td>
+<td>TOY-S3 and EX-1</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>diag_*.py</code> scripts are one-off checks written while the first runs were
+prepared (quadrature convergence for the Beta response, the E03 prior and
+unit-gap degeneracy, the E04 pooled factorisation, the E05 objective, the E06
+approximations); they write nothing under <code>results/</code> and are kept as executable
+documentation.</p>
+<p>Experiment identifiers are for the repository only: <code>python scripts/check_manuscript_ids.py</code>
+fails if an identifier or output hash reaches either manuscript.</p>
 <h2 id="publishing-github-pages">Publishing GitHub Pages<a class="headerlink" href="#publishing-github-pages" title="Permanent link">&para;</a></h2>
 <p>GitHub Pages is published from the <code>gh-pages</code> branch. To deploy an update:</p>
 <div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># 1. Build from main</span>
@@ -1987,10 +2083,10 @@ E00–E10 protocols. Do not adjust reported numbers manually.</p>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># 2. Deploy to gh-pages using mike (preserves branch history)</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1">#    or use the worktree procedure:</span>
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>/tmp/gh-pages<span class="w"> </span>gh-pages
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>rsync<span class="w"> </span>-av<span class="w"> </span>--delete<span class="w"> </span>--exclude<span class="o">=</span><span class="s1">&#39;.git&#39;</span><span class="w"> </span>site/<span class="w"> </span>/tmp/gh-pages/
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>rsync<span class="w"> </span>-av<span class="w"> </span>--delete<span class="w"> </span>--exclude<span class="o">=</span><span class="s1">'.git'</span><span class="w"> </span>site/<span class="w"> </span>/tmp/gh-pages/
 </span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nb">cd</span><span class="w"> </span>/tmp/gh-pages
 </span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>git<span class="w"> </span>add<span class="w"> </span>-A
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Deploy site from </span><span class="k">$(</span>git<span class="w"> </span>-C<span class="w"> </span>/path/to/repo<span class="w"> </span>rev-parse<span class="w"> </span>--short<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">&quot;</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Deploy site from </span><span class="k">$(</span>git<span class="w"> </span>-C<span class="w"> </span>/path/to/repo<span class="w"> </span>rev-parse<span class="w"> </span>--short<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">"</span>
 </span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>gh-pages
 </span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>git<span class="w"> </span>worktree<span class="w"> </span>remove<span class="w"> </span>/tmp/gh-pages
 </span></code></pre></div>
@@ -2000,8 +2096,11 @@ E00–E10 protocols. Do not adjust reported numbers manually.</p>
 <ol>
 <li>All tests pass (<code>pytest tests/</code>).</li>
 <li><code>mkdocs build --strict</code> completes without errors.</li>
-<li>Confirmatory manifests are unmodified (<code>pytest tests/test_confirmatory_manifest_immutability.py</code>).</li>
-<li>Figure and table inventory validates (<code>python scripts/figures/validate_inventory.py</code>).</li>
+<li>Stored manifests are unmodified (<code>pytest tests/test_confirmatory_manifest_immutability.py</code>).</li>
+<li>Figure and table inventory validates (<code>python scripts/figures/validate_inventory.py</code>),
+   the registry validates (<code>python .claude/skills/bayesbreak-release-audit/scripts/validate_protocols.py</code>)
+   the mirrored trees are in sync (<code>python scripts/check_manuscript_sync.py</code>) and no
+   experiment identifier reaches a manuscript (<code>python scripts/check_manuscript_ids.py</code>).</li>
 <li>Git diff contains no unintended scientific artifact changes.</li>
 </ol>
 <h2 id="contributing">Contributing<a class="headerlink" href="#contributing" title="Permanent link">&para;</a></h2>
@@ -2072,10 +2171,10 @@ in the repository root. Bug reports and feature requests: GitHub Issues.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
       

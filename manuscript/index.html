@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Generalized hierarchical Bayesian segmentation with irregular designs, multi-sequence hierarchies, grouped and latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
+        <meta name="description" content="Generalised hierarchical Bayesian segmentation with multi-sequence hierarchies, and irregular and grouped/latent-group designs, exact conjugate inference, and explicitly approximate numerical segment integration.">
       
       
         <meta name="author" content="Omid Shams Solari">
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1597,10 +1597,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#shared-assets" class="md-nav__link">
+  <a href="#generated-content" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Shared assets
+        Generated content
       
     </span>
   </a>
@@ -1608,10 +1608,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#overleaf-synchronisation" class="md-nav__link">
+  <a href="#overleaf-and-arxiv-packages" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Overleaf synchronisation
+        Overleaf and arXiv packages
       
     </span>
   </a>
@@ -1619,10 +1619,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#future-numerical-updates" class="md-nav__link">
+  <a href="#numerical-updates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Future numerical updates
+        Numerical updates
       
     </span>
   </a>
@@ -1787,10 +1787,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#shared-assets" class="md-nav__link">
+  <a href="#generated-content" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Shared assets
+        Generated content
       
     </span>
   </a>
@@ -1798,10 +1798,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#overleaf-synchronisation" class="md-nav__link">
+  <a href="#overleaf-and-arxiv-packages" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Overleaf synchronisation
+        Overleaf and arXiv packages
       
     </span>
   </a>
@@ -1809,10 +1809,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#future-numerical-updates" class="md-nav__link">
+  <a href="#numerical-updates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Future numerical updates
+        Numerical updates
       
     </span>
   </a>
@@ -1841,51 +1841,43 @@
 
 <h1 id="manuscripts">Manuscripts<a class="headerlink" href="#manuscripts" title="Permanent link">&para;</a></h1>
 <h2 id="research-paper">Research paper<a class="headerlink" href="#research-paper" title="Permanent link">&para;</a></h2>
-<p>The single-column research paper source is in
-<a href="https://github.com/osolari/bayesbreak/tree/main/docs/manuscripts/bayesbreak-paper/paper"><code>docs/manuscripts/paper/main.tex</code></a>
-(symlinked from <code>docs/manuscripts/paper/</code>). It is a self-contained LaTeX
-project maintained in Overleaf and mirrored here.</p>
-<p>Build with:</p>
+<p>The single-column research paper is
+<a href="https://github.com/osolari/bayesbreak/tree/main/docs/manuscripts/bayesbreak-paper"><code>docs/manuscripts/bayesbreak-paper/main.tex</code></a>,
+a self-contained LaTeX project maintained in Overleaf and mirrored here. Build with</p>
 <div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>make<span class="w"> </span>-C<span class="w"> </span>docs/manuscripts<span class="w"> </span>paper
 </span></code></pre></div>
-<p>The paper includes completed E00–E10 experimental results integrated from
-verified run records. The E00 exactness-check subsection (§E00) documents
-380 oracle checks, all passed. E09 (real-data analysis) passed its execution
-gate; scientific completeness is incomplete — see <a href="../results/">Results</a> for
-the full breakdown.</p>
+<p>The paper reports the registered experiments E00 to E10 and their registered
+supplements (replays, corrective reruns and new designs); every number,
+table and figure is generated from an archived artifact under <code>results/</code>.</p>
 <h2 id="companion-technical-book">Companion technical book<a class="headerlink" href="#companion-technical-book" title="Permanent link">&para;</a></h2>
-<p>The companion technical book source is in
-<a href="https://github.com/osolari/bayesbreak/tree/main/docs/manuscripts/bayesbreak-book/book"><code>docs/manuscripts/book/main.tex</code></a>
-(symlinked from <code>docs/manuscripts/book/</code>).</p>
-<p>Build with:</p>
+<p>The book is
+<a href="https://github.com/osolari/bayesbreak/tree/main/docs/manuscripts/bayesbreak-book/book"><code>docs/manuscripts/bayesbreak-book/book/main.tex</code></a>.
+Build with</p>
 <div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>make<span class="w"> </span>-C<span class="w"> </span>docs/manuscripts<span class="w"> </span>book
 </span></code></pre></div>
-<p>The book covers mathematical background and extended derivations not in the
-paper. It shares a bibliography with the paper but maintains its own figure
-assets.</p>
-<h2 id="shared-assets">Shared assets<a class="headerlink" href="#shared-assets" title="Permanent link">&para;</a></h2>
-<p>Both packages share a bibliography in <code>docs/manuscripts/shared/bibliography/</code>.
-The paper's figures are in <code>docs/manuscripts/shared/figures/</code> and are
-generated by the two-stage pipeline:</p>
-<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Stage B: render figures from cached CSV/JSON (~10 s, no inference)</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python<span class="w"> </span>scripts/figures/render.py<span class="w"> </span>--all
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Stage A: rebuild CSV caches from experiment artifacts (slow)</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>python<span class="w"> </span>scripts/figures/prepare_data.py<span class="w"> </span>--all
+<p>It covers the mathematical background and extended derivations. The theorem
+statements added in release 2.2.0 (<code>shared/theory/</code>), the results text
+(<code>shared/results/</code>) and all figure and table definitions are written once in
+the paper package and mirrored into the book, so both report the same results.</p>
+<h2 id="generated-content">Generated content<a class="headerlink" href="#generated-content" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>scripts/generate_all_figures.py<span class="w">        </span><span class="c1"># figures, tables, number macros</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python<span class="w"> </span>scripts/figures/schematic_claim_map.py<span class="w"> </span><span class="c1"># claim-to-evidence map from the registry</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>python<span class="w"> </span>scripts/check_manuscript_sync.py<span class="w">       </span><span class="c1"># book mirrors the paper's generated trees</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>python<span class="w"> </span>scripts/tables/check_manuscript_numbers.py
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>python<span class="w"> </span>scripts/build_registry.py<span class="w"> </span>--check<span class="w">      </span><span class="c1"># every float traces to an artifact</span>
 </span></code></pre></div>
-<p>Stage B writes outputs to <code>docs/manuscripts/paper/figures/</code>. It reads only
-from <code>docs/manuscripts/shared/figures/data/</code> and never modifies
-<code>results/confirmatory/</code>.</p>
-<h2 id="overleaf-synchronisation">Overleaf synchronisation<a class="headerlink" href="#overleaf-synchronisation" title="Permanent link">&para;</a></h2>
-<p>Both manuscripts are connected to Overleaf via the git integration. Always
-run <code>overleaf_sync.sh compare &lt;name&gt;</code> before pushing to avoid overwriting
-Overleaf-only files. See the <code>overleaf</code> skill (<code>.claude/skills/overleaf.md</code>)
-and <code>docs/guides/overleaf_runbook.md</code> for the full workflow.</p>
-<h2 id="future-numerical-updates">Future numerical updates<a class="headerlink" href="#future-numerical-updates" title="Permanent link">&para;</a></h2>
-<p>Any numerical update to a reported result must come from a verified run record
-following the frozen E00–E10 protocols. Do not infer or adjust reported
-numbers manually; rerun with corrected code and verified data, then update the
-corresponding figure cache.</p>
+<h2 id="overleaf-and-arxiv-packages">Overleaf and arXiv packages<a class="headerlink" href="#overleaf-and-arxiv-packages" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>scripts/package_manuscripts.py
+</span></code></pre></div>
+<p>writes <code>docs/manuscripts/dist/bayesbreak-paper-overleaf.zip</code>,
+<code>bayesbreak-paper-arxiv.zip</code> (with the <code>.bbl</code>) and
+<code>bayesbreak-book-overleaf.zip</code>, each containing only the files LaTeX reads,
+and compiles every zip in an empty directory. Both manuscripts are also
+connected to Overleaf through its git integration; always run
+<code>scripts/overleaf_sync.sh compare &lt;name&gt;</code> before <code>push</code>.</p>
+<h2 id="numerical-updates">Numerical updates<a class="headerlink" href="#numerical-updates" title="Permanent link">&para;</a></h2>
+<p>A reported number changes only through a registered run: register it, run it,
+regenerate. Do not edit numbers by hand.</p>
 
 
 
@@ -1951,10 +1943,10 @@ corresponding figure cache.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "search.suggest", "search.highlight", "search.share", "toc.follow", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
       
