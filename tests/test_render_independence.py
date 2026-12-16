@@ -28,6 +28,12 @@ _RENDER_PY = _ROOT / "scripts" / "figures" / "render.py"
 _DATA_DIR = _ROOT / "docs" / "manuscripts" / "bayesbreak-paper" / "shared" / "figures" / "data"
 _RESULTS_DIR = _ROOT / "docs" / "manuscripts" / "bayesbreak-paper" / "shared" / "figures" / "results"
 
+# render.py draws with matplotlib, which only the ``plots`` extra installs.
+requires_matplotlib = pytest.mark.skipif(
+    importlib.util.find_spec("matplotlib") is None,
+    reason="render.py needs matplotlib (install the plots extra)",
+)
+
 
 # ---------------------------------------------------------------------------
 # 1. Import independence
@@ -68,6 +74,7 @@ def test_render_py_no_bayesbreak_import() -> None:
         )
 
 
+@requires_matplotlib
 def test_render_py_importable_without_bayesbreak(tmp_path: Path) -> None:
     """render.py can be imported even when bayesbreak is absent from sys.path.
 
@@ -126,6 +133,7 @@ def _import_render():
     return mod
 
 
+@requires_matplotlib
 def test_missing_csv_raises_file_not_found(tmp_path: Path) -> None:
     """_require_csv() raises FileNotFoundError naming the missing file."""
     render = _import_render()
@@ -137,6 +145,7 @@ def test_missing_csv_raises_file_not_found(tmp_path: Path) -> None:
     )
 
 
+@requires_matplotlib
 def test_missing_table_csv_raises_file_not_found(tmp_path: Path) -> None:
     """_require_table_csv() raises FileNotFoundError naming the missing file."""
     render = _import_render()
@@ -150,6 +159,7 @@ def test_missing_table_csv_raises_file_not_found(tmp_path: Path) -> None:
 # 3. Render succeeds when experiment result directories are inaccessible
 # ---------------------------------------------------------------------------
 
+@requires_matplotlib
 def test_render_independent_of_results_dir(tmp_path: Path) -> None:
     """Rendering reads only extracted figure data and writes to the given directory."""
     render = _import_render()
