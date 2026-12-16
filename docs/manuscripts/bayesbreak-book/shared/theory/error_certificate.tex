@@ -11,4 +11,4 @@ computed by the max-sum recursion of \RefMaxSum{} with $\varepsilon_{ij}$ in pla
 \begin{proof}
 Each $k$-block path weight is multiplied by $\exp(\sum_q\delta_{t_{q-1}t_q})$ with $|\sum_q\delta_{t_{q-1}t_q}|\le\sum_q\varepsilon_{t_{q-1}t_q}\le E_k$. Summing over paths as in the proof of \RefStability gives the bound on $\log\widehat L_{k,n}$; the odds statements follow as in \RefStabilitySteps, and $E_k\le k\max\varepsilon_{ij}$ because each path has $k$ blocks.
 \end{proof}
-Unlike \RefBlockErrorAss, the certificate uses only the errors along the worst single path, so long blocks with large errors that no plausible path uses do not loosen it. It requires block-level error bounds, available when a reference value or a rigorous two-sided bound exists for each block.
+Unlike \RefBlockErrorAss, the certificate uses only the errors along the worst single path, so long blocks with large errors that no admissible $k$-segment partition contains do not loosen it. It requires block-level error bounds, available when a reference value or a rigorous two-sided bound exists for each block.
