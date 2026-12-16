@@ -631,8 +631,6 @@ def e10() -> None:
     macro("EtenVSpeedup", cv["forward_backward_loop_median_s"] / cv["forward_backward_median_s"],
           sv + ":n2048 kmax20 loop / vectorised forward_backward median", "{:.1f}")
     c0 = next(c for c in base if c["n"] == min(c["n"] for c in base) and c["k_max"] == 20)
-    macro("EtenVSpeedupSmall", c0["forward_backward_loop_median_s"] / c0["forward_backward_median_s"],
-          sv + f":n{c0['n']} kmax20 loop / vectorised forward_backward median", "{:.0f}")
     macro("EtenVSmallN", c0["n"], sv + ": smallest n")
     macro("EtenVMemSmall", c0["peak_memory_mb"], sv + f":n{c0['n']} peak_memory_mb", "{:.1f}")
     macro("EtenVMaxDiff", max(c["loop_vs_vectorized_max_abs"] for c in base), sv + ": max loop_vs_vectorized_max_abs", "sci")
