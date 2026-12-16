@@ -17,7 +17,7 @@ then sums these products without enumerating every partition
 \citep{barry1992ppm,fearnhead2006exact,hutter2006bpcr}. This formulation is
 well established. Its practical use across heterogeneous outcomes depends on
 calculating segment marginal likelihoods with the correct sampling-model
-normalisation and normalising the partition prior with the same care.
+normalisation and integrating the partition prior with the same care.
 
 This paper develops \BayesBreak, a generalised hierarchical formulation of this model.
 For regular exponential-family observations with proper conjugate priors,
@@ -44,7 +44,7 @@ The contributions of this paper are as follows.
 \item We derive normalised sum-product recursions for the segment-count
   posterior, ordered and unordered changepoint marginals, and posterior signal
   moments. We also derive a separate max-sum recursion for joint-MAP
-  segmentation, with short proofs of the identities and of the decision rules.
+  segmentation, with immediate proofs of the identities and decision rules.
   Every functional that is additive over segments, including exact
   probabilities of a boundary within a window, follows from one table of
   segment probabilities computed in the same $O(k_{\max}n^2)$ time

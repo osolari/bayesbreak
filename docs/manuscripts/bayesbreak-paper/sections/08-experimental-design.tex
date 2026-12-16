@@ -1,9 +1,7 @@
 \section{Experimental protocols}
 \label{sec:experimental-design}
 
-This section states, for each study, the data-generating mechanism, sample sizes, comparisons and primary estimands; Section~\ref{sec:results} reports the results. Every design was fixed before its data were generated or its real data were fitted. The complete configurations, seeds and output specifications are kept with the implementation. Figure~\ref{fig:claim-evidence} maps each contribution to the statements and studies that support it.
-
-\input{shared/figures/defs/fig_claim_evidence_map.tex}
+This section states, for each study, the data-generating mechanism, sample sizes, comparisons and primary estimands; Section~\ref{sec:results} reports the results. Every design was fixed before its data were generated or its real data were fitted. The complete configurations, seeds and output specifications are kept with the implementation. Figure~\ref{fig:claim-evidence} in Appendix~\ref{app:claim-map} maps each contribution to the statements and studies that support it.
 
 \subsection{Common evaluation conventions}
 \label{subsec:evaluation-conventions}
@@ -68,7 +66,7 @@ The analyses use the well-log record, the probe-aligned array CGH matrix and the
 The model set for each dataset was declared before fitting. For every fit, $k_{\max}$ was increased until $P(k_{\max}\mid y)<0.01$, up to $\lfloor n/4\rfloor$, and a fit still truncated at that ceiling is reported as truncated. Evidence is compared only between models with the same observation model and partition-prior family. All models of a dataset are compared by held-out prediction on the same ten interior blocks. Changepoints from PELT (BIC and modified BIC penalties), optimal partitioning and binary segmentation given the \BayesBreak count, circular binary segmentation and SMUCE are compared with the \BayesBreak MAP boundaries. No dataset has independently annotated boundaries, so these comparisons measure agreement between methods, not accuracy.
 
 \subsection{Computation}
-Time was measured for $n\in\{128,256,512,1024,2048\}$ and $k_{\max}\in\{5,10,20\}$, and for $n=4096$ at $k_{\max}=20$, on one machine with one BLAS thread, as the median of seven runs after three warm-up runs (three runs after one warm-up run at $n=4096$). The block scores, the forward and backward recursions, MAP backtracking, the boundary marginals, peak traced memory and the total time are recorded separately. The element-wise loop implementation of the forward and backward recursions was timed in the same session as the vectorised recursions (three runs at $n\ge1024$), and the two were required to return the same values. Observed slopes over the measured range and worst-case complexity are reported as different quantities.
+Time was measured for $n\in\{128,256,512,1024,2048\}$ and $k_{\max}\in\{5,10,20\}$, and for $n=4096$ at $k_{\max}=20$, on one machine with one BLAS thread, as the median of seven runs after three warm-up runs. The block scores, the forward and backward recursions, MAP backtracking, the boundary marginals, peak traced memory and the total time are recorded separately. The element-wise loop implementation of the forward and backward recursions was timed in the same session as the vectorised recursions, and both must return the same values. Observed slopes over the measured range and worst-case complexity are reported as different quantities.
 
 \subsection{Reproducibility}
 Every number in Section~\ref{sec:results} is generated from a stored output by the figure and table scripts of the accompanying code, which record for each value the file and field it comes from. Each output stores its configuration, seeds, code revision, software versions and the SHA-256 of its files. No value is entered by hand.

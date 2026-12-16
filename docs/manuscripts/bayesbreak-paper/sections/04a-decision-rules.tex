@@ -1,6 +1,6 @@
 \subsection{Decision-theoretic segmentation summaries}
 \label{sec:decision-rules}
-Posterior summaries answer different decision questions. The distinction is substantive: the marginal posterior of $k$ sums over segmentations, while joint-MAP scoring maximises over them.
+Posterior summaries answer different decision questions. The distinction is not a formatting convention: the marginal posterior of $k$ sums over segmentations, while joint-MAP scoring maximises over them.
 
 \begin{proposition}[Three non-equivalent posterior modes]
 \label{prop:three-modes}
@@ -46,4 +46,4 @@ Figure~\ref{fig:decision-toy} computes the three summaries exactly for one short
 
 \input{shared/figures/defs/fig_decision_toy.tex}
 
-The software reports each of these objects under its own name. Posterior-mean segment levels \emph{conditional on} an exported MAP partition are likewise distinct from posterior-mean Bayes curves averaged over the segmentation distribution.
+The output interface reports each object by its complete name. Posterior-mean segment levels \emph{conditional on} an exported MAP partition are likewise distinct from posterior-mean Bayes curves averaged over the segmentation distribution.

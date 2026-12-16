@@ -136,16 +136,19 @@ when $|\mathcal M_\tau|>0$. When no pair is matched, the value is reported as \N
 
 \begin{definition}[Admissible held-out predictive score]
 \label{def:heldout-score-paper}
-A held-out log score is used as predictive evidence only when the held-out observations were excluded from fitting, the posterior predictive distribution of the fitted observation family was used, and every prediction coordinate lay in the fitted support or followed a prespecified extrapolation model. If any condition fails, the number is not reported as predictive evidence.
+A held-out log score is used as predictive evidence only when the held-out observations were excluded from fitting, the posterior predictive distribution of the fitted observation family was used, and every prediction coordinate lay in the fitted support or followed a pre-specified extrapolation model. A violation of any condition invalidates the number for that predictive interpretation without changing the fact that the computation was executed.
 \end{definition}
 
 \paragraph{Predictive model checking.}
 A posterior-predictive score is meaningful only for the observation law that
-was fitted and for new coordinates within its stated support. Scores of models
-that describe the same outcome by densities with respect to different base
-measures, such as a density for a proportion and a mass function for the
-corresponding counts, are not compared (Section~\ref{sec:e09}).
+was fitted and for new coordinates within its stated support. An earlier
+methylation calculation used a Gaussian predictive density for a fitted
+Beta-response model and extrapolated outside the fitted range. That value is
+not included in the predictive results. The admissible Beta-response
+held-out analysis is reported in Section~\ref{sec:results}.
 
 \paragraph{Interpretation of approximate local scores.}
 The forward--backward and max--sum recursions are exact for the block-score array supplied to them. When the array is obtained by numerical approximation, this algorithmic exactness does not establish exactness with respect to the underlying sampling model. A Jaakkola--Jordan tangent gap averaged under a fitted Gaussian variational distribution is not an upper bound on the log-evidence error: the difference in log normalising constants also depends on the changed posterior measure. Likewise, a truncated Laplace expansion is not a finite-sample error certificate unless its omitted remainder and tails have been bounded. Comparisons with a converged numerical-integration reference are necessary before interpreting either diagnostic as evidence of approximation accuracy.
 
+\paragraph{Interpretation of nonconjugate method labels.}
+In the implementation studied here, the options \texttt{jj} and \texttt{pg\_vb} both invoke the same Jaakkola--Jordan numerical routine. These labels therefore do not constitute two independent approximation methods. A distinct P\'olya--Gamma variational implementation, if included later, requires a separately specified augmented model, objective, update equations, and numerical verification.

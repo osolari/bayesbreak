@@ -94,7 +94,7 @@ The exponential factor in Step~1 tends to zero at an exponential rate in $S$, an
 There are only finitely many $t\in\mathcal T$, so the sum of incorrect posterior ratios tends to zero. Normalisation yields $p(t^\star\mid y^{(1:S)})\to1$, and eventually its posterior mass exceeds that of every incorrect $t$, proving the joint-MAP conclusion. The theorem requires an informative average across growing numbers of sequences; adding one informative sequence and arbitrarily many uninformative ones does not satisfy the positive-gap condition.
 \end{proof}
 
-When sequence $s$ is generated from the integrated law $P^{(s)}_{t^\star}$ of the common-partition model, $\mathbb E\,D_s(t)=\mathrm{KL}(P^{(s)}_{t^\star}\,\|\,P^{(s)}_t)$, so $\delta_t$ is a limiting average Kullback--Leibler divergence between integrated laws, and condition~3 holds when these laws stay separated on average; for Gaussian blocks with bounded precisions the variance condition~2 also holds.
+One fixed informative sequence is insufficient for this theorem because its contribution vanishes in the average as $S$ increases. The assumption requires an accumulating average expected log-score gap. When sequence $s$ is generated from the integrated law $P^{(s)}_{t^\star}$ of the common-partition model, $\mathbb E\,D_s(t)=\mathrm{KL}(P^{(s)}_{t^\star}\,\|\,P^{(s)}_t)$, so $\delta_t$ is a limiting average Kullback--Leibler divergence between integrated laws, and condition~3 holds when these laws stay separated on average; for Gaussian blocks with bounded precisions the variance condition~2 also holds.
 
 \subsection{Finite latent-group template model}
 \label{sec:latent-templates}
@@ -170,7 +170,7 @@ Taking the logarithm and summing the unchanged sequence terms leaves Equation~\e
 If a maximising set of templates is relabelled, it remains maximising. If two templates coincide, their contributions can also be aggregated with changed mixture weights without changing their combined term, giving an additional source of non-identifiability. A plotting convention may canonically order labels, but it does not establish parameter identifiability or optimality across restarts.
 \end{proof}
 
-Template-label permutations, coincident templates, and an oversized $G$ can make the optimum non-unique. No finite-mixture identifiability or generative-model consistency claim is made; Proposition~\ref{prop:score-mixture} below makes the relation to a mixture likelihood exact. Restarts are compared by the criterion evaluated at their \emph{final} iterates, not by a value recorded before the last update.
+Template-label permutations, coincident templates, and an oversized $G$ can make the optimum non-unique. No finite-mixture identifiability or generative-model consistency claim is made; Proposition~\ref{prop:score-mixture} below makes the relation to a mixture likelihood exact. Multiple initialisations must be compared using the criterion evaluated at their \emph{final} iterates, rather than a value recorded before the last update.
 
 \input{shared/theory/score_clustering_mixture.tex}
 
