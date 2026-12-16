@@ -66,7 +66,7 @@
 \SAIMPaperTheoremStyle{assumption}
 \SAIMPaperTheoremStyle{proofobligation}
 
-\newcommand{\PaperTitle}{Exact Bayesian segmentation with exponential-family segment models, irregular designs and shared changepoints}
+\newcommand{\PaperTitle}{\ProjectTitle}
 \newcommand{\PaperShortTitle}{BayesBreak}
 \newcommand{\PaperVersion}{}
 \paperlabel{}
@@ -86,6 +86,7 @@
 \input{sections/00-abstract.tex}
 
 \begin{document}
+\begingroup\renewcommand{\thefootnote}{}\footnotetext{Code and data: \href{\ProjectGitHub}{\texttt{github.com/osolari/bayesbreak}}, release \ProjectRelease{} (\href{\ProjectDOIURL}{doi:\ProjectDOI}).}\endgroup
 \maketitle
 \input{sections/01-introduction.tex}
 \input{sections/02-related-work.tex}

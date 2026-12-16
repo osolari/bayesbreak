@@ -1,7 +1,7 @@
 site_name: BayesBreak
 site_description: >-
-  Generalized hierarchical Bayesian segmentation with irregular designs,
-  multi-sequence hierarchies, grouped and latent-group designs, exact conjugate
+  Generalised hierarchical Bayesian segmentation with multi-sequence
+  hierarchies, and irregular and grouped/latent-group designs, exact conjugate
   inference, and explicitly approximate numerical segment integration.
 site_author: Omid Shams Solari
 repo_url: https://github.com/osolari/bayesbreak

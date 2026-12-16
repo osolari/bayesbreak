@@ -42,7 +42,7 @@
 
 ### Manuscripts
 
-- Paper title (D12): "Exact Bayesian segmentation with exponential-family segment models, irregular designs and shared changepoints"; the book title is unchanged.
+- Title of the paper, the book and the software record: "Generalised Hierarchical Bayesian Segmentation with Multi-Sequence Hierarchies, and Irregular and Grouped/Latent-Group Designs" (British spelling; the repeated "Designs" removed).
 - One arXiv replacement carrying the integrity corrections and the strengthening (D0 option b). The paper has no revision-history appendix; the changes that affect reported results, for the arXiv comments field, are:
   1. The well-log, array CGH and methylation figures of version 2.1.0 were drawn from simulated sequences that the loaders returned when a raw file could not be obtained, although the captions and text described the real datasets. The raw files are now distributed with the code and verified by SHA-256, the loaders no longer return simulated data, and every real-data fit is extended until the segment count is resolved or marked as truncated.
   2. The expectation-propagation site normaliser for logistic-normal blocks omitted the cavity and tilted mean terms; the nonconjugate study was rerun with the complete normaliser and the earlier statements on EP accuracy are withdrawn.

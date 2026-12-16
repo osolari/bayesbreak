@@ -309,6 +309,12 @@
   \node[anchor=south east,xshift=-14mm,yshift=22mm]
     at (current page.south east)
     {\includegraphics[height=12mm]{shared/saim/brand/logos/saim-logo-white.png}};
+  \ifdefined\BookCoverNote
+  \node[anchor=south west,xshift=22mm,yshift=22mm,
+    text=white!84,font=\rmfamily\fontsize{8.4}{10.6}\selectfont,
+    align=left,text width=124mm,inner sep=0pt]
+    at (current page.south west){\SAIMFrontRagged\BookCoverNote\par};
+  \fi
 \end{tikzpicture}
 \null
 \end{titlepage}}

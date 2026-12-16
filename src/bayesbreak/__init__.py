@@ -1,4 +1,4 @@
-"""Generalized hierarchical Bayesian segmentation via segment evidence and DP.
+"""Generalised hierarchical Bayesian segmentation via segment evidence and DP.
 
 The public API follows strict scikit-learn conventions:
 

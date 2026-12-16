@@ -7,7 +7,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2603.14681-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2603.14681)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23711343.svg)](https://doi.org/10.5281/zenodo.23711343)
 
-**Generalized hierarchical Bayesian segmentation with a scikit-learn compatible API.**
+**Generalised hierarchical Bayesian segmentation with a scikit-learn compatible API.**
 
 ## Abstract
 

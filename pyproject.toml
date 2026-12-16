@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "bayesbreak"
 dynamic = ["version"]
-description = "Generalized hierarchical Bayesian segmentation with exact conjugate and approximate nonconjugate inference"
+description = "Generalised hierarchical Bayesian segmentation with exact conjugate and approximate nonconjugate inference"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

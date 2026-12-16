@@ -7,7 +7,7 @@ hide:
 <div class="saim-hero" markdown>
   <img src="assets/saim_logo.png" alt="sAIm Labs" class="saim-hero-logo">
   <h1>BayesBreak</h1>
-  <p><strong>Generalized hierarchical Bayesian segmentation</strong> —
+  <p><strong>Generalised hierarchical Bayesian segmentation</strong> —
   irregular designs, multi-sequence hierarchies, and grouped /
   latent-group templates. Exact under conjugate exponential-family blocks;
   controlled approximation theory for the non-conjugate branch.</p>
@@ -24,16 +24,16 @@ hide:
 **Citation.** If BayesBreak is useful to your research, please cite the
 companion paper:
 
-> Omid Shams Solari (2026). *Generalized Hierarchical Bayesian
-> Segmentation with Irregular Designs, Multi-Sequence Hierarchies, and
+> Omid Shams Solari (2026). *Generalised Hierarchical Bayesian
+> Segmentation with Multi-Sequence Hierarchies, and Irregular and
 > Grouped/Latent-Group Designs.* sAIm Labs.
 > [arXiv:2603.14681](https://arxiv.org/abs/2603.14681){target=_blank} ·
-> [Source](https://github.com/osolari/bayesbreak/tree/main/docs/manuscripts/bayesbreak-paper/paper){target=_blank}
+> [Source](https://github.com/osolari/bayesbreak/tree/main/docs/manuscripts/bayesbreak-paper){target=_blank}
 
 ```bibtex
 @article{solari2026bayesbreak,
-  title   = {Generalized Hierarchical Bayesian Segmentation with
-             Irregular Designs, Multi-Sequence Hierarchies, and
+  title   = {Generalised Hierarchical Bayesian Segmentation with
+             Multi-Sequence Hierarchies, and Irregular and
              Grouped/Latent-Group Designs},
   author  = {Solari, Omid Shams},
   journal = {arXiv preprint arXiv:2603.14681},
