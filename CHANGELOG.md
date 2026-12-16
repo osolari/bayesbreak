@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.2.0] — unreleased — Corrections, new families and registered supplements
+## [2.2.0] — 2026-12-16 — Corrections, new families and registered supplements
 
 ### Correctness fixes
 

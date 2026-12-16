@@ -1,6 +1,6 @@
 # BayesBreak: outstanding work
 
-**State (2026-12-15).** Release 2.2.0 is being prepared as one arXiv replacement of the paper (decision D0, option b) together with the companion book. Code corrections, new families, registered runs, the figure pipeline, schematics and both manuscripts are updated, and the work is committed on the branch `release-2.2.0` (not pushed). Superseded outputs have been deleted (see `RESULT_POLICY.md`); experiment IDs no longer appear in either manuscript. The review process (`docs/review/bayesbreak/step01/`) has not started.
+**State (2026-12-16).** Release 2.2.0 is one arXiv replacement of the paper (decision D0, option b) together with the companion book. Code corrections, new families, registered runs, the figure pipeline, schematics and both manuscripts are updated, committed on `main` and pushed to GitHub; both Overleaf projects are pushed. Every stored output was re-executed with the release code (`results/REPRODUCTION.md`). Remaining: tag `v2.2.0`, publish the GitHub release (this triggers the PyPI upload and the Zenodo version under concept DOI 10.5281/zenodo.23711343), and replace the arXiv version. Superseded outputs have been deleted (see `RESULT_POLICY.md`); experiment IDs no longer appear in either manuscript. The review process (`docs/review/bayesbreak/step01/`) has not started.
 
 ## Reported runs
 
