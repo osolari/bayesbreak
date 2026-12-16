@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `scripts/social/`: figures and GIFs for posts on X, redrawn on a 16:9 canvas from the paper's extracted figure data (`social_figs.py`, `make_gifs.py`); output goes to the git-ignored `build/social/`.
+
 ## [2.2.0] — 2026-12-16 — Corrections, new families and registered supplements
 
 ### Correctness fixes
